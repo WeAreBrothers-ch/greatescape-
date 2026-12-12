@@ -1,0 +1,13 @@
+# Chaque paire texte | fond réellement utilisée sur le site (verifier.mjs paires)
+--encre | --papier | courant
+--encre-douce | --papier | courant
+# Sur le vert forêt (en-tête, pied, panneaux, bande de la liste) : le papier, jamais l'encre
+--papier | --foret | courant
+--foret | --papier | courant
+--papier | --encre | contenu
+--rouge | --papier | gros
+--papier | --rouge | contenu
+--encre | --papier | ui
+# Contours de focus : papier sur le vert, vert sur le papier (bouton Réserver)
+--papier | --foret | ui
+--foret | --papier | ui

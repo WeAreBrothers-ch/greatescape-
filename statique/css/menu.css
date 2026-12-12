@@ -1,0 +1,123 @@
+/* La carte, en trois niveaux qu'on distingue d'un coup d'œil (remarque d'Eliott du 12.12.2026 :
+   « pas du tout hiérarchisé ») : le titre de la carte (taille des titres), le titre de la
+   rubrique (intertitre), puis le plat : son nom en capitales et son prix aligné à droite
+   (Special Elite est à chasse fixe : les prix s'alignent seuls), sa composition dessous, plus
+   petite et plus claire. Les colonnes de la tablette et de l'ordinateur sont dans
+   css/menu-grille.css. */
+
+.carte {
+  padding-block: var(--l-2);
+  border-bottom: var(--filet-epais) solid var(--filet);
+}
+
+/* La tête de chaque carte, comme l'entrée d'une page (principe 1) : le titre en grand, puis la
+   photo, l'heure du service logée dans l'encoche en capitales. Les photos viennent d'Instagram
+   (632 px de large) : elles restent à 26rem au plus pour rester nettes. */
+.carte__tete {
+  display: grid;
+  gap: var(--l-demi);
+}
+
+.carte__titre {
+  font-size: var(--taille-chapitre);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.carte__photo {
+  max-width: 26rem;
+  aspect-ratio: 4 / 3;
+}
+
+.carte__service {
+  color: var(--texte-secondaire);
+  text-wrap: balance;
+}
+
+.carte__photo .carte__service {
+  max-width: 14em;
+  color: var(--texte);
+  text-transform: uppercase;
+}
+
+.carte__semaine {
+  display: inline-block;
+  margin-top: var(--ligne);
+  padding: 0.3em 0.6em;
+  background: var(--foret);
+  color: var(--sur-accent);
+}
+
+.carte__absent {
+  max-width: var(--mesure);
+  margin-top: var(--ligne);
+  font-size: var(--taille-intertitre);
+  line-height: 1.3;
+}
+
+.rubrique {
+  margin-top: var(--l-2);
+}
+
+.rubrique__titre {
+  font-size: var(--taille-intertitre);
+  line-height: var(--interligne-serre);
+}
+
+.rubrique__note {
+  max-width: var(--mesure);
+  margin-top: var(--l-quart);
+  font-size: var(--taille-petite);
+  color: var(--texte-secondaire);
+}
+
+/* Une rubrique sans plats (les sauces) : sa note est son contenu, à la taille des plats */
+.rubrique--sans-plats > .rubrique__note {
+  font-size: var(--taille-texte);
+  color: var(--texte);
+}
+
+/* La photo d'une rubrique la ferme, après les plats */
+.rubrique__photo {
+  max-width: 26rem;
+  margin-top: var(--ligne);
+  aspect-ratio: 3 / 2;
+}
+
+/* Une liste simple, pas une grille : sur ordinateur, une rubrique peut alors continuer d'une
+   colonne à l'autre entre deux plats (Chrome ne coupe pas une grille dans des colonnes) */
+.plats {
+  margin-top: var(--ligne);
+}
+
+.plat + .plat {
+  margin-top: var(--ligne);
+}
+
+.plat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.125rem var(--ligne);
+  align-content: start;
+}
+
+.plat__nom {
+  text-transform: uppercase;
+}
+
+.plat__prix {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.plat__description {
+  grid-column: 1 / -1;
+  max-width: 48ch;
+  font-size: var(--taille-petite);
+  line-height: 1.4;
+  color: var(--texte-secondaire);
+}
+
+.menu__lettre {
+  margin-top: var(--ligne);
+}

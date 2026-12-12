@@ -1,0 +1,73 @@
+/* La une de l'accueil (principe 1, R2) : le nom en haut et la ligne du bas remplissent la
+   largeur, la terrasse entre les deux avec ses encoches. Sur téléphone la photo est debout
+   (4:5) comme l'affiche ; sur ordinateur elle prend la hauteur qui reste dans l'écran, pour que
+   toute l'affiche (le nom, la photo et ses encoches, la ligne du bas) se voie d'un coup. */
+
+/* Deux lignes de texte sous l'en-tête : le nom respire sous la barre (demande d'Eliott, 11.12.2026) */
+.une {
+  display: grid;
+  gap: var(--l-demi);
+  padding: var(--l-2) var(--marge) 0;
+}
+
+.une__titre,
+.une__pied {
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Des capitales seules laissent le jambage vide sous la ligne : on le reprend sous le nom et on
+   le rend au-dessus de la ligne du bas, pour que la photo ait le même air en haut et en bas. */
+.une__titre {
+  margin-bottom: -0.12em;
+  font-size: var(--taille-une);
+  white-space: normal;
+}
+
+.une__pied {
+  margin-top: 0.06em;
+  font-size: var(--taille-une-pied);
+}
+
+.une__photo {
+  aspect-ratio: 4 / 5;
+}
+
+.une__adresse {
+  max-width: 13em;
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-serre);
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.une__annee {
+  width: min-content;
+  font-size: var(--taille-titre);
+  line-height: 0.95;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.une__logo {
+  width: clamp(5.5rem, 3rem + 10vw, 11rem);
+}
+
+@media (min-width: 48em) {
+  .une__titre {
+    white-space: nowrap;
+  }
+
+  .une__photo {
+    aspect-ratio: auto;
+    /* L'écran moins l'en-tête (3,5rem), les marges (4,875rem) et les deux lignes de 0,9 × la
+       taille de la une (0,9 × 2 × (10,9vw − 0,36rem)) */
+    height: clamp(20rem, 100svh - 7.725rem - 19.62vw, (100vw - 2 * var(--marge)) / 2);
+  }
+
+  .une__adresse {
+    max-width: none;
+    font-size: var(--taille-intertitre);
+  }
+}

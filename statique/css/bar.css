@@ -1,0 +1,60 @@
+/* La page du bar : une photo du lieu par section, son titre logé dans une encoche de la photo,
+   le texte à côté, en haut, dans le prolongement du titre, et deux photos d'appoint dessous qui
+   remplissent la colonne (css/galerie.css) ; en alternance. */
+
+.lieu {
+  display: grid;
+  gap: var(--ligne);
+  padding-block: var(--l-2);
+  border-bottom: var(--filet-epais) solid var(--filet);
+}
+
+/* Sur téléphone, la photo est plus haute et le titre plus petit : l'encoche laisse voir le lieu */
+.lieu__photo {
+  aspect-ratio: 4 / 3;
+}
+
+/* En capitales, comme tous les mots logés dans une encoche (la une, les entrées) */
+.lieu__titre {
+  font-size: var(--taille-intertitre);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.lieu__colonne {
+  display: grid;
+  align-content: start;
+  gap: var(--ligne);
+  /* Les photos d'appoint prennent la largeur de la colonne */
+  --galerie-largeur: none;
+}
+
+.lieu__texte {
+  max-width: 34ch;
+  font-size: var(--taille-intertitre);
+  line-height: 1.3;
+}
+
+@media (min-width: 64em) {
+  .lieu__photo {
+    aspect-ratio: auto;
+  }
+
+  .lieu__titre {
+    font-size: var(--taille-titre);
+  }
+
+  .lieu {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    column-gap: var(--l-2);
+  }
+
+  .lieu--droite {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .lieu--droite .lieu__photo {
+    order: 2;
+  }
+}

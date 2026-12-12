@@ -1,0 +1,175 @@
+/* Le cadre des photos (principe 1, R2) : coins arrondis, et des encoches où le fond de la page
+   entre dans la photo pour loger un texte. Chaque encoche a ses deux raccords : un quart de
+   cercle du fond, posé juste à côté d'elle le long du bord, qui arrondit le coin de la photo.
+   Aucun clip-path : des boîtes du fond et des dégradés ronds, donc le contour suit le texte. */
+
+/* Les coins arrondis sont sur la photo, pas sur le cadre : un texte d'encoche logé dans un coin
+   n'est jamais rogné par l'arrondi. */
+.encoche {
+  position: relative;
+}
+
+.encoche__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--rayon);
+}
+
+.encoche__baie {
+  position: absolute;
+  z-index: 1;
+  padding: var(--encoche-air);
+  background: var(--fond);
+  color: var(--texte);
+}
+
+.encoche__baie::before,
+.encoche__baie::after {
+  content: "";
+  position: absolute;
+  width: var(--rayon);
+  height: var(--rayon);
+}
+
+/* Les quatre raccords possibles : le centre du cercle est le coin indiqué de la boîte */
+.encoche__baie--haut-droite::before,
+.encoche__baie--haut-droite::after,
+.encoche__baie--droite::after {
+  background: radial-gradient(circle at 0 100%, transparent var(--rayon-net), var(--fond) var(--rayon));
+}
+
+.encoche__baie--haut-gauche::before,
+.encoche__baie--haut-gauche::after,
+.encoche__baie--gauche::after {
+  background: radial-gradient(circle at 100% 100%, transparent var(--rayon-net), var(--fond) var(--rayon));
+}
+
+.encoche__baie--bas-gauche::before,
+.encoche__baie--bas-gauche::after,
+.encoche__baie--gauche::before {
+  background: radial-gradient(circle at 100% 0, transparent var(--rayon-net), var(--fond) var(--rayon));
+}
+
+.encoche__baie--bas-droite::before,
+.encoche__baie--bas-droite::after,
+.encoche__baie--droite::before {
+  background: radial-gradient(circle at 0 0, transparent var(--rayon-net), var(--fond) var(--rayon));
+}
+
+/* Les places : l'encoche colle au bord, son coin intérieur est arrondi, ses raccords la bordent.
+   Elle déborde d'un pixel (--joint) au-delà du bord de la photo, et son texte reste à sa place :
+   sans ce pixel, à certains zooms, le dernier pixel de la photo se voyait le long de l'encoche. */
+.encoche__baie--haut-droite {
+  top: 0;
+  right: 0;
+  margin: calc(var(--joint) * -1) calc(var(--joint) * -1) 0 0;
+  padding-top: var(--joint);
+  padding-right: var(--joint);
+  border-bottom-left-radius: var(--rayon);
+}
+
+.encoche__baie--haut-droite::before {
+  top: 0;
+  right: 100%;
+}
+
+.encoche__baie--haut-droite::after {
+  top: 100%;
+  right: 0;
+}
+
+.encoche__baie--haut-gauche {
+  top: 0;
+  left: 0;
+  margin: calc(var(--joint) * -1) 0 0 calc(var(--joint) * -1);
+  padding-top: var(--joint);
+  padding-left: var(--joint);
+  border-bottom-right-radius: var(--rayon);
+}
+
+.encoche__baie--haut-gauche::before {
+  top: 0;
+  left: 100%;
+}
+
+.encoche__baie--haut-gauche::after {
+  top: 100%;
+  left: 0;
+}
+
+.encoche__baie--bas-gauche {
+  bottom: 0;
+  left: 0;
+  margin: 0 0 calc(var(--joint) * -1) calc(var(--joint) * -1);
+  padding-bottom: var(--joint);
+  padding-left: var(--joint);
+  border-top-right-radius: var(--rayon);
+}
+
+.encoche__baie--bas-gauche::before {
+  bottom: 100%;
+  left: 0;
+}
+
+.encoche__baie--bas-gauche::after {
+  bottom: 0;
+  left: 100%;
+}
+
+.encoche__baie--bas-droite {
+  right: 0;
+  bottom: 0;
+  margin: 0 calc(var(--joint) * -1) calc(var(--joint) * -1) 0;
+  padding-right: var(--joint);
+  padding-bottom: var(--joint);
+  border-top-left-radius: var(--rayon);
+}
+
+.encoche__baie--bas-droite::before {
+  right: 0;
+  bottom: 100%;
+}
+
+.encoche__baie--bas-droite::after {
+  right: 100%;
+  bottom: 0;
+}
+
+.encoche__baie--droite {
+  top: 50%;
+  right: 0;
+  margin-right: calc(var(--joint) * -1);
+  padding-right: var(--joint);
+  border-radius: var(--rayon) 0 0 var(--rayon);
+  translate: 0 -50%;
+}
+
+.encoche__baie--droite::before {
+  right: 0;
+  bottom: 100%;
+}
+
+.encoche__baie--droite::after {
+  top: 100%;
+  right: 0;
+}
+
+.encoche__baie--gauche {
+  top: 50%;
+  left: 0;
+  margin-left: calc(var(--joint) * -1);
+  padding-left: var(--joint);
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+  translate: 0 -50%;
+}
+
+.encoche__baie--gauche::before {
+  bottom: 100%;
+  left: 0;
+}
+
+.encoche__baie--gauche::after {
+  top: 100%;
+  left: 0;
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "oyster-festival",
+    "titre": "Oyster Festival",
+    "quand": "Du jeudi au samedi, de 17h à 20h, tout le mois de décembre",
+    "texte": "Des huîtres Irish Ostra Regal avec un shot de Guinness : 1 huître et 1 shot 6.–, 3 huîtres 15.–, 6 huîtres 27.–, 3 huîtres et une petite Guinness 20.–.",
+    "image": {
+      "nom": "affiche-oyster-festival",
+      "largeurs": [400, 720, 1080],
+      "largeur": 1080,
+      "hauteur": 1518,
+      "alt": "Affiche The Great Oyster Festival : lettres noires au pinceau sur papier kraft et un verre de Guinness dessiné. Du jeudi au samedi de 17h à 20h, chaque semaine de décembre."
+    },
+    "lien": { "href": "menu/#tous-les-jours", "libelle": "Les huîtres à la carte" },
+    "au": "2026-12-31"
+  },
+  {
+    "id": "live-football-12-14-decembre",
+    "titre": "Live Football",
+    "quand": "Du samedi 12 au lundi 14 décembre",
+    "texte": "La Premier League du week-end sur grand écran : Liverpool vs Leeds, Man City vs Chelsea, Arsenal vs Bournemouth, Crystal Palace vs Man Utd, et les autres.",
+    "image": {
+      "nom": "affiche-live-football-12-14-decembre",
+      "largeurs": [400, 720, 1080],
+      "largeur": 2160,
+      "hauteur": 3055,
+      "alt": "Affiche Live Football Premier League du 12 au 14 décembre : Liverpool vs Leeds 16h00, Ipswich vs Newcastle 16h00, Man City vs Chelsea 18h30, Arsenal vs Bournemouth 15h00, Brighton vs Everton 15h00, Coventry vs Aston Villa 17h30, Crystal Palace vs Man Utd 20h00, Hull City vs Spurs 21h00."
+    },
+    "lien": { "href": "matchs/", "libelle": "Tous les matchs de la semaine" },
+    "au": "2026-12-14"
+  },
+  {
+    "id": "on-recrute",
+    "titre": "On recrute",
+    "quand": "Au bar et en cuisine",
+    "texte": "Le Great cherche des gens motivés pour rejoindre l’équipe du bar et de la cuisine.",
+    "image": {
+      "nom": "affiche-on-recrute",
+      "largeurs": [400, 720, 1080],
+      "largeur": 1080,
+      "hauteur": 1518,
+      "alt": "Affiche de recrutement « Be part of the one true way – Join us » : un dôme sous un grand soleil rouge et une foule les bras levés."
+    },
+    "lien": { "href": "infos/#jobs", "libelle": "Postuler" }
+  }
+]

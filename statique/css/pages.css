@@ -1,0 +1,81 @@
+/* Les pages intérieures, « plus normales » (réponse d'Eliott) : après leur entrée
+   (css/entree.css), le contenu sur une colonne de lecture. La page introuvable a seulement un
+   titre et une phrase, avant la liste géante. */
+
+.page {
+  padding-inline: var(--marge);
+}
+
+.page__tete {
+  display: grid;
+  gap: var(--ligne);
+  padding-block: var(--l-2);
+}
+
+.page__titre {
+  font-size: var(--taille-titre);
+  line-height: var(--interligne-serre);
+}
+
+.page__chapo {
+  max-width: var(--mesure);
+  font-size: var(--taille-presentation);
+  line-height: 1.3;
+}
+
+.page__reserver {
+  margin-top: var(--l-3);
+  font-size: var(--taille-intertitre);
+  line-height: 1.3;
+}
+
+/* Le sommaire de la page (menu) : des panneaux-flèches vert forêt qui pointent vers chaque
+   carte. Le panneau porte la flèche pleine, son lien une flèche un peu plus petite : au survol
+   et au clavier, le lien se vide, et il reste un trait vert autour du papier. */
+.sommaire ul {
+  display: flex;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+  gap: var(--l-demi);
+}
+
+.sommaire li {
+  padding: 0.125rem;
+  background: var(--foret);
+  clip-path: polygon(0 0, calc(100% - var(--pointe)) 0, 100% 50%, calc(100% - var(--pointe)) 100%, 0 100%);
+}
+
+.sommaire a {
+  /* Même pente que la flèche du panneau, 2 px en dedans */
+  --pointe-dedans: calc(var(--pointe) * 0.92);
+  display: block;
+  padding: 0.5em calc(var(--pointe) + 0.5em) 0.45em 0.65em;
+  background: var(--foret);
+  color: var(--sur-accent);
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - var(--pointe-dedans)) 0, 100% 50%, calc(100% - var(--pointe-dedans)) 100%, 0 100%);
+}
+
+/* Au clavier, la flèche découpe le contour de focus : le lien se vide donc, comme au survol,
+   et d'un coup (rien ne s'anime au clavier, UI-20) */
+.sommaire a:focus-visible {
+  background-color: var(--papier);
+  color: var(--foret);
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sommaire a:hover {
+    background-color: var(--papier);
+    color: var(--foret);
+  }
+}
+
+@media (min-width: 64em) {
+  .page__tete {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: var(--l-2);
+  }
+}

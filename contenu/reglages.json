@@ -1,0 +1,29 @@
+{
+  "nom": "The Great Escape",
+  "url": "https://the-great.ch/",
+  "adresse": { "rue": "Rue de la Madeleine 18", "npa": "1003", "ville": "Lausanne" },
+  "telephone": { "affiche": "021 312 31 94", "international": "+41213123194" },
+  "email": "bar.contact@the-great.ch",
+  "instagram": { "pseudo": "the.great.escape.lausanne", "lien": "https://www.instagram.com/the.great.escape.lausanne/" },
+  "facebook": { "lien": "https://www.facebook.com/TheGreatEscapeLausanne/" },
+  "carte": "https://www.google.com/maps/search/?api=1&query=The%20Great%20Escape%2C%20Rue%20de%20la%20Madeleine%2018%2C%201003%20Lausanne",
+  "horairesBar": {
+    "lundi": { "ouverture": "10:00", "fermeture": "01:00" },
+    "mardi": { "ouverture": "10:00", "fermeture": "01:00" },
+    "mercredi": { "ouverture": "10:00", "fermeture": "01:00" },
+    "jeudi": { "ouverture": "10:00", "fermeture": "01:00" },
+    "vendredi": { "ouverture": "10:00", "fermeture": "02:00" },
+    "samedi": { "ouverture": "10:00", "fermeture": "02:00" },
+    "dimanche": { "ouverture": "11:00", "fermeture": "01:00" }
+  },
+  "horairesCuisine": {
+    "lundi": { "ouverture": "12:00", "fermeture": "22:00" },
+    "mardi": { "ouverture": "12:00", "fermeture": "22:00" },
+    "mercredi": { "ouverture": "12:00", "fermeture": "22:30" },
+    "jeudi": { "ouverture": "12:00", "fermeture": "22:30" },
+    "vendredi": { "ouverture": "12:00", "fermeture": "22:30" },
+    "samedi": { "ouverture": "11:30", "fermeture": "22:30" },
+    "dimanche": { "ouverture": "11:30", "fermeture": "22:00" }
+  },
+  "remarqueHoraires": "Les horaires peuvent varier selon les matchs retransmis."
+}

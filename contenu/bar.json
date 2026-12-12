@@ -1,0 +1,50 @@
+{
+  "chapo": "Le Great Escape a ouvert en 2003, rue de la Madeleine. Des Lausannois, des étudiants, des expats, des sportifs : tout le monde y a sa place, et on fait en sorte que chacun s’y sente comme chez lui.",
+  "sections": [
+    {
+      "titre": "La terrasse",
+      "texte": "Dès qu’il fait beau, tout se passe dehors : une bière au soleil sur la terrasse, en plein centre de Lausanne.",
+      "image": {
+        "nom": "terrasse",
+        "largeurs": [640, 1024, 1600],
+        "largeur": 1920,
+        "hauteur": 1282,
+        "alt": "La terrasse du Great un soir d’été : des tables sous les grands arbres, des parasols rouges et blancs, des gens debout une bière à la main."
+      },
+      "galerie": [
+        { "legende": "Brunch le week-end", "image": { "nom": "brunch-avocat", "largeurs": [400, 736], "largeur": 736, "hauteur": 981, "alt": "Des tartines à l’avocat et à la courge, une limonade verte et une fleur jaune sur une table en bois." } },
+        { "image": { "nom": "brunch-table", "largeurs": [400, 736], "largeur": 736, "hauteur": 1308, "alt": "Une table de brunch vue d’en haut : pain perdu aux fruits rouges, bagel au saumon, smoothie vert et cappuccino." } }
+      ]
+    },
+    {
+      "titre": "Le sport en direct",
+      "texte": "Notre passion, c’est le sport en direct : la Premier League avant tout, les grands matchs des autres championnats européens, le Top 14 de rugby et le hockey. Pour voir un match qui n’est pas au programme, écrivez-nous.",
+      "image": {
+        "nom": "salle-des-matchs",
+        "largeurs": [480, 800, 1280, 1600],
+        "largeur": 1920,
+        "hauteur": 1084,
+        "alt": "Un match de foot projeté sur grand écran devant les clients du Great."
+      },
+      "galerie": [
+        { "image": { "nom": "wrap", "largeurs": [400, 735], "largeur": 735, "hauteur": 978, "alt": "Un homme mord dans un wrap garni de chou rouge et de poulet." } },
+        { "image": { "nom": "tacos", "largeurs": [400, 736], "largeur": 736, "hauteur": 981, "alt": "Deux tacos au bœuf et à la coriandre sur un plateau en métal, posé sur une caisse bleue." } }
+      ]
+    },
+    {
+      "titre": "À boire, à manger",
+      "texte": "Des bières artisanales d’ici et d’ailleurs, des vins et des spiritueux. En cuisine, des burgers au bœuf suisse et des produits locaux, un menu midi qui change chaque semaine et un brunch le week-end.",
+      "image": {
+        "nom": "salle",
+        "largeurs": [480, 800, 1280, 1600],
+        "largeur": 1920,
+        "hauteur": 1282,
+        "alt": "La salle du Great : tables en bois, une bougie allumée, des affiches collées sur la brique."
+      },
+      "galerie": [
+        { "legende": "En cuisine", "image": { "nom": "cuisine-plateau", "largeurs": [400, 736], "largeur": 736, "hauteur": 981, "alt": "Un cuisinier en tablier porte un bac de viande grillée dans la cuisine." } },
+        { "legende": "Produits locaux", "image": { "nom": "tomates", "largeurs": [400, 800, 1200], "largeur": 1200, "hauteur": 1499, "alt": "Des mains rincent des tomates sous le robinet d’un évier de cuisine, des légumes verts posés à côté." } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "tests/construction.test.ts"
+        ],
+        "createdAt": "2026-12-11T09:46:58.203Z",
+        "reason": "Claude: tests/construction.test.ts line 82 is a regular expression in a build test that checks the generated <img> markup, not an image shipped on the site"
+      }
+    ]
+  }
+}

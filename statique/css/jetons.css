@@ -1,0 +1,106 @@
+/* Jetons du Great : toutes les valeurs du site. Origine de chaque couleur et de chaque
+   taille dans DIRECTION-ARTISTIQUE.md (fiche couleur §7, fiche typographique §6, grille §8). */
+
+:root {
+  /* Couleurs relevées sur la matière du bar */
+  --papier: #fcfcfc;      /* papier de l'affiche Live Football (D6) */
+  --encre: #17120a;       /* encre du lettrage au pinceau de l'affiche Oyster (D5) */
+  --encre-douce: #5c554b; /* la même encre, éclaircie, pour le texte secondaire */
+  /* Vert forêt, demandé par Eliott le 12.12.2026 (« un vert forêt bien deep ») : le verre de
+     Guinness du post huîtres-Guinness (D8, relevé #0e2812), éclairci pour se lire vert et non
+     noir, oklch(0.30 0.06 150) */
+  --foret: #14361d;
+  --rouge: #ac2f33;       /* dates de l'affiche Live Football (D6) : page des matchs seulement */
+
+  /* Rôles */
+  --fond: var(--papier);
+  --texte: var(--encre);
+  --texte-secondaire: var(--encre-douce);
+  --filet: var(--encre);
+  --accent: var(--foret);
+  --sur-accent: var(--papier); /* l'encre ne se lit pas sur le vert (1,4:1) */
+  --selection: var(--foret);
+  --focus: var(--encre);
+
+  /* Typographie : Special Elite seule (D9), une graisse ; la hiérarchie passe par la taille */
+  --police: "Special Elite", "Courier New", Courier, monospace;
+  --taille-petite: 0.9375rem;
+  /* La barre sur les téléphones de moins de 360 px : le logo et les quatre rubriques y tiennent */
+  --taille-barre-etroite: 0.8125rem;
+  --taille-texte: 1.125rem;
+  --taille-presentation: clamp(1.375rem, 1.05rem + 1.45vw, 2.125rem);
+  --taille-intertitre: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --taille-titre: clamp(2.25rem, 1.75rem + 2.2vw, 3.5rem);
+  /* Le titre de chaque carte du menu : un chapitre, entre le nom de la page et les rubriques */
+  --taille-chapitre: clamp(2.25rem, 1.25rem + 3.6vw, 5.5rem);
+  /* Les rubriques de la liste géante prennent toute la largeur qu'on leur laisse, comme les noms
+     de R1 (demande d'Eliott, 11.12.2026). Le mot le plus long, « Brunch », mesure 3,44 em en
+     Special Elite : on divise par 3,5 pour garder du jeu. La largeur est celle de la liste (cqi),
+     barre de défilement déjà retirée. Sur ordinateur, la colonne des détails en prend une part. */
+  --taille-geant: clamp(5rem, (100cqi - 2 * var(--marge)) / 3.5, 12.5rem);
+  --geant-detail: clamp(18rem, 20cqi, 24rem);
+  /* La une de l'accueil : le nom et la ligne du bas remplissent la largeur, comme sur l'affiche.
+     Mesuré : « THE GREAT » = 5,1 em et « BAR-RESTAURANT » = 8,41 em en Special Elite. */
+  --taille-une: clamp(3.25rem, 19.2vw - 0.47rem, 8rem);
+  --taille-une-pied: clamp(2rem, 11.6vw - 0.28rem, 5rem);
+  --interligne: 1.45;
+  --interligne-serre: 1.15;
+  --interligne-geant: 0.95;
+  --approche-geant: -0.03em;
+  --mesure: 62ch;
+
+  /* Espacements : l'interligne du texte courant, 18 px × 1,45 ≈ 26 px (COMPO-01) */
+  --ligne: 1.625rem;
+  --l-quart: calc(var(--ligne) / 4);
+  --l-demi: calc(var(--ligne) / 2);
+  --l-et-demi: calc(var(--ligne) * 1.5);
+  --l-2: calc(var(--ligne) * 2);
+  --l-3: calc(var(--ligne) * 3);
+  --l-4: calc(var(--ligne) * 4);
+  --marge: calc(var(--ligne) * 0.75);
+
+  /* Le cadre des photos (principe 1, R2) : rayon des coins et des encoches = la marge de page */
+  --rayon: var(--marge);
+  --rayon-net: calc(var(--rayon) - 0.5px);
+  --encoche-air: var(--l-demi);
+  /* Ce qu'une encoche déborde au-delà du bord de la photo, pour qu'aucun fil de photo ne reste */
+  --joint: 1px;
+
+  /* La hauteur du panneau de l'en-tête (css/entete.css) */
+  --panneau-hauteur: 2.75rem;
+
+  /* Le panneau-flèche du logo (D1) : bande, puis pointe à barbes */
+  --pointe: 0.9em;
+  --bande-haut: 16%;
+  --bande-bas: 84%;
+  --filet-epais: 0.09375rem;
+
+  /* Mouvement (DIRECTION-ARTISTIQUE.md §9) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duree-pression: 120ms;
+  --duree-couleur: 150ms;
+  --pression: scale(0.97);
+
+  /* La case photo de la liste géante : une photo dans un cadre vert, posée de travers */
+  --case-largeur: clamp(13rem, 9rem + 9vw, 20rem);
+  --case-bord: var(--l-demi);
+  --case-inclinaison: -3deg;
+
+  /* Plans */
+  --plan-entete: 10;
+}
+
+@media (min-width: 48em) {
+  :root {
+    --marge: var(--ligne);
+    /* « THE GREAT ESCAPE » = 9,02 em : une ligne sur toute la largeur moins les marges */
+    --taille-une: clamp(4.5rem, 10.9vw - 0.36rem, 11rem);
+    --taille-une-pied: var(--taille-une);
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --taille-geant: clamp(11.5rem, (100cqi - 3 * var(--ligne) - var(--geant-detail)) / 3.5, 28.75rem);
+  }
+}

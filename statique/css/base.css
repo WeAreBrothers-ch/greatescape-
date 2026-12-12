@@ -1,0 +1,126 @@
+/* Le texte, les liens, le focus et les petites aides communes à toutes les pages. */
+
+html {
+  color-scheme: light;
+  background: var(--fond);
+  scroll-padding-top: calc(var(--l-3) + var(--l-demi));
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--police);
+  font-size: var(--taille-texte);
+  line-height: var(--interligne);
+  font-synthesis: none;
+  font-kerning: normal;
+  color: var(--texte);
+  background: var(--fond);
+  hyphens: manual;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: var(--interligne-serre);
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: currentColor;
+  transition: background-color var(--duree-couleur) ease, color var(--duree-couleur) ease, text-decoration-color var(--duree-couleur) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    background-color: var(--accent);
+    color: var(--sur-accent);
+    text-decoration-color: transparent;
+  }
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: 0.1875rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--sur-accent);
+}
+
+.evitement {
+  position: absolute;
+  top: var(--l-demi);
+  left: var(--marge);
+  z-index: calc(var(--plan-entete) + 1);
+  padding: var(--l-quart) var(--l-demi);
+  background: var(--encre);
+  color: var(--papier);
+  transform: translateY(-200%);
+}
+
+.evitement:focus-visible {
+  transform: none;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Une pression se sent (Emil Kowalski) : tout ce qui se presse se tasse un peu. Le panneau du
+   sommaire se tasse en entier, flèche et contour (css/pages.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .panneau a,
+  .presentation__tel {
+    transition: transform var(--duree-pression) var(--ease-out), background-color var(--duree-couleur) ease, color var(--duree-couleur) ease, text-decoration-color var(--duree-couleur) ease;
+  }
+
+  .sommaire li {
+    transition: transform var(--duree-pression) var(--ease-out);
+  }
+
+  .panneau a:active,
+  .presentation__tel:active,
+  .sommaire li:active {
+    transform: var(--pression);
+  }
+}
+
+/* Ouvert ou fermé, à l'heure du visiteur (navigateur/ouverture.ts) */
+.ouverture {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+
+.ouverture::before {
+  content: "";
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  border: var(--filet-epais) solid var(--encre);
+  border-radius: 50%;
+}
+
+.ouverture--ouvert::before {
+  background: var(--encre);
+}

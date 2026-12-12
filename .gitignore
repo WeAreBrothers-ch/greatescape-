@@ -1,0 +1,13 @@
+# Dépendances et constructions : se recréent avec npm install et npm run build
+node_modules/
+dist/
+.vercel/
+
+# Réglages locaux, jamais publiés
+.env
+.env.*
+secrets/
+.DS_Store
+
+# Cache de l'outil de relecture design, propre à chaque machine
+.impeccable/hook.cache.json

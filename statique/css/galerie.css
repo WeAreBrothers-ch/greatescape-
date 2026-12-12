@@ -1,0 +1,28 @@
+/* Les photos d'appoint (gabarits/galerie.ts) : deux côte à côte, debout, aux coins arrondis, la
+   légende en capitales dans l'encoche du bas comme tous les mots logés dans une photo. La
+   largeur se règle par page (--galerie-largeur) : les photos fournies font 500 à 1 200 px de
+   large, elles restent nettes jusqu'à 13rem chacune sur un écran Retina. */
+
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--l-demi);
+  max-width: var(--galerie-largeur, 26rem);
+}
+
+.galerie__photo {
+  aspect-ratio: 4 / 5;
+}
+
+.galerie__legende {
+  display: block;
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-serre);
+  text-transform: uppercase;
+}
+
+/* Une cible confortable au doigt pour le lien (44 px visés, UI-11) */
+a.galerie__legende {
+  padding-block: 0.6em;
+  margin-block: -0.6em;
+}

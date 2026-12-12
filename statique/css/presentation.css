@@ -1,0 +1,80 @@
+/* Deux phrases sous la une, et une photo qui porte dans son encoche ce qu'on vient chercher :
+   ouvert ou fermé, et le téléphone pour réserver (principe 1, demande d'Eliott du 12.12.2026 :
+   « applique notre DA » sur les nouvelles photos). Sur ordinateur, la photo remplit la ligne
+   jusqu'au bord, comme celles de la liste géante juste dessous. */
+
+.presentation {
+  display: grid;
+  gap: var(--ligne);
+  margin-top: var(--l-2);
+  /* La largeur de la colonne des photos se calcule sur toute la largeur, comme dans la liste */
+  container-type: inline-size;
+}
+
+.presentation > * {
+  margin-inline: var(--marge);
+}
+
+.presentation__texte {
+  max-width: 34ch;
+  font-size: var(--taille-presentation);
+  line-height: 1.3;
+}
+
+.presentation__photo {
+  aspect-ratio: 1;
+}
+
+/* En capitales, comme tout ce qui se loge dans une encoche */
+.presentation__pratique {
+  display: grid;
+  gap: var(--l-quart);
+  max-width: 14em;
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-serre);
+  text-transform: uppercase;
+}
+
+.presentation__tel {
+  display: inline-block;
+  padding-block: var(--l-quart);
+}
+
+@media (min-width: 48em) {
+  .presentation__photo {
+    width: min(100% - 2 * var(--marge), 30rem);
+    aspect-ratio: 5 / 4;
+  }
+}
+
+/* Sur ordinateur, comme une ligne de la liste géante : le texte, puis la photo jusqu'au bord,
+   à la hauteur du texte (12 lignes au moins) */
+@media (min-width: 64em) {
+  .presentation {
+    grid-template-columns: auto minmax(var(--geant-detail), 1fr);
+    align-items: end;
+    column-gap: var(--ligne);
+    margin-top: var(--l-3);
+  }
+
+  .presentation__texte {
+    margin-right: 0;
+  }
+
+  .presentation__photo {
+    align-self: stretch;
+    width: auto;
+    min-height: calc(var(--ligne) * 12);
+    margin-left: 0;
+    aspect-ratio: auto;
+  }
+
+  .presentation__photo > .encoche__photo {
+    position: absolute;
+    inset: 0;
+  }
+
+  .presentation__pratique {
+    max-width: none;
+  }
+}

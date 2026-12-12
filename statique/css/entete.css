@@ -1,0 +1,148 @@
+/* L'en-tête : la flèche du logo (D1), une bande vert forêt qui pointe à droite et porte les
+   rubriques, le logo en blanc comme l'original (D1), et le bouton pour réserver : une flèche
+   blanche dans la flèche verte. Fixe en haut, petite et opaque (UI-04). Demande d'Eliott du
+   12.12.2026 : « améliore la barre de navigation et les boutons », « un vert forêt bien deep ». */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: var(--plan-entete);
+  padding: var(--l-quart) var(--marge) 0;
+  background: var(--fond);
+}
+
+/* Sur les petits téléphones, le logo et les quatre rubriques doivent tenir dans la bande
+   (mesuré à 320 px : 314 px demandés pour 242 disponibles) : peu d'air autour des mots, puis
+   davantage dès 25em */
+.panneau {
+  --hauteur: var(--panneau-hauteur);
+  --focus: var(--sur-accent);
+  display: flex;
+  align-items: center;
+  gap: var(--l-quart);
+  min-height: var(--hauteur);
+  padding: 0 calc(var(--hauteur) * 0.6) 0 var(--l-quart);
+  background: var(--foret);
+  color: var(--sur-accent);
+  clip-path: polygon(0 0, calc(100% - var(--hauteur) * 0.45) 0, 100% 50%, calc(100% - var(--hauteur) * 0.45) 100%, 0 100%);
+  font-size: var(--taille-barre-etroite);
+}
+
+.panneau a {
+  display: flex;
+  align-items: center;
+  min-height: var(--hauteur);
+  padding: 0 0.2rem;
+  color: inherit;
+  text-decoration-color: transparent;
+  white-space: nowrap;
+}
+
+/* La flèche découpe tout ce qui dépasse : le contour de focus se dessine donc dedans */
+.panneau a:focus-visible {
+  outline-offset: -0.375rem;
+}
+
+.panneau__logo {
+  flex: none;
+}
+
+.panneau__logo img {
+  width: auto;
+  height: calc(var(--hauteur) * 0.8);
+}
+
+.panneau__liens {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.125rem;
+}
+
+/* La page où l'on est : soulignée d'un trait épais. Les autres rubriques se soulignent d'un
+   trait fin au survol : la couleur seule change, rien ne bouge (MV-03). */
+.panneau__liens a[aria-current="page"] {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.35em;
+}
+
+/* Réserver : le papier dans le vert, en flèche comme le panneau, le numéro en entier */
+.panneau .panneau__tel {
+  --focus: var(--foret);
+  display: none;
+  min-height: auto;
+  margin-left: auto;
+  padding: 0.35em calc(var(--pointe) + 0.5em) 0.3em 0.75em;
+  background: var(--papier);
+  color: var(--foret);
+  clip-path: polygon(0 0, calc(100% - var(--pointe)) 0, 100% 50%, calc(100% - var(--pointe)) 100%, 0 100%);
+}
+
+.panneau .panneau__tel:focus-visible {
+  outline-offset: -0.25rem;
+}
+
+.panneau__tel-mot {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panneau a:hover {
+    background-color: transparent;
+    color: inherit;
+    text-decoration-color: currentColor;
+  }
+
+  /* Réserver garde ses couleurs au survol : seul le trait apparaît sous le numéro */
+  .panneau .panneau__tel:hover {
+    background-color: var(--papier);
+    color: var(--foret);
+  }
+}
+
+@media (min-width: 22.5em) {
+  .panneau {
+    font-size: var(--taille-petite);
+  }
+}
+
+@media (min-width: 25em) {
+  .panneau {
+    gap: var(--l-demi);
+    padding-left: var(--l-demi);
+  }
+
+  .panneau a {
+    padding: 0 var(--l-quart);
+  }
+
+  .panneau__logo {
+    margin-right: var(--l-quart);
+  }
+}
+
+@media (min-width: 40em) {
+  .panneau {
+    --hauteur: 3rem;
+    font-size: var(--taille-texte);
+  }
+
+  .panneau__liens {
+    gap: var(--l-quart);
+  }
+
+  .panneau .panneau__tel {
+    display: flex;
+  }
+}
+
+@media (min-width: 64em) {
+  .panneau__liens {
+    gap: var(--l-demi);
+  }
+
+  .panneau__tel-mot {
+    display: inline;
+    margin-right: 0.5ch;
+  }
+}

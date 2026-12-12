@@ -1,0 +1,107 @@
+/* Le pied de page : un aplat vert forêt, le seul grand aplat du site, le logo en blanc comme
+   l'original (D1). Le texte y est blanc : l'encre ne se lit pas sur le vert. */
+
+.pied {
+  --fond: var(--foret);
+  --texte: var(--sur-accent);
+  --focus: var(--sur-accent);
+  display: grid;
+  gap: var(--l-2) var(--ligne);
+  margin-top: var(--l-4);
+  padding: var(--l-2) var(--marge) var(--l-3);
+  background: var(--fond);
+  color: var(--texte);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pied a:hover {
+    background-color: var(--papier);
+    color: var(--foret);
+  }
+}
+
+.pied__logo {
+  display: block;
+  width: min(15rem, 60%);
+}
+
+.pied__logo img {
+  width: 100%;
+}
+
+.pied__bloc {
+  display: grid;
+  align-content: start;
+  gap: 0;
+}
+
+.pied__titre {
+  margin-bottom: var(--l-quart);
+  font-size: var(--taille-intertitre);
+}
+
+.pied__fort {
+  font-size: var(--taille-intertitre);
+}
+
+.pied__note {
+  margin-top: var(--l-quart);
+  font-size: var(--taille-petite);
+}
+
+.pied__reseaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--l-demi) var(--ligne);
+}
+
+.pied__reseaux a {
+  display: inline-block;
+  padding-block: var(--l-quart);
+}
+
+/* Tableau des horaires (pied de page, menu, infos) */
+.horaires {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.horaires__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--ligne);
+  max-width: 24rem;
+}
+
+@media (min-width: 48em) {
+  .pied {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pied__logo {
+    grid-row: span 2;
+  }
+}
+
+@media (min-width: 64em) {
+  .pied {
+    grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .pied__logo {
+    grid-row: span 2;
+    width: min(17rem, 90%);
+  }
+
+  .pied__reseaux {
+    grid-column: 2 / -1;
+  }
+}
+
+/* Une cible confortable au doigt pour chaque lien du pied (44 px visés, UI-11) */
+.pied__bloc a {
+  display: inline-block;
+  padding-block: 0.6em;
+}

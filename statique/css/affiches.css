@@ -1,0 +1,103 @@
+/* « À l'affiche » (principe 4) : les vraies affiches du bar. La première, l'événement du
+   moment, est la plus grande ; les autres la suivent, plus petites. */
+
+.affiches {
+  margin-top: var(--l-4);
+  padding-inline: var(--marge);
+}
+
+.affiches__titre {
+  margin-bottom: var(--ligne);
+  font-size: var(--taille-titre);
+}
+
+.affiches__liste {
+  display: grid;
+  gap: var(--l-2) var(--ligne);
+}
+
+.affiche {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--l-quart);
+}
+
+.affiche__image {
+  width: 100%;
+  margin-bottom: var(--l-quart);
+  border: var(--filet-epais) solid var(--encre);
+}
+
+.affiche__nom {
+  font-size: var(--taille-intertitre);
+}
+
+.affiche__quand {
+  color: var(--texte-secondaire);
+}
+
+.affiche__texte {
+  max-width: var(--mesure);
+}
+
+.affiche__suite {
+  margin-top: var(--l-quart);
+}
+
+/* Toute l'affiche mène au lien, qui garde son libellé pour les lecteurs d'écran */
+.affiche__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .affiche:hover .affiche__lien {
+    background-color: var(--accent);
+    color: var(--sur-accent);
+    text-decoration-color: transparent;
+  }
+}
+
+/* Au clavier, le contour entoure toute l'affiche, puisque toute l'affiche est le lien */
+.affiche:has(.affiche__lien:focus-visible) {
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: var(--l-quart);
+}
+
+.affiche__lien:focus-visible {
+  outline-color: transparent;
+}
+
+@media (min-width: 48em) {
+  .affiches__liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .affiche--1 {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--ligne);
+  }
+
+  .affiche--1 .affiche__image {
+    grid-row: 1 / span 5;
+  }
+}
+
+@media (min-width: 64em) {
+  .affiches__liste {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr);
+    align-items: end;
+  }
+
+  .affiche--1 {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .affiche--1 .affiche__image {
+    grid-row: auto;
+  }
+}

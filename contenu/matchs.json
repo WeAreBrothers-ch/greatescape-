@@ -1,0 +1,45 @@
+[
+  { "sport": "hockey", "debut": "2026-12-04T19:45", "affiche": "Kloten vs Lausanne HC" },
+  { "sport": "hockey", "debut": "2026-12-05T19:45", "affiche": "Lausanne HC vs Zug" },
+  { "sport": "rugby", "debut": "2026-12-05T14:30", "affiche": "Toulouse vs Racing 92" },
+  { "sport": "rugby", "debut": "2026-12-05T16:35", "affiche": "Top 14 Multiplex" },
+  { "sport": "rugby", "debut": "2026-12-05T21:00", "affiche": "Pau vs Stade Français" },
+  { "sport": "rugby", "debut": "2026-12-06T21:01", "affiche": "Toulon vs Bordeaux Bègles" },
+
+  { "sport": "foot", "debut": "2026-12-09T18:45", "affiche": "Bratislava vs Shakhtar" },
+  { "sport": "foot", "debut": "2026-12-09T18:45", "affiche": "Real Betis vs Como" },
+  { "sport": "foot", "debut": "2026-12-09T21:00", "affiche": "Arsenal vs Real Madrid" },
+  { "sport": "foot", "debut": "2026-12-09T21:00", "affiche": "Liverpool vs FC Porto" },
+  { "sport": "foot", "debut": "2026-12-09T21:00", "affiche": "Dortmund vs Inter Milan" },
+  { "sport": "foot", "debut": "2026-12-09T21:00", "affiche": "PSV vs Atletico Madrid" },
+
+  { "sport": "foot", "debut": "2026-12-10T18:45", "affiche": "Marseille vs Celta Vigo" },
+  { "sport": "foot", "debut": "2026-12-10T18:45", "affiche": "Hapoel Be’er Sheva vs Juventus" },
+  { "sport": "foot", "debut": "2026-12-10T18:45", "affiche": "FC Copenhagen vs Lugano" },
+  { "sport": "foot", "debut": "2026-12-10T21:00", "affiche": "AC Milan vs Sunderland" },
+  { "sport": "foot", "debut": "2026-12-10T21:00", "affiche": "Brighton vs Monaco" },
+  { "sport": "foot", "debut": "2026-12-10T21:00", "affiche": "Benfica vs OFI Crete" },
+
+  { "sport": "foot", "debut": "2026-12-11T20:45", "affiche": "Udinese vs Frosinone" },
+
+  { "sport": "foot", "debut": "2026-12-12T16:00", "affiche": "Liverpool vs Leeds" },
+  { "sport": "foot", "debut": "2026-12-12T16:00", "affiche": "Ipswich vs Newcastle" },
+  { "sport": "foot", "debut": "2026-12-12T17:15", "affiche": "PSG vs Paris FC" },
+  { "sport": "foot", "debut": "2026-12-12T18:30", "affiche": "Man City vs Chelsea" },
+  { "sport": "foot", "debut": "2026-12-12T18:30", "affiche": "Mönchengladbach vs Frankfurt" },
+
+  { "sport": "foot", "debut": "2026-12-13T12:30", "affiche": "Lazio vs Roma" },
+  { "sport": "foot", "debut": "2026-12-13T15:00", "affiche": "Inter Milan vs Torino" },
+  { "sport": "foot", "debut": "2026-12-13T15:00", "affiche": "Arsenal vs Bournemouth" },
+  { "sport": "foot", "debut": "2026-12-13T15:00", "affiche": "Brighton vs Everton" },
+  { "sport": "foot", "debut": "2026-12-13T17:30", "affiche": "Coventry vs Aston Villa" },
+  { "sport": "foot", "debut": "2026-12-13T17:30", "affiche": "Hoffenheim vs Bayern Munich" },
+  { "sport": "foot", "debut": "2026-12-13T19:30", "affiche": "Werder Bremen vs Bayer Leverkusen" },
+  { "sport": "foot", "debut": "2026-12-13T20:00", "affiche": "Crystal Palace vs Man Utd" },
+  { "sport": "foot", "debut": "2026-12-13T20:45", "affiche": "Napoli vs AC Milan" },
+  { "sport": "foot", "debut": "2026-12-13T20:45", "affiche": "Lyon vs Marseille" },
+
+  { "sport": "foot", "debut": "2026-12-14T18:30", "affiche": "Atalanta vs Genoa" },
+  { "sport": "foot", "debut": "2026-12-14T20:45", "affiche": "Juventus vs Monza" },
+  { "sport": "foot", "debut": "2026-12-14T21:00", "affiche": "Hull City vs Tottenham Hotspur" }
+]
