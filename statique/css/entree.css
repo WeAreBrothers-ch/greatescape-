@@ -1,8 +1,7 @@
-/* L'entrée des pages intérieures (principe 1, R2), sur le modèle de la une : le nom de la page à
-   la taille de la liste géante, puis une photo-affiche dont les encoches portent l'essentiel.
-   Sur téléphone la photo est debout (4:5) comme la une ; sur ordinateur, elle prend la hauteur
-   qui reste dans l'écran, pour que le nom et toute la photo se voient d'un coup.
-   La largeur de référence est celle de l'entrée (cqi), comme pour la liste géante. */
+/* L'entrée des pages intérieures (principe 1) : la ligne de la liste géante, posée en haut de sa
+   page. Sur ordinateur, le mot à gauche, sa photo à droite sur la même hauteur, l'info dans
+   l'encoche : le contenu commence dès le premier écran. Sur téléphone et tablette, la photo passe
+   sous le mot, couchée. La largeur de référence est celle de l'entrée (cqi). */
 
 .entree {
   display: grid;
@@ -15,8 +14,7 @@
   margin-inline: var(--marge);
 }
 
-/* Le même mot, à la même taille, que dans la liste géante ; sans jambage, on reprend le vide
-   sous la ligne de base pour que la photo vienne sous le mot */
+/* Sans jambage, on reprend le vide sous la ligne de base pour que la photo vienne sous le mot */
 .entree__titre {
   margin-bottom: -0.24em;
   font-size: var(--taille-geant);
@@ -26,129 +24,59 @@
 }
 
 .entree__photo {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 2;
 }
 
 .entree__chapo {
-  max-width: var(--mesure);
-  padding-bottom: var(--l-2);
+  max-width: 40ch;
+  margin-top: var(--ligne);
   font-size: var(--taille-presentation);
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
-/* Les mots logés dans les encoches : en capitales, comme l'adresse et l'année de la une */
+/* Les mots logés dans l'encoche : en capitales, comme l'adresse de la une */
 .entree__texte,
-.entree__fort,
-.entree .encoche__baie .horaires {
-  text-transform: uppercase;
-}
-
-.entree__texte {
-  max-width: 13em;
+.entree__ouverture {
+  max-width: 14em;
   font-size: var(--taille-texte);
   line-height: var(--interligne-serre);
-}
-
-.entree__fort {
-  font-size: var(--taille-intertitre);
-  line-height: 0.95;
-}
-
-.entree__fort a {
-  display: inline-block;
-  padding-block: 0.3em;
-}
-
-.entree .encoche__baie--haut-droite,
-.entree .encoche__baie--droite {
-  text-align: right;
-}
-
-.entree .encoche__baie--haut-droite .entree__texte,
-.entree .encoche__baie--droite .entree__texte {
-  margin-left: auto;
-}
-
-/* Une liste de mots en capitales, un par ligne (les sports des matchs) */
-.entree__liste {
-  padding: 0;
-  font-size: var(--taille-intertitre);
-  line-height: 0.95;
-  list-style: none;
   text-transform: uppercase;
 }
 
-/* Les horaires de la cuisine (menu). Sur téléphone, ils passent sous la photo : dans une
-   encoche, leurs quatre lignes cachaient plus de la moitié de la salle et touchaient le sommaire
-   à 320 px. Dès 48em, ils logent dans l'encoche du haut. Le tableau est écrit deux fois ; une
-   seule copie est affichée, donc lue, à chaque taille d'écran. */
-.encoche__baie:has(> .entree__horaires) {
-  display: none;
-}
-
-.entree__chapo .horaires {
-  margin-top: var(--l-quart);
-  font-size: var(--taille-texte);
-}
-
-/* Ouvert ou fermé (infos) : écrit dans le navigateur ; sans JavaScript, pas d'encoche vide */
+/* Ouvert ou fermé : écrit dans le navigateur ; sans JavaScript, pas d'encoche vide */
 .encoche__baie:has(> .ouverture[hidden]) {
   display: none;
 }
 
-.entree__ouverture {
-  max-width: 10em;
-  font-size: var(--taille-texte);
-  line-height: var(--interligne-serre);
-  text-align: left;
-  text-transform: uppercase;
-}
-
-/* Le sommaire du menu, dans l'encoche du bas : les flèches l'une sous l'autre sur téléphone */
-.entree .sommaire ul {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--l-quart);
-}
-
 @media (min-width: 48em) {
   .entree__photo {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+@media (min-width: 64em) {
+  .entree {
+    grid-template-columns: auto minmax(var(--geant-detail), 1fr);
+    column-gap: var(--ligne);
+  }
+
+  .entree__titre {
+    margin-right: 0;
+  }
+
+  .entree__photo {
+    margin-left: 0;
     aspect-ratio: auto;
-    /* L'écran moins l'en-tête (3,5rem), l'air au-dessus du nom, sous la photo et entre les deux
-       (6,5rem) et la ligne du nom (0,95 − 0,24 = 0,71 × la taille géante) */
-    height: clamp(18rem, 100svh - 10rem - 0.71 * var(--taille-geant), (100cqi - 2 * var(--marge)) / 2);
   }
 
-  .entree__texte {
-    max-width: none;
-    font-size: var(--taille-intertitre);
+  .entree__photo > .encoche__photo {
+    position: absolute;
+    inset: 0;
   }
 
-  .entree__fort,
-  .entree__liste {
-    font-size: var(--taille-titre);
-  }
-
-  .encoche__baie:has(> .entree__horaires) {
-    display: block;
-  }
-
-  .entree__chapo:has(> .entree__horaires) {
-    display: none;
-  }
-
-  .entree .encoche__baie .horaires {
-    margin-top: var(--l-quart);
-    text-align: left;
-  }
-
-  .entree__ouverture {
-    max-width: 12em;
-    font-size: var(--taille-intertitre);
-  }
-
-  .entree .sommaire ul {
-    flex-direction: row;
-    gap: var(--l-demi);
+  .entree__chapo {
+    grid-column: 1 / -1;
+    max-width: 60ch;
+    margin-top: var(--l-2);
   }
 }

@@ -12,13 +12,15 @@
       "largeur": 1920,
       "hauteur": 1282,
       "alt": "La terrasse du Great un soir d’été : des tables sous les grands arbres, des parasols rouges et blancs, des gens debout une bière à la main."
-    },
-    "salle": {
-      "nom": "salle",
-      "largeurs": [480, 800, 1280, 1600],
-      "largeur": 1920,
-      "hauteur": 1282,
-      "alt": "La salle du Great : tables en bois, une bougie allumée, des affiches collées sur la brique."
+    }
+  },
+  "rubriques": {
+    "menu": {
+      "nom": "cuisine-plateau",
+      "largeurs": [400, 736],
+      "largeur": 736,
+      "hauteur": 981,
+      "alt": "Un cuisinier en tablier porte un bac de viande grillée dans la cuisine."
     },
     "matchs": {
       "nom": "salle-des-matchs",
@@ -27,30 +29,26 @@
       "hauteur": 1084,
       "alt": "Un match de foot projeté sur grand écran devant les clients du Great."
     },
-    "huitres": {
-      "nom": "huitres-guinness",
-      "largeurs": [400, 600],
-      "largeur": 632,
-      "hauteur": 412,
-      "alt": "Trois verres de Guinness, une huître posée sur chacun, sur une planche en bois du bar."
-    },
     "brunch": {
-      "nom": "brunch",
-      "largeurs": [400, 600],
-      "largeur": 632,
-      "hauteur": 516,
-      "alt": "Le brunch du Great : deux œufs pochés sur des épinards, et un cappuccino."
+      "nom": "brunch-avocat",
+      "largeurs": [400, 736],
+      "largeur": 736,
+      "hauteur": 981,
+      "alt": "Des tartines à l’avocat et à la courge, une limonade verte et une fleur jaune sur une table en bois."
+    },
+    "bar": {
+      "nom": "salle",
+      "largeurs": [480, 800, 1280, 1600],
+      "largeur": 1920,
+      "hauteur": 1282,
+      "alt": "La salle du Great : tables en bois, une bougie allumée, des affiches collées sur la brique."
+    },
+    "infos": {
+      "nom": "cuisiniers",
+      "largeurs": [400, 736],
+      "largeur": 736,
+      "hauteur": 981,
+      "alt": "Deux cuisiniers en tablier cachent leur visage derrière une poêle, dans la cuisine."
     }
-  },
-  "photoPresentation": { "nom": "tomates", "largeurs": [400, 800, 1200], "largeur": 1200, "hauteur": 1499, "alt": "Des mains rincent des tomates sous le robinet d’un évier de cuisine, des légumes verts posés à côté." },
-  "appoints": {
-    "menu": { "nom": "frites", "largeurs": [400, 500], "largeur": 500, "hauteur": 750, "alt": "Des frites dorées au sel et au romarin." }
-  },
-  "survol": {
-    "menu": { "nom": "burger", "largeurs": [400, 800, 1178], "largeur": 1178, "hauteur": 1545, "alt": "Un cheeseburger aux oignons confits, aux piments et à la sauce barbecue." },
-    "matchs": { "nom": "wrap", "largeurs": [400, 735], "largeur": 735, "hauteur": 978, "alt": "Un homme mord dans un wrap garni de chou rouge et de poulet." },
-    "brunch": { "nom": "brunch-avocat", "largeurs": [400, 736], "largeur": 736, "hauteur": 981, "alt": "Des tartines à l’avocat et à la courge, une limonade verte et une fleur jaune sur une table en bois." },
-    "bar": { "nom": "cuisine-plateau", "largeurs": [400, 736], "largeur": 736, "hauteur": 981, "alt": "Un cuisinier en tablier porte un bac de viande grillée dans la cuisine." },
-    "infos": { "nom": "cuisiniers", "largeurs": [400, 736], "largeur": 736, "hauteur": 981, "alt": "Deux cuisiniers en tablier cachent leur visage derrière une poêle, dans la cuisine." }
   }
 }

@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { instantLocal } from "../commun/temps.ts";
 import { documentHtml } from "./gabarits/document.ts";
 import { pagesDuSite, type PageAEcrire } from "./pages.ts";
+import { retirerPhotosProvisoires } from "./photos-provisoires.ts";
 import { chargerContenu } from "./sources.ts";
 
 const RACINE = fileURLToPath(new URL("../../", import.meta.url));
@@ -17,7 +18,11 @@ export interface OptionsConstruction {
   readonly maintenant: Date;
   readonly dossierContenu: string;
   readonly sortie: string;
+  /** Pour l'aperçu local seulement : garde les photos provisoires des fiches, avec leur mention. */
+  readonly photosProvisoires?: boolean;
 }
+
+const OPTION_PROVISOIRES = "--photos-provisoires";
 
 function planDuSite(url: string, pages: readonly PageAEcrire[]): string {
   const adresses = pages
@@ -27,7 +32,8 @@ function planDuSite(url: string, pages: readonly PageAEcrire[]): string {
 }
 
 export async function construire(options: OptionsConstruction): Promise<readonly string[]> {
-  const contenu = await chargerContenu(options.dossierContenu);
+  const lu = await chargerContenu(options.dossierContenu);
+  const contenu = options.photosProvisoires === true ? lu : { ...lu, cartes: retirerPhotosProvisoires(lu.cartes) };
   const instant = instantLocal(options.maintenant);
   const pages = pagesDuSite(contenu, instant);
   await rm(options.sortie, { recursive: true, force: true });
@@ -46,7 +52,7 @@ export async function construire(options: OptionsConstruction): Promise<readonly
 const lanceDirectement = process.argv[1] !== undefined && fileURLToPath(import.meta.url) === process.argv[1];
 
 if (lanceDirectement) {
-  construire({ maintenant: new Date(), dossierContenu: join(RACINE, "contenu"), sortie: join(RACINE, "dist") })
+  construire({ maintenant: new Date(), dossierContenu: join(RACINE, "contenu"), sortie: join(RACINE, "dist"), photosProvisoires: process.argv.includes(OPTION_PROVISOIRES) })
     .then((fichiers) => process.stdout.write(`Site construit dans dist/ : ${fichiers.join(", ")}\n`))
     .catch((erreur: unknown) => {
       process.stderr.write(`Construction impossible : ${erreur instanceof Error ? erreur.message : String(erreur)}\n`);

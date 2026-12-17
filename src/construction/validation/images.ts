@@ -1,7 +1,7 @@
-/* Les images décrites dans le contenu : une image du site, et les photos d'appoint. */
+/* Une image du site décrite dans le contenu. */
 
-import type { ImageDuSite, PhotoDAppoint } from "../../commun/types.ts";
-import { ContenuInvalide, liste, nombre, objet, texte, texteFacultatif } from "./lecture.ts";
+import type { ImageDuSite } from "../../commun/types.ts";
+import { ContenuInvalide, liste, nombre, objet, texte } from "./lecture.ts";
 
 export function lireImage(valeur: unknown, chemin: string): ImageDuSite {
   const brut = objet(valeur, chemin);
@@ -15,16 +15,4 @@ export function lireImage(valeur: unknown, chemin: string): ImageDuSite {
     hauteur: nombre(brut["hauteur"], `${chemin}.hauteur`),
     alt: texte(brut["alt"], `${chemin}.alt`),
   };
-}
-
-/** Absente : aucune photo d'appoint. Présente : une liste d'une à quatre photos. */
-export function lireGalerie(valeur: unknown, chemin: string): readonly PhotoDAppoint[] | undefined {
-  if (valeur === undefined) return undefined;
-  const elements = liste(valeur, chemin);
-  if (elements.length === 0 || elements.length > 4) throw new ContenuInvalide(chemin, "une à quatre photos étaient attendues");
-  return elements.map((element, index) => {
-    const brut = objet(element, `${chemin}[${index}]`);
-    const legende = texteFacultatif(brut["legende"], `${chemin}[${index}].legende`);
-    return { image: lireImage(brut["image"], `${chemin}[${index}].image`), ...(legende === undefined ? {} : { legende }) };
-  });
 }

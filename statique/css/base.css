@@ -3,7 +3,7 @@
 html {
   color-scheme: light;
   background: var(--fond);
-  scroll-padding-top: calc(var(--l-3) + var(--l-demi));
+  scroll-padding-top: calc(var(--entete-hauteur) + var(--ligne));
 }
 
 body {
@@ -37,14 +37,13 @@ a {
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.2em;
   text-decoration-color: currentColor;
-  transition: background-color var(--duree-couleur) ease, color var(--duree-couleur) ease, text-decoration-color var(--duree-couleur) ease;
+  transition: color var(--duree-couleur) ease, text-decoration-color var(--duree-couleur) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   a:hover {
-    background-color: var(--accent);
-    color: var(--sur-accent);
-    text-decoration-color: transparent;
+    color: var(--accent);
+    text-decoration-thickness: 0.16em;
   }
 }
 
@@ -86,21 +85,38 @@ main:focus {
   white-space: nowrap;
 }
 
-/* Une pression se sent (Emil Kowalski) : tout ce qui se presse se tasse un peu. Le panneau du
-   sommaire se tasse en entier, flèche et contour (css/pages.css). */
+/* Le bouton du site : un aplat vert aux coins arrondis, comme les photos. Au survol, il garde ses
+   couleurs et un trait apparaît sous le mot, comme dans la barre de navigation. */
+.bouton {
+  display: inline-block;
+  padding: 0.7em 1.1em 0.6em;
+  border-radius: var(--rayon-petit);
+  background: var(--accent);
+  color: var(--sur-accent);
+  text-decoration-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bouton:hover {
+    color: var(--sur-accent);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Une pression se sent (Emil Kowalski) : tout ce qui se presse se tasse un peu. */
 @media (prefers-reduced-motion: no-preference) {
   .panneau a,
-  .presentation__tel {
+  .bouton {
     transition: transform var(--duree-pression) var(--ease-out), background-color var(--duree-couleur) ease, color var(--duree-couleur) ease, text-decoration-color var(--duree-couleur) ease;
   }
 
-  .sommaire li {
+  .choix__mot {
     transition: transform var(--duree-pression) var(--ease-out);
   }
 
   .panneau a:active,
-  .presentation__tel:active,
-  .sommaire li:active {
+  .bouton:active,
+  .choix a:active .choix__mot {
     transform: var(--pression);
   }
 }
@@ -123,4 +139,25 @@ main:focus {
 
 .ouverture--ouvert::before {
   background: var(--encre);
+}
+
+/* Un nom et son prix (gabarits/prix.ts) : les points de conduite mènent l'œil de l'un à l'autre */
+.prix {
+  display: flex;
+  align-items: last baseline;
+  gap: 0.5em;
+  font-size: var(--taille-plat);
+  line-height: 1.25;
+}
+
+.prix:has(.prix__montant)::before {
+  content: "";
+  order: 1;
+  flex: 1 1 1.5rem;
+  border-bottom: 0.125rem dotted var(--texte-secondaire);
+}
+
+.prix__montant {
+  order: 2;
+  white-space: nowrap;
 }

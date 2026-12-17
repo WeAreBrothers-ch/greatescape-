@@ -22,11 +22,16 @@ export interface OptionsCadre extends Omit<OptionsImage, "classe"> {
   readonly classe?: string;
 }
 
+/** L'ouverture seule : dans une photo, ou dans un aplat de couleur (gabarits/fiches.ts). */
+export function baie({ place, classe, contenu }: Encoche): Html {
+  return html`<div class="encoche__baie encoche__baie--${place}${classe === undefined ? "" : ` ${classe}`}">${contenu}</div>`;
+}
+
 export function photoEncochee(photo: ImageDuSite, options: OptionsCadre, encoches: readonly Encoche[]): Html {
   const { classe, ...optionsImage } = options;
   const classes = classe === undefined ? "encoche" : `encoche ${classe}`;
   return html`<div class="${classes}">
     ${image(photo, { ...optionsImage, classe: "encoche__photo" })}
-    ${encoches.map((encoche) => html`<div class="encoche__baie encoche__baie--${encoche.place}${encoche.classe === undefined ? "" : ` ${encoche.classe}`}">${encoche.contenu}</div>`)}
+    ${encoches.map(baie)}
   </div>`;
 }

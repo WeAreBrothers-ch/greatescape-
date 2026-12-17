@@ -1,39 +1,28 @@
-/* L'accueil : la une, deux phrases sur le Great et une photo qui porte l'ouverture et le
-   téléphone dans son encoche (principe 1), la liste géante, les affiches. */
+/* L'accueil, dans l'ordre du visiteur : la une (où on est), deux phrases et le téléphone (ce que
+   c'est, comment réserver), la liste géante (où aller), les événements du moment. */
 
-import type { ContenuGreat, Horaires } from "../../commun/types.ts";
+import type { ContenuGreat } from "../../commun/types.ts";
 import { html, t, type Html } from "../html.ts";
 import { affiches } from "./affiches.ts";
-import { photoEncochee } from "./encoche.ts";
 import { listeGeante } from "./liste-geante.ts";
+import { ouverture } from "./ouverture.ts";
 import { une } from "./une.ts";
 
-/** Rempli dans le navigateur à l'heure du visiteur (navigateur/ouverture.ts) ; caché sans JavaScript. */
-export function ouverture(horaires: Horaires, classe: string): Html {
-  return html`<p class="ouverture ${classe}" data-ouverture="${JSON.stringify(horaires)}" hidden></p>`;
-}
-
-/** Sur ordinateur, la photo prend la colonne des photos de la liste géante, juste dessous. */
-function presentation(contenu: ContenuGreat, racine: string): Html {
-  const { reglages } = contenu;
-  const pratique = html`<div class="presentation__pratique">
-    ${ouverture(reglages.horairesBar, "presentation__ouverture")}
-    <p><a class="presentation__tel" href="tel:${reglages.telephone.international}">Réserver une table : ${reglages.telephone.affiche}</a></p>
-  </div>`;
-  const photo = photoEncochee(
-    contenu.accueil.photoPresentation,
-    { racine, tailles: "(min-width: 64em) 55vw, (min-width: 48em) 30rem, 100vw", classe: "presentation__photo" },
-    [{ place: "bas-gauche", contenu: pratique }],
-  );
+/** Aucune photo ici : ce passage calme sépare la grande photo de la une et la liste géante. */
+function presentation({ accueil, reglages }: ContenuGreat): Html {
+  const { affiche, international } = reglages.telephone;
   return html`<section class="presentation" aria-label="Le Great en deux phrases">
-  <p class="presentation__texte">${t(contenu.accueil.presentation)}</p>
-  ${photo}
+  <p class="presentation__texte">${t(accueil.presentation)}</p>
+  <div class="presentation__pratique">
+    ${ouverture(reglages.horairesBar, "bar", "presentation__ouverture")}
+    <p><a class="bouton" href="tel:${international}">Réserver : ${affiche}</a></p>
+  </div>
 </section>`;
 }
 
 export function pageAccueil(contenu: ContenuGreat, racine: string, instant: string): Html {
   return html`${une(contenu.accueil, contenu.reglages, racine)}
-${presentation(contenu, racine)}
+${presentation(contenu)}
 ${listeGeante(contenu, racine, instant)}
 ${affiches(contenu.affiches, racine, instant)}`;
 }

@@ -1,93 +1,69 @@
-/* Le programme des matchs, jour par jour. Le rouge des dates de l'affiche Live Football (D6)
-   ne sert qu'ici : la date de chaque jour et l'étiquette du sport. Sur ordinateur, les matchs
-   d'un jour se lisent en deux colonnes, de haut en bas puis à droite, dans l'ordre des heures
-   (demande d'Eliott du 12.12.2026 : « trop d'espace blanc mal géré »). */
-
-.programme {
-  display: grid;
-}
-
-.jour {
-  padding-block: var(--l-2) var(--ligne);
-  border-bottom: var(--filet-epais) solid var(--filet);
-}
+/* Le programme des matchs : un jour par rangée, les matchs l'un sous l'autre dans l'ordre des
+   heures. Le rouge des dates de l'affiche Live Football (D6) ne sert qu'ici : la date de chaque
+   jour et le nom du sport. */
 
 .jour__titre {
-  font-size: var(--taille-titre);
   color: var(--rouge);
 }
 
+.matchs__demande.rangee {
+  padding-top: var(--l-2);
+  border-top: var(--filet-epais) solid var(--filet);
+}
+
+/* Le nom du sport reste près du match qu'elle nomme */
 .jour__matchs {
-  display: grid;
-  margin-top: var(--ligne);
+  max-width: 44rem;
 }
 
 .match {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 0 var(--ligne);
+  gap: 0.25rem var(--ligne);
   align-items: baseline;
-  padding-block: var(--l-quart);
+}
+
+.match + .match {
+  margin-top: var(--ligne);
 }
 
 /* Largeur fixe dans sa propre taille : les heures s'alignent d'une ligne à l'autre */
 .match__heure {
   grid-row: span 2;
   inline-size: 5.4ch;
+  font-size: var(--taille-plat);
   font-variant-numeric: tabular-nums;
 }
 
 .match__affiche {
-  font-size: var(--taille-intertitre);
-  line-height: var(--interligne-serre);
+  font-size: var(--taille-plat);
+  line-height: 1.25;
 }
 
 .match__sport {
-  justify-self: start;
-  margin-top: 0.25rem;
-  padding: 0.2em calc(var(--pointe) * 0.7 + 0.4em) 0.15em 0.5em;
-  background: var(--rouge);
-  color: var(--papier);
-  font-size: var(--taille-petite);
-  clip-path: polygon(0 0, calc(100% - var(--pointe) * 0.7) 0, 100% 50%, calc(100% - var(--pointe) * 0.7) 100%, 0 100%);
-}
-
-.programme__vide {
-  max-width: var(--mesure);
-  padding-block: var(--l-2);
-  font-size: var(--taille-intertitre);
-  line-height: 1.3;
+  color: var(--rouge);
 }
 
 .matchs__lettre {
   margin-top: var(--ligne);
 }
 
+@media (min-width: 64em) {
+  .matchs__demande.rangee {
+    padding-top: var(--l-3);
+  }
+}
+
 @media (min-width: 48em) {
   .match {
     grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
   }
 
   .match__heure {
     grid-row: auto;
-    font-size: var(--taille-intertitre);
   }
 
   .match__sport {
     justify-self: end;
-    margin-top: 0;
-  }
-}
-
-@media (min-width: 64em) {
-  .jour__matchs {
-    display: block;
-    columns: 2;
-    column-gap: var(--l-2);
-  }
-
-  .match {
-    break-inside: avoid;
   }
 }

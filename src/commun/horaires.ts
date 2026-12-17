@@ -33,19 +33,29 @@ function prochaineOuverture(horaires: Horaires, instant: string): string | undef
   return undefined;
 }
 
+/** De quoi on donne les horaires : le bar entier, ou sa cuisine, qui ferme plus tôt. */
+export const SERVICES = ["bar", "cuisine"] as const;
+export type Service = (typeof SERVICES)[number];
+
+const FORMULES: Readonly<Record<Service, { readonly ouvert: string; readonly ferme: string }>> = {
+  bar: { ouvert: "Ouvert maintenant", ferme: "Fermé pour l’instant" },
+  cuisine: { ouvert: "Cuisine ouverte", ferme: "Cuisine fermée" },
+};
+
 /** Ouvert ou fermé à cet instant (heure de Lausanne), dit en une phrase. */
-export function statutOuverture(horaires: Horaires, instant: string): Statut {
+export function statutOuverture(horaires: Horaires, instant: string, service: Service = "bar"): Statut {
+  const formule = FORMULES[service];
   const heure = heureDe(instant);
   const veille = horaires[jourDe(decaler(dateDe(instant), -24 * 60))];
   if (veille !== null && deborde(veille) && heure < veille.fermeture) {
-    return { ouvert: true, phrase: `Ouvert maintenant, jusqu’à ${heureCourte(veille.fermeture)}` };
+    return { ouvert: true, phrase: `${formule.ouvert}, jusqu’à ${heureCourte(veille.fermeture)}` };
   }
   const aujourdhui = horaires[jourDe(instant)];
   if (aujourdhui !== null && ouvertDansLaPlage(aujourdhui, heure)) {
-    return { ouvert: true, phrase: `Ouvert maintenant, jusqu’à ${heureCourte(aujourdhui.fermeture)}` };
+    return { ouvert: true, phrase: `${formule.ouvert}, jusqu’à ${heureCourte(aujourdhui.fermeture)}` };
   }
   const prochaine = prochaineOuverture(horaires, instant);
-  return { ouvert: false, phrase: prochaine === undefined ? "Fermé pour l’instant" : `Fermé pour l’instant, ${prochaine}` };
+  return { ouvert: false, phrase: prochaine === undefined ? formule.ferme : `${formule.ferme}, ${prochaine}` };
 }
 
 export interface LigneHoraire {

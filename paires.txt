@@ -5,9 +5,13 @@
 --papier | --foret | courant
 --foret | --papier | courant
 --papier | --encre | contenu
---rouge | --papier | gros
---papier | --rouge | contenu
+--rouge | --papier | courant
 --encre | --papier | ui
 # Contours de focus : papier sur le vert, vert sur le papier (bouton Réserver)
 --papier | --foret | ui
 --foret | --papier | ui
+# Les fiches des plats phares (menu) : l'encre sur l'orange et le jaune, le papier sur le vert
+--encre | --orange | courant
+--encre | --jaune | courant
+# Le bouton vert sur l'aplat jaune de « À l'affiche »
+--foret | --jaune | ui

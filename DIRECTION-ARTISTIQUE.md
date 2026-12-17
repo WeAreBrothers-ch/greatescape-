@@ -63,16 +63,18 @@ version anglaise.
 
 ## 3. Idée (P-03)
 
-> **Le panneau-flèche du logo devient le langage du site : on arrive sur le mur d'affiches et de
-> photos du bar, et des flèches tapées à la machine indiquent le menu, les matchs et la terrasse.**
+> **Chaque photo du bar est une affiche, et le papier où l'on tape à la machine y entre par une
+> encoche pour poser les mots : l'adresse, l'heure de fermeture, le prix d'un plat, le menu ouvert.**
 
-Depuis le 10.12.2026 au soir, une deuxième forme rejoint la flèche, à la demande d'Eliott
-(« C'est notre DA ça ») : **chaque photo du lieu est une affiche**, ses textes logés dans des
-encoches arrondies de son bord (R2, affiche DSTRKT). La flèche montre le chemin ; l'encoche
-porte les mots sur la photo.
+L'idée de départ (10.12.2026) était la flèche du logo devenue langage du site : barre de
+navigation, boutons, étiquettes, ligne pointée. L'encoche l'a rejointe le même soir, à la demande
+d'Eliott (« C'est notre DA ça », R2, affiche DSTRKT). Le 17.12.2026, Eliott a écarté les petites
+flèches, puis la barre en flèche : l'encoche reste seule, et la flèche n'existe plus que dans le
+logo.
 
-**Test d'interchangeabilité :** avec le nom d'un autre bar de sport lausannois, la phrase ne
-tient plus : le panneau-flèche « BAR - RESTAURANT » n'existe que dans le logo du Great. **Réussi.**
+**Test d'interchangeabilité :** la forme seule irait à un autre bar ; ce qu'elle porte, non : la
+terrasse de la Madeleine, le kraft de l'affiche Oyster, la machine à écrire du bar, « Depuis 2003 ».
+**Réussi, mais moins nettement qu'avec la flèche**, qui n'appartenait qu'au logo du Great.
 
 Pistes explorées avant ce choix (P-05) : **A. Le poteau indicateur** (retenue) ; **B. Le mur
 d'affiches seul** (l'accueil n'est que les affiches du bar ; rejetée : sans les photos du lieu, on
@@ -92,17 +94,25 @@ le chemin vers ce qu'on cherche : le menu d'abord.
 | R1 | andfriends.soccer : archive en ligne des clubs de foot amateurs de New York (Athletico). Relevé mesuré du 10.12.2026. | **Le collage du premier écran** (photo centrale, photos inclinées, objets détourés en autocollants) ; **la liste de noms en lettres géantes** ; **les slogans courts** (« NO TURF, NO SPONSORS, NO PROBLEM »). Distance demandée : **s'en inspirer fortement**. Le 10.12.2026, sur le premier rendu : un collage « plus visuel et mieux réparti » comme celui de R1, et **la case photo qui suit la souris** sur la liste (exception MV-10 demandée par Eliott). Le soir du 10.12.2026, le collage est remplacé par la une (R2) ; la liste géante et la case restent. Le 11.12.2026, Eliott montre de nouveau la liste de R1 : « le titre de la section est plus grand et il y a une bordure de couleur autour de la photo ». Les rubriques prennent toute la largeur, la case prend un épais cadre ambre. | Sa palette (gris clair, noir, jaune acide : non retenue par Eliott) ; sa police condensée et son nom en jaune cerclé de noir ; le bandeau de pastilles qui défile (MV-09) ; le défilement lissé Lenis (MV-11) ; le curseur personnalisé (MV-10) ; les mots en italique (règle maison). |
 | R2 | Planche Figma « Great – affiches » : Baddest Behaviour, DSTRKT Dandy Lisbon, Basics Kudla Style, Supper Club, Bunzo's Burger Joint, The Crybaby Challenge, un portrait au bar. | **L'esprit du site et la forme des annonces** : photos prises sur le vif, grosses lettres posées sur l'image, aplats de couleur franche, étiquettes inclinées (« BURGER JOINT », « FRESH KALI »). Le 10.12.2026 au soir, Eliott retient **l'affiche DSTRKT – Dandy Lisbon** : le nom sur toute la largeur, une photo dont le bord contourne l'adresse, la date et le logo logés dans des encoches arrondies, le titre en bas ; « la même structure, quelque chose de clean », pour toutes les photos du site. | Les polices de chaque affiche ; le rose et le bleu ciel (absents du dossier du Great) ; les signatures manuscrites. |
 
+| R3 | Capture d'Eliott du 17.12.2026 : trois maquettes d'applications de restaurant côte à côte (« My Spots », « Cravings On Speed Dial », Waxyweb). Contexte d'origine non retrouvé ; des maquettes d'application, pas des sites de bar. | « Il faut aussi que ça ressemble à ça, la nourriture, mais que ça reste aussi dans la DA ; il faut faire des fiches sur les plats comme ça. » **Une fiche par plat phare**, un aplat de couleur franche, la photo qui domine, le nom en gros, un détail court logé dans un coin, des hauteurs différentes d'une colonne à l'autre. Ses réponses du même jour : les **plats phares** en fiches et le reste en liste ; **vert, orange et jaune**. | Les photos en forme de fleur et de vague, les pastilles arrondies, le violet, le rose et le bleu, les polices grasses, les durées de livraison et les boutons d'achat (signatures des références, sans objet pour un bar). |
+
 ### Principes retenus
 
 | # | Principe (sans nom propre) | Vient de | Effet visé | Pièce du dossier | Décision pour le client |
 |---|---|---|---|---|---|
-| 1 | Une photo du lieu est une affiche : ses mots se logent dans des encoches de son bord, le fond de la page entre dans la photo autour d'eux | R2 (DSTRKT) | La photo et ses mots ne font qu'un ; on lit le lieu d'un coup, proprement | D1, D2, D3, D4 | **La une** : « The Great Escape » sur toute la largeur, la terrasse dessous avec l'adresse, « Depuis 2003 » et le logo dans trois encoches, « Bar-restaurant » en bas ; sur ordinateur, toute l'affiche tient dans l'écran. **Pages intérieures** (11.12.2026, « pousse cette DA aussi sur le reste du site ») : le nom de la page à la taille du mot cliqué dans la liste géante, puis une photo du lieu dont les encoches portent ce qu'on vient chercher, en capitales comme sur la une. Menu : la salle, les heures de la cuisine et le sommaire ; Matchs : la salle des matchs, « sur grand écran », les sports et le téléphone ; Infos : la terrasse, l'adresse, ouvert ou fermé et le téléphone ; Le bar : le nom puis l'introduction, ses lieux ont déjà leurs photos. Chaque carte du menu s'ouvre comme une page : son titre en grand, puis sa photo, l'heure du service dans l'encoche (12.12.2026 : le titre sort de l'encoche pour dominer les rubriques). **Page du bar** : chaque titre dans une encoche de sa photo, au coin tourné vers le texte. **Photos de D16** (12.12.2026, « la version desktop plus chargée ») : à l'accueil, la présentation avec les tomates, l'ouverture et le téléphone dans l'encoche ; au menu, chaque photo ferme sa rubrique, après ses plats, et les colonnes la font tomber à des hauteurs différentes ; elle ne s'empile jamais sous la photo de la carte (« il faut mieux les répartir ») ; au bar, deux photos sous chaque texte ; aux infos, les cuisiniers portent « On recrute ». **Case de la liste** : coins arrondis, dans un épais cadre vert forêt. Rayon des coins et des encoches = la marge de page (0,75 puis 1 ligne) |
-| 2 | Les rubriques s'écrivent en lettres énormes, une par ligne : la navigation est le contenu | R1 | On choisit où aller comme on lit une ardoise | D9, D10, D11 | Menu, Matchs, Brunch, Le bar, Infos tapés en Special Elite géante, si grands que le mot le plus long (« Brunch ») remplit la largeur qu'on lui laisse ; chaque ligne porte une info vivante (dates du menu midi, prochain match, heures du brunch). À la souris, une photo dans un cadre vert forêt suit le pointeur, une autre que celle de la rubrique (12.12.2026, D16) : le burger pour le menu, le wrap pour les matchs, les tartines à l'avocat pour le brunch, la cuisine pour le bar, les cuisiniers pour les infos. Sur ordinateur (12.12.2026), chaque rubrique montre sa photo à droite du nom, l'info dans une encoche du côté droit ; le menu a deux photos (huîtres-Guinness et frites), pour qu'aucune ne soit agrandie au-delà de sa netteté. Sur téléphone (sous 48em), pas de souris : chaque rubrique montre cette photo sous son nom, l'info vivante logée en capitales dans l'encoche du haut, comme l'adresse de la une (demande d'Eliott du 11.12.2026 : « pour ici il faut aussi appliquer la DA »), et chaque rubrique a sa composition (« différent à chaque fois », même jour) : Menu, photo couchée, info en haut à droite sous le nom, comme sur la une ; Matchs, photo debout, nom dessus, info en bas à gauche ; Brunch, photo carrée, info en haut à droite, nom dessous ; Le bar, photo large, info au milieu du bord gauche (la bougie reste visible), nom dessous ; Infos, photo debout, info au milieu du bord droit, nom dessous. Deux textes ne se touchent jamais, un bord de photo les sépare (« j'aime pas que les textes soient trop proches », même jour) : jamais deux noms de part et d'autre du filet, l'info loin de son nom, deux infos voisines seulement en diagonale ; règle vérifiée par un test. L'encoche ne couvre jamais le sujet de la photo ; dès 48em, la photo disparaît et l'info reprend sa colonne. Au clavier et au doigt, le vert remplit la ligne en forme de flèche, le mot passe en blanc, et l'encoche prend la couleur de la bande |
-| 3 | Des phrases de deux ou trois mots, collées comme des étiquettes, donnent le ton | R1, R2 | Le ton du bar sans paragraphe | D1, D10, D11, D12 | Les étiquettes du collage sont parties avec lui (10.12.2026) ; les mots courts vivent dans les encoches (« Depuis 2003 », l'adresse) et la flèche reste dans l'en-tête, la liste géante, le sommaire du menu et les sports des matchs |
-| 4 | Un événement s'annonce comme une affiche : une image, un titre énorme, une date | R2 | Les nouvelles du bar se voient de loin | D5, D6, D7 | Rubrique « À l'affiche » : les vraies affiches du Great (Oyster Festival, Live Football de la semaine, On recrute), en grand, retirées seules après leur date |
-| 5 | La couleur est un aplat franc, jamais un dégradé, et elle désigne ce qu'on peut faire | R2 | Couleur d'affiche, pas de décor | D8, D17 | Le vert forêt (D17, demandé par Eliott le 12.12.2026 à la place de l'ambre) remplit la barre de navigation, les panneaux-flèches, la ligne choisie au clavier ou au doigt, le cadre de la case photo et le pied de page ; sur le vert, le texte est toujours blanc ; le rouge de l'affiche du foot (D6) ne sert qu'aux matchs |
+| 1 | Une photo du lieu est une affiche : ses mots se logent dans des encoches de son bord, le fond de la page entre dans la photo autour d'eux | R2 (DSTRKT) | La photo et ses mots ne font qu'un ; on lit le lieu d'un coup, proprement | D1, D2, D3, D4 | **La une** : « The Great Escape » sur toute la largeur, la terrasse dessous avec l'adresse, « Depuis 2003 » et le logo dans trois encoches, « Bar-restaurant » en bas ; sur ordinateur, toute l'affiche tient dans l'écran. **Pages intérieures** (11.12.2026, « pousse cette DA aussi sur le reste du site » ; refaites le 17.12.2026) : la ligne de la liste géante, posée en haut de sa page. Le mot à gauche, la photo du lieu à sa droite, sur la même hauteur, et dans l'encoche la seule chose à savoir tout de suite : la cuisine ouverte ou fermée (Menu), les sports (Matchs), l'adresse (Le bar), le bar ouvert ou fermé (Infos). Le contenu commence dès le premier écran. **Page du bar** : une photo par lieu, toutes à gauche et à la même taille, le titre dans l'encoche tournée vers le texte. **Une image par idée** : pas de photo entre les plats, pas de galerie. Rayon des coins et des encoches = la marge de page (0,75 puis 1 ligne) |
+| 2 | Les rubriques s'écrivent en lettres énormes, une par ligne : la navigation est le contenu | R1 | On choisit où aller comme on lit une ardoise | D9, D10, D11 | Menu, Matchs, Brunch, Le bar, Infos tapés en Special Elite géante, si grands que le mot le plus long (« Brunch ») remplit la largeur qu'on lui laisse ; chaque ligne porte une info vivante (dates du menu midi, prochain match, heures du brunch). **Dès la tablette** (17.12.2026), les cinq noms tiennent ensemble dans un écran, à gauche, et un seul cadre photo reste à droite : la ligne pointée devient la flèche verte du logo et le cadre montre sa photo, l'info dans l'encoche. Sans pointeur, c'est le menu. **Sur téléphone**, chaque rubrique montre sa photo couchée sous son nom, l'info dans l'encoche du bas, deux lignes d'air et un filet avant le nom suivant (« j'aime pas que les textes soient trop proches », 11.12.2026). L'encoche ne couvre jamais le sujet de la photo |
+| 3 | Des phrases de deux ou trois mots, collées comme des étiquettes, donnent le ton | R1, R2 | Le ton du bar sans paragraphe | D1, D10, D11, D12 | Les étiquettes du collage sont parties avec lui (10.12.2026) ; les mots courts vivent dans les encoches (« Depuis 2003 », l'adresse). Plus aucune flèche hors du logo (Eliott, 17.12.2026) |
+| 4 | Un événement s'annonce comme une affiche : une image, un titre énorme, une date | R2 | Les nouvelles du bar se voient de loin | D5, D6, D7 | Rubrique « À l'affiche » : les vraies affiches du Great (Oyster Festival, Live Football de la semaine), chacune sur un grand aplat (refait le 17.12.2026, « très vide et très moche ») : « À l'affiche » dans l'encoche, le nom en très grand, la date, un prix par ligne, l'affiche entière à droite. Le premier aplat est jaune kraft, le papier même de l'affiche Oyster (D5) ; le suivant, vert forêt. Retirées seules après leur date. « On recrute » n'a pas de date : il est sur la page Infos seulement |
+| 5 | La couleur est un aplat franc, jamais un dégradé, et elle désigne ce qu'on peut faire | R2 | Couleur d'affiche, pas de décor | D8, D17 | Le vert forêt (D17, demandé par Eliott le 12.12.2026 à la place de l'ambre) remplit la barre de navigation, les boutons, la ligne pointée de la liste et le pied de page ; sur le vert, le texte est toujours blanc ; le rouge de l'affiche du foot (D6) ne sert qu'aux matchs |
+
+| 6 | Un plat qu'on veut vendre a sa fiche : un aplat de couleur, sa photo, son nom en grand, son prix dans un coin | R3 | On a faim avant de lire la liste | D5, D8, D10, D15, D17 | **Fiches des plats phares** (17.12.2026, page du menu) : trois par carte, sur une rangée de même hauteur, avant la liste : elles disent par où commencer. La liste qui suit est complète, chaque plat à sa place dans sa rubrique. Le prix se loge dans **l'encoche** (principe 1) : celle de la photo quand le plat en a une, sinon celle de l'aplat lui-même, qui devient une petite affiche. Sur téléphone, la rangée se fait glisser du doigt. Les trois couleurs tournent dans l'ordre des plats, sans réglage. Les fiches ne sont pas cliquables : rien ne change au survol |
 
 ### Tensions tranchées
+- R3 met une couleur par plat, le principe 5 réservait la couleur à ce qu'on peut faire : l'orange
+  reste aux fiches du menu (choix d'Eliott du 17.12.2026) ; le jaune kraft sert aussi à la barre du
+  choix des menus et au premier aplat de « À l'affiche », dont il est le papier. Ailleurs, le vert
+  forêt reste seul.
 - R1 demande d'être suivie de près, l'anti-slop et le skill `inspirations` interdisent la copie :
   on garde **les trois mécanismes** choisis par Eliott, et on change toute la surface (police,
   palette, forme des étiquettes, contenu du collage). Écart assumé et noté : Eliott a demandé
@@ -111,12 +121,13 @@ le chemin vers ce qu'on cherche : le menu d'abord.
   reste clair, les aplats de couleur sont réservés aux étiquettes, aux affiches et au pied de page.
 
 ### Contre-références (interdites pour ce projet)
-- Le bandeau qui défile, le curseur maison, le défilement lissé (R1). La case photo qui suit la
-  souris est la seule reprise d'un effet lié à la souris, à la demande écrite d'Eliott.
+- Le bandeau qui défile, le curseur maison, le défilement lissé (R1). La case photo qui
+  suivait la souris (demandée le 10.12.2026) est retirée le 17.12.2026 : avec le cadre photo fixe,
+  elle ajoutait une deuxième image et cachait les mots.
 - Un fond sombre « pub » par défaut (le site actuel) : Eliott a choisi le clair.
 - Des photos de burgers génériques : tant que le client n'a pas fourni les siennes, il n'y en a pas.
-  Le 12.12.2026, Eliott fournit un burger sur fond blanc (D16) : il ne sert que dans la case qui
-  suit la souris, et sa provenance reste à confirmer.
+  Le 12.12.2026, Eliott fournit un burger sur fond blanc (D16) : il ne sort que dans l'aperçu
+  local, avec la mention « Photo provisoire ».
 - Les autocollants empilés et les photos inclinées du collage : remplacés par la une, « quelque
   chose de clean » (Eliott, 10.12.2026).
 
@@ -205,33 +216,53 @@ clean », puis « C'est notre DA ça » pour toutes les photos. Le collage est r
 - **T6 Marque** : le vert Guinness rapproche le Great des pubs irlandais ; il vient de son propre
   festival huîtres-Guinness, on le garde en tête.
 
+### Tests de distance, sixième rendu : les fiches des plats phares (17.12.2026)
+- **T1 Côte à côte** : même principe que R3 (aplat, photo, nom, colonnes décalées), demandé par
+  Eliott. Différent : Special Elite, l'encoche, la composition écrite sur la fiche, les prix du bar.
+- **T2 Signature** : ni les photos en fleur, ni les vagues, ni les pastilles.
+- **T3 Surface** : aucune couleur reprise de R3 ; l'orange et le jaune sont relevés sur le post
+  Brunch et l'affiche Oyster du bar.
+- **T4 Interchangeabilité** : « Stan the smash », les huîtres sur les verres de Guinness et le
+  panneau-flèche de l'en-tête ne vont à aucun autre bar.
+- **Après coup (17.12.2026)** : la barre n'est plus en flèche ; T4 tient par les plats, les photos et
+  les prix du bar.
+- **T5 Anti-slop** : CT-09 et CO-09, demandés par écrit par Eliott, notés dans
+  `.anti-slop-exceptions`. Ni ombre, ni survol, ni bouton.
+- **T6 Marque** : inchangé.
+
+### Tests de distance, septième rendu : le réaffinage (17.12.2026)
+- **T1 Côte à côte** : on s'éloigne de R1 (plus de photo sous la souris, une liste à gauche et un
+  cadre fixe à droite) et de R3 (trois fiches au lieu de colonnes décalées).
+- **T2 à T4, T6** : inchangés. **T5 Anti-slop** : l'exception MV-10 n'a plus d'objet, retirée.
+
 ### Hypothèses à valider
-- La photo du menu midi : la story Instagram « Monday-Friday » (couteau et fourchette sur une
-  assiette vide), recadrée sous le texte. Une vraie photo d'un plat du midi serait meilleure.
-- « Un autre match vous intéresse ? Écrivez-nous » passe sous le programme des matchs.
+- **Le choix des 6 plats phares** est celui du studio (les noms maison, un plat végétarien, les
+  huîtres du moment) : à confirmer avec le bar.
+- **Une seule fiche a la vraie photo de son plat** : les huîtres (D8). Le burger du « Great smash »
+  (D16) n'est pas celui du bar : il ne sort que dans l'aperçu local, avec la mention « Photo
+  provisoire » ; en ligne, sa fiche s'en passe.
+- L'orange et le kraft ne sont relevés que sur des images en ligne du bar, pas sur une charte.
 - Les textes de la une : « Depuis 2003 » et « Bar-restaurant ». La phrase de présentation perd
   sa première phrase (« Bar-restaurant rue de la Madeleine 18, à Lausanne, depuis 2003 »), que
   la une dit déjà.
 - Le nom des rubriques : « Matchs » (au lieu de « Sports » sur le site actuel), « Le bar ».
 
 - **Photos de D16** : provenance et droits à confirmer, ou à remplacer par des photos du bar
-  avant la mise en ligne. Les tacos et le wrap ne sont pas sur la carte (page du bar, sport en
-  direct ; case des matchs). Plusieurs photos servent sur deux pages (tartines à l'avocat, table
-  de brunch, cuisine, tomates, cuisiniers, wrap).
-- Au brunch, « Brunch » se lit deux fois de suite : le titre de la carte et, juste dessous,
-  celui de sa première rubrique (nom repris du menu du bar).
-- Sur tablette (48 à 64em), les photos de la liste géante restent cachées.
+  avant la mise en ligne. Restent en service : la cuisine (menu, bar), les tartines à l'avocat
+  (brunch), les cuisiniers (infos) et, dans l'aperçu seulement, le burger et la table de brunch.
+- Au brunch, « Brunch » se lit deux fois : le bouton de la carte et sa première rubrique (nom
+  repris du menu du bar).
 
 ## 5. Boîte morphologique (P-04)
 
 | Paramètre | Valeurs permises | Ancre |
 |---|---|---|
 | Typographie | Special Elite seule, en une graisse ; quatre tailles : texte, intertitre, titre, géant | **Ancre 1 : Special Elite (D9)** |
-| Couleur | papier, encre, encre douce, vert forêt ; rouge seulement sur la page des matchs | Ancre 2 : le vert forêt (D17, D8), qui remplace l'ambre depuis le 12.12.2026 |
-| Forme | photo à coins arrondis et encoches (R2) ; panneau-flèche pour l'en-tête, la liste, le sommaire, les sports | **Ancre 3 : le panneau-flèche (D1)** ; ancre 4 : l'encoche (R2, demandée par Eliott) |
-| Image | vraies photos du bar, toujours dans leur cadre à encoches ; vraies affiches, telles quelles | — |
-| Inclinaison | 0° partout, sauf la case photo de la liste géante (−3°) | — |
-| Mouvement | pression, case photo qui suit la souris sur la liste ; rien au défilement | — |
+| Couleur | papier, encre, encre douce, vert forêt ; orange seulement sur les fiches du menu ; jaune sur les fiches, les onglets du menu et « À l'affiche » ; rouge seulement sur la page des matchs | Ancre 2 : le vert forêt (D17, D8), qui remplace l'ambre depuis le 12.12.2026 |
+| Forme | photo à coins arrondis et encoches (R2) ; les deux barres flottantes (navigation, choix du menu) sont des capsules, bouts en demi-cercle, avec un papier logé dedans ; la ligne pointée de la liste a l'arrondi des photos, les boutons la moitié (CO-03) ; aucune flèche hors du logo | **Ancre 3 : l'encoche (R2, demandée par Eliott)** |
+| Image | une par idée ; vraies photos du bar, toujours dans leur cadre à encoches ; vraies affiches, telles quelles | — |
+| Inclinaison | 0° partout | — |
+| Mouvement | la pression, et la pastille du choix des menus qui glisse ; rien au défilement, rien sous la souris | — |
 | Ton | phrases courtes, faits vérifiables, noms de la carte gardés en anglais | — |
 
 ## 6. Fiche typographique
@@ -242,25 +273,22 @@ clean », puis « C'est notre DA ça » pour toutes les photos. Le collage est r
 - **Échelle** : rapport fort (≥ 1,5), peu de niveaux, comme une affiche : texte 18 px ;
   intertitre 1.5rem → 2rem ; titre 2.25rem → 3.5rem. Le nom des pages intérieures prend la
   taille géante de la liste : le mot cliqué réapparaît, à la même taille, en tête de la page
-  d'arrivée (UI-02). Les mots des encoches sont en capitales : texte puis intertitre dès 48em,
-  le téléphone et les sports en intertitre puis titre. Géant de la liste : calculé pour que « Brunch »
-  (3,44 em) remplisse la largeur de la liste, 5rem → 12.5rem sur téléphone et tablette,
-  11.5rem → 28.75rem sur ordinateur, à côté de la colonne des détails (deux échelles, chacune
-  à ×2,5 au plus, TYPO-11). Rapport géant / texte : ×5,6 sur un téléphone de 390 px, ×17 à
-  1440 px (R1 : ×3,6 et ×8 ; plus fort chez nous parce que Special Elite est large et R1
-  condensée : à hauteur de lettres égale, il nous faut une taille plus grande). Demande d'Eliott
+  d'arrivée (UI-02). Les mots des encoches sont en capitales, à la taille du texte (celle de l'intertitre dans la
+  liste géante, sur ordinateur). Géant : calculé pour que « Brunch » (3,44 em) remplisse la largeur
+  qu'on lui laisse, 5rem → 12.5rem sur téléphone et tablette, 11.5rem → 28.75rem sur ordinateur
+  (×2,5 au plus, TYPO-11). Dans la liste, dès 48em, une deuxième limite : la hauteur de l'écran
+  divisée par cinq, pour voir les cinq rubriques ensemble. Demande d'Eliott
   du 11.12.2026 : « le titre de la section est plus grand ».
 - **Convention romande** : espace fine insécable U+202F avant ; : ! ? et dans « », posée par le
   build ; apostrophe ’ ; prix courts `26.–` (D10) ; heures `18h45` comme le bar les écrit (D11) ;
   dates `samedi 12 décembre` en toutes lettres, le jour et le mois liés par une espace
   insécable (« 11 / décembre » ne se coupe plus en fin de ligne) ; « 1er » pour le premier du mois.
 - **Chiffres** : Special Elite est à chasse fixe, les prix et les heures s'alignent seuls.
-- **Le menu en trois niveaux** (12.12.2026, « le texte est mal mis, pas du tout hiérarchisé ») :
-  le titre de chaque carte est un chapitre, 2.25rem → 5.5rem (`--taille-chapitre`, ×2,4) ; le
-  titre de chaque rubrique en intertitre (2rem au plus, ×2,75 en dessous) ; le nom du plat en
-  capitales à 18 px, son prix aligné ; sa composition à 15 px, en encre douce. Avant, le titre
-  de la carte (dans l'encoche) et celui des rubriques avaient la même taille, et la composition
-  la même que le nom du plat.
+- **Le menu en quatre niveaux** (12.12.2026 : « pas du tout hiérarchisé » ; 17.12.2026 : « les
+  textes sur ordinateur, des menus ils sont n'importe comment ») : la page en géant ; la rubrique
+  en titre (3.5rem au plus) ; le nom du plat à 1.375rem (`--taille-plat`), en bas de casse, relié
+  à son prix par des points de conduite ; sa composition à 18 px, en encre douce. Avant, les noms
+  étaient en capitales à 18 px et les compositions à 15 px : trop petit et trop serré.
 
 ## 7. Fiche couleur
 
@@ -269,7 +297,9 @@ clean », puis « C'est notre DA ça » pour toutes les photos. Le collage est r
 | `--papier` | `#fcfcfc` | Papier de l'affiche Live Football (D6, relevé) | fond |
 | `--encre` | `#17120a` | Encre du lettrage au pinceau de l'affiche Oyster (D5, relevé `#140e05`) | texte, logo, filets |
 | `--encre-douce` | `#5c554b` | Même encre éclaircie | texte secondaire (7:1 sur papier) |
-| `--foret` | `#14361d` | Vert forêt demandé par Eliott (D17), relevé sur le verre de Guinness du post huîtres-Guinness (D8) et éclairci, oklch(0.30 0.06 150) | barre de navigation, panneaux-flèches, survols, pied de page |
+| `--foret` | `#14361d` | Vert forêt demandé par Eliott (D17), relevé sur le verre de Guinness du post huîtres-Guinness (D8) et éclairci, oklch(0.30 0.06 150) | barre de navigation, boutons, ligne pointée de la liste, pied de page |
+| `--orange` | `#ff7802` | Fond du post Instagram « Brunch » du bar (D8, relevé) | fiches des plats phares uniquement, texte en encre (7:1) |
+| `--jaune` | `#efc672` | Papier kraft de l'affiche Oyster (D5, relevé) | fiches des plats phares, barre des onglets du menu, premier aplat de « À l'affiche », texte en encre (11:1) ; proche de l'ambre retiré le 12.12.2026, choisi en le sachant |
 | `--rouge` | `#ac2f33` | Rouge des dates de l'affiche Live Football (D6, relevé) | page des matchs uniquement |
 
 Proportions : papier dominant, encre subordonnée, vert forêt en accent ; la barre de navigation
@@ -279,27 +309,39 @@ servi jusqu'au 12.12.2026. Paires vérifiées dans `paires.txt`.
 
 ## 8. Grille
 
+Refaite le 17.12.2026 (« les espaces sont mal gérés, c'est trop serré, on n'est pas bien guidé »).
+
 - **Unité** : l'interligne du texte courant, 1.625rem (18 × 1,45 ≈ 26 px). Espacements :
-  0,5 / 1 / 2 / 3 / 4 lignes.
-- **Colonnes** : une colonne de texte de 62 signes. Le menu, dès la tablette, se lit comme une
-  carte imprimée (12.12.2026, « plus chargé », « pas du tout hiérarchisé », puis « ça va pas non
-  plus » sur une grille où chaque rubrique traversait l'écran) : le titre de chaque carte en
-  travers, puis sa photo et ses rubriques qui coulent de haut en bas, en colonnes de 20rem au
-  moins, quatre au plus (deux sur tablette, trois à 1440 px, quatre à 1920 px). Une rubrique de
-  moins de cinq plats reste d'un bloc ; une plus longue peut continuer dans la colonne suivante,
-  pour que les colonnes finissent à peu près ensemble. Un titre ne reste jamais seul en bas d'une
-  colonne, une photo ne quitte jamais le plat qui la précède. Le menu midi pas encore en ligne :
-  la photo dans la première colonne, le message dans les suivantes. Chaque jour des matchs en
-  deux colonnes. La liste géante : le mot, puis ses photos en colonnes égales à sa droite.
-- **Netteté** : une photo n'est jamais affichée plus large qu'environ les trois quarts de sa
-  largeur d'origine, pour rester nette sur un écran Retina. La une n'a pas de pistes : le nom et la ligne du bas remplissent la largeur (taille
+  0,25 / 0,5 / 1 / 1,5 / 2 / 3 / 4 / 6 lignes.
+- **Deux écarts, un sens chacun** (Gestalt, proximité ; NN/g) : `--air` sépare deux sujets (4 lignes
+  sur téléphone, 6 dès 64em), `--groupe` sépare deux parties d'un même sujet (3, puis 4). Dans une
+  partie, deux lignes au plus. Avant, le même petit écart servait entre les groupes et dedans : on ne
+  voyait pas ce qui allait ensemble.
+- **Accueil** : deux colonnes partagées par la présentation, la liste géante et les affiches. Ce
+  qu'on lit est à gauche, ce qu'on regarde ou presse commence à droite, sur
+  une même verticale (`--colonne-image`, 45 % de la largeur, 46rem au plus).
+- **Pages intérieures** : une seule grille (`.rangee`, css/pages.css). Le titre de chaque partie
+  dans une colonne de 17rem, son contenu à droite. Infos, matchs et menu la partagent : on descend
+  les titres, on lit à droite ce qui nous concerne.
+- **Menu** : une carte à la fois. La barre du choix (Tous les jours, Menu midi, Brunch) reste sous
+  l'en-tête ; la première carte est ouverte sans clic, et l'adresse dit laquelle est ouverte
+  (`menu/#brunch`). Dès 80em, les rubriques restent affichées à gauche et celle qu'on lit est
+  soulignée d'un trait épais, comme la page ouverte dans la barre de navigation. Les plats se lisent de gauche à droite, rangée par rangée : une
+  colonne sur téléphone, deux dès 48em, trois dès 110em. Plus de colonnes de journal : il fallait
+  remonter la page pour lire la suite.
+- **Images, une par idée** : elles sont toujours du même côté sur une page, pour qu'on lise les
+  textes d'une traite (NN/g : des images qui alternent de côté cassent la lecture).
+- **Fiches des plats phares** : trois de même hauteur dès 64em, une rangée à faire glisser en
+  dessous, la suivante dépasse du bord. Arrondi de la fiche = rayon de la photo + l'air qui
+  l'entoure. Le nom fait 12,5 % de la largeur de la fiche, 3.25rem au plus.
+- **Netteté** : une photo n'est jamais étirée au-delà d'un dixième de plus que sa largeur d'origine.
+  Les photos de plats (D16) font 736 px : correctes, pas parfaites sur un écran Retina ; à
+  remplacer par des originaux d'au moins 1600 px.
+- **La une** n'a pas de colonnes : le nom et la ligne du bas remplissent la largeur (taille
   calculée sur leur longueur mesurée en Special Elite), la photo prend toute la largeur ; sur
   ordinateur sa hauteur est ce qui reste de l'écran, pour que l'affiche entière se voie d'un coup.
-- **Entrée des pages intérieures** : comme la une. Sur téléphone, la photo est debout (4:5) ;
-  dès 48em, elle prend la hauteur qui reste dans l'écran sous le nom, plafonnée à la moitié de
-  sa largeur. Les photos des cartes du menu viennent d'Instagram (632 px de large) : elles ne
-  dépassent pas 26rem, pour rester nettes, avec l'heure du service à côté sur tablette et
-  dessous sur ordinateur.
+- **Entrée des pages intérieures** : dès 64em, la photo a la hauteur du mot ; en dessous, elle passe
+  sous lui, couchée (3:2, puis 5:2 sur tablette).
 - **Rayon** : coins et encoches des photos = la marge de page (0,75 ligne, puis 1 ligne dès 48em).
   Chaque encoche déborde d'un pixel au-delà du bord de la photo (`--joint`) : sans lui, à
   certains zooms, un fil de photo restait visible le long de l'encoche.
@@ -310,19 +352,14 @@ servi jusqu'au 12.12.2026. Paires vérifiées dans `paires.txt`.
 | Ce qui bouge | Pourquoi | Durée et courbe |
 |---|---|---|
 | Liens et boutons se tassent à la pression | Retour tactile | 120 ms, `scale(0.97)` |
-| Une photo du bar suit la souris sur la liste géante (accueil, page introuvable) | Demande écrite d'Eliott (R1, exception MV-10) : on voit l'endroit derrière chaque rubrique | Suit le pointeur sans ressort ni retard ; apparaît et disparaît d'un coup, sans fondu (on survole la liste des dizaines de fois, UI-20) |
+| La pastille de papier glisse du menu qu'on quitte au menu qu'on ouvre | Continuité : c'est le même papier qui change de place (Eliott, 17.12.2026 : « c'est pas assez smooth ») | 300 ms, `cubic-bezier(0.32, 0.72, 0, 1)` ; repart d'où elle est si on change d'avis |
+| La carte ouverte arrive en fondu | Éviter un saut brutal | 200 ms, `ease` |
 
-Rien n'apparaît au défilement, rien ne boucle. Seule la case photo suit la souris : à la souris
-seulement et dès 48em (en dessous, chaque rubrique a déjà sa photo), jamais au doigt ni au
-clavier, et elle n'existe pas en mouvement réduit (ses photos ne sont même pas téléchargées ;
-sur téléphone, seules les photos des rubriques le sont). Deux types d'animation sur tout le site, plus le fondu de couleur
-des liens au survol (150 ms, `ease`). La bande verte en flèche de la liste géante ne bouge
-plus (11.12.2026) : elle est là tout de suite au clavier, au doigt et à la souris en mouvement
-réduit, et au clavier le mot passe en blanc d'un coup ; à la souris, c'est la case et son cadre
-vert qui montrent la rubrique, car la bande cachait le cadre, et le mot garde son encre
-(12.12.2026 : il passait en blanc sur le papier, « l'écriture disparaît »). Le sommaire du menu, en flèches,
-découpe le contour de focus : au clavier, la flèche se vide (papier dedans, trait vert autour)
-d'un coup, sans fondu, comme au survol.
+Rien n'apparaît au défilement, rien ne boucle, rien ne suit la souris. S'y ajoute le fondu de
+couleur des liens au survol (150 ms, `ease`). Au clavier, la pastille change de place d'un coup (UI-20) ;
+si le visiteur a réduit les animations, elle ne glisse pas et le fondu reste (UI-24). Dans la liste
+géante, la bande verte et la photo changent d'un coup : on la parcourt des dizaines de fois (UI-20), et le clavier
+donne le même résultat que la souris. Au doigt, chaque rubrique a déjà sa photo.
 
 ## 10. Formats livrés
 
@@ -337,13 +374,13 @@ Site statique en français : accueil, menu, matchs, le bar, infos, page introuva
 - **Accueil** : un seul `h1`, le nom en tête de la une. La liste géante porte une information vivante
   par ligne (dates du menu midi, prochain match, heures du brunch) ; quand elle est périmée, une
   phrase de repli prend sa place.
-- **Entrées des pages intérieures** (11.12.2026) : sur téléphone, les heures de la cuisine
-  passent sous la photo du menu (dans l'encoche, elles cachaient plus de la moitié de la salle et
-  touchaient le sommaire à 320 px) ; contrôlé de 320 à 1920 px : jamais deux encoches à moins de
-  16 px l'une de l'autre. L'encoche « ouvert ou fermé » des infos n'existe pas sans JavaScript.
-  Le bloc « Réserver une table » des infos est retiré : le téléphone est dans l'entrée. Les
-  infos passent en deux colonnes (les horaires à gauche) : le pied de page, juste dessous, est
-  déjà en trois colonnes avec l'adresse et les horaires.
+- **Réaffinage** (17.12.2026). Constat sur les captures : treize photos environ autour des cinq
+  rubriques de l'accueil, neuf sur la page du bar ; trois menus empilés sur une page de 6300 px ; les plats phares
+  retirés de leur rubrique ; plus aucun repère après le premier écran. Décisions : une image par
+  idée, un menu à la fois avec un sommaire qui suit, les titres toujours à gauche, deux écarts qui
+  ont un sens. Retirés : la photo sous la souris, les galeries, les photos entre les plats, onze
+  fiches (leurs plats sont dans la liste), « On recrute » à l'accueil. Aucun plat ni aucune info
+  perdus. L'encoche « ouvert ou fermé » n'existe pas sans JavaScript. Test du flou refait.
 - **Page 404** : titre à la taille des titres, pas en géant (CT-31 : une phrase entière en géant
   remplissait l'écran), puis la liste géante pour repartir.
 - **Cibles tactiles** : les liens isolés du pied et de la page Infos ont 44 px de haut ; les liens
@@ -354,13 +391,34 @@ Site statique en français : accueil, menu, matchs, le bar, infos, page introuva
 - **Barre de navigation** (12.12.2026, « améliore la barre de navigation et les boutons ») : le
   logo en blanc, comme l'original (D1), à 80 % de la hauteur de la barre ; la page où l'on est
   soulignée d'un trait épais, les autres d'un trait fin au survol (le bloc noir au survol est
-  retiré) ; « Réserver » devient un bouton, une flèche papier dans la flèche verte. À 320 px, le
+  retiré) ; « Réserver » devient un bouton, en papier dans la bande verte. À 320 px, le
   logo et les quatre rubriques demandaient 314 px pour 242 disponibles (défaut déjà présent sur
   les pages intérieures) : moins d'air autour des mots sous 25em, texte à 13 px sous 22,5em.
-- **Boutons du sommaire** : flèches vertes, texte blanc ; au survol et au clavier, la flèche se
-  vide et garde un trait vert de 2 px autour ; à la pression, toute la flèche se tasse.
-- **Menu en colonnes** (12.12.2026) : voir la grille (§8). Les photos des rubriques n'ont plus de
-  titre dans leur encoche : le titre de rubrique reste à une seule place, au-dessus de ses plats.
-  La règle « une rubrique avec photo a un titre » est retirée de la validation, elle n'a plus de
-  raison. Le numéro de téléphone ne se coupe plus en fin de ligne, sur tout le site.
-
+- **Choix du menu** (17.12.2026) : une capsule jaune kraft, et une pastille de papier qui glisse
+  dedans jusqu'au menu ouvert. Les autres noms se soulignent au survol. Sur ordinateur la capsule
+  s'arrête après le dernier nom ; sur téléphone les trois noms se partagent la largeur. « Menu
+  midi » s'y lit « Midi » (`onglet`) : les trois noms disent quand, et tiennent à 320 px. Deux
+  versions en encoche ont été refusées avant (« c'est pas assez smooth », « cette barre-là, c'est pas
+  du tout smooth ») : une encoche coupée par le bord d'une bande basse laisse des pointes et une
+  languette. La pastille avait d'abord été écartée comme onglet de kit (CO-01) ; elle est retenue
+  parce que c'est la forme de « Réserver » dans la barre du haut, avec le kraft de l'affiche Oyster
+  et la machine à écrire. L'encoche reste aux photos et aux aplats assez hauts pour elle.
+- **La page ne saute plus** quand on change de menu (17.12.2026) : si la barre est déjà en haut, on
+  arrive au début de la carte ; sinon la page ne bouge pas, ou monte doucement si la barre est dans
+  la moitié basse de l'écran. Vérifié dans les moteurs de Chrome et de Safari.
+- **Barre de navigation arrondie** (17.12.2026, « changer la barre de navigation en forme de
+  flèche ») : une capsule, « Réserver » logé dedans à égale distance des bords. Sur
+  téléphone, les rubriques se répartissent sur toute la bande. La ligne pointée de la liste géante
+  suit, arrondie elle aussi : une dernière flèche seule n'aurait plus rien voulu dire.
+- **Barre de navigation flottante** (17.12.2026, « vraiment flottante ») : plus de fond pleine
+  largeur derrière elle, la page passe dessous et autour, à une demi-ligne du haut de l'écran. La
+  capsule des menus flotte dessous, sans fond non plus. Ni ombre ni contour : sur un aplat vert (pied de page, affiche du foot), où elle se perdrait, la barre passe
+  en papier et ses textes en vert (`navigateur/entete.ts`).
+- **Petites flèches retirées** (17.12.2026) : onglets, boutons, « Réserver », repère du sommaire,
+  étiquettes des sports (le mot seul, en rouge) et signes ↗ des liens (« nouvel onglet » reste dit
+  aux lecteurs d'écran). Au survol, un lien s'épaissit au lieu de se couvrir d'un bloc vert, qui
+  coupait le haut des lettres.
+- **Traits parasites** (17.12.2026, visibles quand la page est zoomée) : la bande de l'en-tête et
+  celle des menus ont chacune leur propre couche de dessin, et les raccords des encoches mordent
+  d'un pixel sur elles. Contrôlé de 67 à 300 % de zoom, à 320, 379 et 1440 px.
+- Le numéro de téléphone ne se coupe pas en fin de ligne, sur tout le site.

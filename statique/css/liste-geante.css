@@ -1,85 +1,57 @@
 /* La liste géante (principe 2) : les rubriques tapées en très grand, une par ligne.
-   Au clavier et au doigt, le vert remplit la ligne depuis la gauche en forme de flèche : la
-   flèche du logo pointe vers la rubrique. À la souris, c'est la case photo et son cadre vert
-   qui la montrent (css/case-survol.css) : la bande les cacherait (DIRECTION-ARTISTIQUE.md §9).
-   Chaque rubrique porte sa photo à encoche, l'info dans l'encoche : sous le nom sur téléphone
-   (demande d'Eliott, 11.12.2026 : « pour ici il faut aussi appliquer la DA »), en colonne à
-   droite du nom sur ordinateur (12.12.2026 : « plus chargé, trop d'espace blanc mal géré »). */
+   Sur téléphone, chaque rubrique montre sa photo sous son nom. Dès la tablette, les cinq noms
+   tiennent ensemble à gauche et un seul cadre reste à droite : une bande verte remplit la
+   ligne pointée et montre la photo de cette rubrique, l'info dans l'encoche. Les photos des autres
+   rubriques attendent dans le même cadre, invisibles ; sans pointeur, c'est la première. */
 
 .geant {
-  margin-top: var(--l-3);
+  position: relative;
+  margin-top: var(--air);
   container-type: inline-size;
 }
 
 .geant__liste {
-  border-top: var(--filet-epais) solid var(--filet);
+  margin-inline: var(--marge);
 }
 
 .geant__liste > li {
+  border-top: var(--filet-epais) solid var(--filet);
+}
+
+.geant__liste > li:last-child {
   border-bottom: var(--filet-epais) solid var(--filet);
 }
 
 .geant__lien {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  gap: var(--l-demi);
-  /* De l'air au-dessus et au-dessous de chaque rubrique (demande d'Eliott, 11.12.2026) : une ligne
-     de texte sur téléphone, une ligne et demie dès que les mots grandissent */
-  padding: var(--ligne) var(--marge);
-  overflow: hidden;
-  color: var(--encre);
+  display: block;
+  padding-bottom: var(--l-2);
+  color: var(--texte);
   text-decoration: none;
 }
 
-.geant__lien::before {
+.geant__ligne {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  padding-block: var(--ligne);
+}
+
+/* La bande verte part du bord de la page, pour que le mot garde sa marge, et finit arrondie comme
+   la barre de navigation */
+.geant__ligne::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 calc(var(--marge) * -1);
   z-index: -1;
   background: var(--foret);
-  clip-path: polygon(0 0, calc(100% - var(--l-2)) 0, 100% 50%, calc(100% - var(--l-2)) 100%, 0 100%);
-  transform: translateX(-101%);
-}
-
-.geant__lien:focus-visible {
-  outline-offset: calc(var(--filet-epais) * -4);
-}
-
-.geant__lien:focus-visible::before,
-.geant__lien:active::before {
-  transform: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  /* À la souris, c'est la case qui montre la rubrique : le mot garde son encre (sans cette
-     ligne, le survol commun des liens le passait en blanc sur le papier) */
-  .geant__lien:hover {
-    background-color: transparent;
-    color: var(--texte);
-  }
-}
-
-/* Souris en mouvement réduit : pas de case, la bande reste le signe du survol, et le mot passe en
-   blanc dessus, comme au clavier */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  .geant__lien:hover::before {
-    transform: none;
-  }
-
-  .geant__lien:hover {
-    color: var(--sur-accent);
-  }
-
-  .geant__lien:hover .encoche__baie {
-    --fond: var(--foret);
-    --texte: var(--sur-accent);
-  }
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+  visibility: hidden;
 }
 
 .geant__mot {
   /* Aucune rubrique n'a de jambage : on reprend le vide sous la ligne de base, pour que la
      ligne serre le mot comme la une serre le nom */
+  display: block;
   margin-block: 0.06em -0.24em;
   font-size: var(--taille-geant);
   line-height: var(--interligne-geant);
@@ -87,150 +59,100 @@
   white-space: nowrap;
 }
 
-.geant__detail {
-  display: block;
-  font-size: var(--taille-texte);
-  line-height: var(--interligne-serre);
-}
-
-/* La photo de chaque rubrique, sur téléphone : chacune son format (demande d'Eliott,
-   11.12.2026 : « différent à chaque fois ») */
-.geant__affiche--couchee {
-  aspect-ratio: 4 / 3;
-}
-
-.geant__affiche--large {
+.geant__photo {
   aspect-ratio: 3 / 2;
 }
 
-.geant__affiche--carree {
-  aspect-ratio: 1;
-}
-
-.geant__affiche--debout {
-  aspect-ratio: 4 / 5;
-}
-
-/* Sur la bande verte (clavier, doigt), le texte et le contour passent en blanc, et l'encoche
-   prend la couleur de la bande */
-.geant__lien:is(:focus-visible, :active) {
-  --focus: var(--sur-accent);
-  color: var(--sur-accent);
-}
-
-/* Au clavier, le mot passe au blanc d'un coup, comme la bande arrive (UI-20) */
-.geant__lien:focus-visible {
-  transition: none;
-}
-
-.geant__lien:is(:focus-visible, :active) .encoche__baie {
-  --fond: var(--foret);
-  --texte: var(--sur-accent);
-}
-
-/* L'info de l'encoche est en capitales comme l'adresse de la une, calée contre le bord où
-   s'ouvre l'encoche */
-.geant__affiche .geant__detail {
-  max-width: 13em;
+.geant__detail {
+  display: block;
+  max-width: 16em;
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-serre);
   text-transform: uppercase;
 }
 
-.geant__affiche :is(.encoche__baie--haut-droite, .encoche__baie--bas-droite, .encoche__baie--droite) .geant__detail {
-  margin-left: auto;
-  text-align: right;
+/* La rubrique pointée : d'un coup, sans fondu, on parcourt la liste des dizaines de fois (UI-20) */
+.geant__lien:is(:focus-visible, :active) .geant__ligne {
+  color: var(--sur-accent);
 }
 
-/* L'encoche du téléphone se voit jusqu'à la tablette, celle de l'ordinateur ensuite ; la photo
-   d'appoint ne se voit que sur ordinateur (elle n'est donc pas téléchargée ailleurs) */
-.geant__baie--bureau,
-.geant__appoint {
-  display: none;
+.geant__lien:is(:focus-visible, :active) .geant__ligne::before {
+  visibility: visible;
 }
 
-/* Sur téléphone, le nom passe sous la photo pour les dernières rubriques */
-@media (max-width: 47.99em) {
-  .geant__lien--nom-dessous .geant__mot {
-    order: 1;
+@media (hover: hover) and (pointer: fine) {
+  .geant__lien:hover {
+    color: var(--texte);
+  }
+
+  .geant__lien:hover .geant__ligne {
+    color: var(--sur-accent);
+  }
+
+  .geant__lien:hover .geant__ligne::before {
+    visibility: visible;
   }
 }
 
 @media (min-width: 48em) {
+  /* Deux limites pour le mot : la largeur de sa colonne (« Brunch » y tient), et la hauteur de
+     l'écran, pour que les cinq rubriques se voient ensemble (une ligne = 0,71 × le mot + 2 lignes
+     de texte) */
+  .geant {
+    --en-largeur: calc((100cqi - 2 * var(--marge) - var(--l-2) - var(--colonne-image)) / 3.5);
+    --en-hauteur: calc(((100svh - var(--entete-hauteur) - 2.5 * var(--ligne)) / 5 - 2 * var(--ligne)) / 0.72);
+    --taille-geant: max(5rem, min(var(--en-largeur), var(--en-hauteur)));
+  }
+
+  .geant__liste {
+    margin-right: calc(var(--marge) + var(--l-2) + var(--colonne-image));
+  }
+
   .geant__lien {
-    padding-block: var(--l-et-demi);
-  }
-}
-
-/* Sur tablette, le mot prend toute la largeur : la photo s'efface, le cadre ne compte plus dans
-   la mise en page, et l'encoche redevient une ligne de texte sous le nom */
-@media (min-width: 48em) and (max-width: 63.99em) {
-  .geant__affiche .geant__detail {
-    max-width: none;
-    margin-left: 0;
-    text-align: left;
-    text-transform: none;
+    padding-bottom: 0;
   }
 
-  .geant__affiche {
-    display: contents;
+  /* Le cadre court sur toute la hauteur de la liste ; la photo y reste à l'écran pendant qu'on
+     descend les cinq noms */
+  .geant__cadre {
+    position: absolute;
+    top: 0;
+    right: var(--marge);
+    bottom: 0;
+    width: var(--colonne-image);
+    visibility: hidden;
   }
 
-  .geant__affiche > .encoche__photo {
-    display: none;
-  }
-
-  .geant__affiche > .encoche__baie {
-    position: static;
-    margin: 0;
-    padding: 0;
-    border-radius: 0;
-    background: none;
-    translate: none;
-  }
-
-  .geant__affiche > .encoche__baie::before,
-  .geant__affiche > .encoche__baie::after {
-    content: none;
-  }
-}
-
-/* Sur ordinateur, la photo remplit la ligne, de la fin du mot jusqu'au bord, à la hauteur du
-   mot : plus le mot est court, plus la photo est large. Le mot le plus long (« Brunch ») lui
-   laisse la colonne des détails, celle de la photo de la présentation (css/presentation.css). */
-@media (min-width: 64em) {
-  /* Le mot, puis une ou deux photos qui se partagent ce qui reste */
-  .geant__lien {
-    grid-template-columns: auto;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    align-items: end;
-    gap: var(--ligne);
-  }
-
-  .geant__appoint {
-    display: block;
-  }
-
-  .geant__affiche,
-  .geant__appoint {
-    min-width: var(--geant-detail);
-  }
-
-  .geant__baie--telephone {
-    display: none;
-  }
-
-  .geant__baie--bureau {
-    display: block;
-  }
-
-  .geant__affiche,
-  .geant__appoint {
-    align-self: stretch;
+  .geant__photo {
+    position: sticky;
+    top: calc(var(--entete-hauteur) + var(--ligne));
+    height: min(100%, 100svh - var(--entete-hauteur) - 2 * var(--ligne));
     aspect-ratio: auto;
   }
 
-  :is(.geant__affiche, .geant__appoint) > .encoche__photo {
+  .geant__photo > .encoche__photo {
     position: absolute;
     inset: 0;
+  }
+
+  .geant__liste:not(:has(.geant__lien:focus-visible)) > li:first-child .geant__cadre,
+  .geant__lien:focus-visible .geant__cadre {
+    visibility: visible;
+  }
+}
+
+@media (min-width: 64em) {
+  .geant__detail {
+    font-size: var(--taille-intertitre);
+  }
+}
+
+@media (min-width: 48em) and (hover: hover) and (pointer: fine) {
+  .geant__liste:has(.geant__lien:hover) .geant__lien:not(:hover) .geant__cadre {
+    visibility: hidden;
+  }
+
+  .geant__liste .geant__lien:hover .geant__cadre {
+    visibility: visible;
   }
 }

@@ -1,7 +1,8 @@
 /* « Ouvert maintenant, jusqu'à 1h » : calculé à l'heure de Lausanne, quel que soit le fuseau
-   du visiteur. Les horaires viennent de l'attribut data-ouverture écrit à la construction. */
+   du visiteur. Les horaires viennent de l'attribut data-ouverture écrit à la construction ;
+   data-service dit s'ils sont ceux du bar ou de la cuisine. */
 
-import { statutOuverture } from "../commun/horaires.ts";
+import { SERVICES, statutOuverture, type Service } from "../commun/horaires.ts";
 import { instantLocal } from "../commun/temps.ts";
 import { JOURS, type Horaires, type Plage } from "../commun/types.ts";
 
@@ -24,11 +25,15 @@ function lireHoraires(brut: string | undefined): Horaires | undefined {
   }
 }
 
+function lireService(brut: string | undefined): Service | undefined {
+  return SERVICES.find((service) => service === brut);
+}
+
 function afficher(element: HTMLElement, maintenant: Date): void {
   const horaires = lireHoraires(element.dataset["ouverture"]);
   /* Horaires illisibles : l'élément reste caché, les horaires complets restent dans le pied de page. */
   if (horaires === undefined) return;
-  const statut = statutOuverture(horaires, instantLocal(maintenant));
+  const statut = statutOuverture(horaires, instantLocal(maintenant), lireService(element.dataset["service"]));
   element.textContent = statut.phrase;
   element.classList.toggle("ouverture--ouvert", statut.ouvert);
   element.hidden = false;

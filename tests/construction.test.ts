@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, mkdtemp, readFile, rm } from "node:fs/promises";
+import { access, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +7,7 @@ import { after, before, describe, it } from "node:test";
 import { construire } from "../src/construction/construire.ts";
 
 const CONTENU = fileURLToPath(new URL("../contenu/", import.meta.url));
+const PAGES = ["index.html", "menu/index.html", "matchs/index.html", "le-bar/index.html", "infos/index.html", "404.html"] as const;
 let sortie = "";
 
 async function page(fichier: string): Promise<string> {
@@ -25,15 +26,14 @@ describe("construction du site", () => {
   });
 
   it("écrit chaque page en français de Suisse, avec son propre titre", async () => {
-    const fichiers = ["index.html", "menu/index.html", "matchs/index.html", "le-bar/index.html", "infos/index.html", "404.html"];
     const titres = new Set<string>();
-    for (const fichier of fichiers) {
+    for (const fichier of PAGES) {
       const contenu = await page(fichier);
       assert.match(contenu, /<html lang="fr-CH">/u, fichier);
       assert.equal(contenu.match(/<h1[\s>]/gu)?.length, 1, `${fichier} : un seul h1`);
       titres.add(/<title>(.*?)<\/title>/u.exec(contenu)?.[1] ?? "");
     }
-    assert.equal(titres.size, fichiers.length);
+    assert.equal(titres.size, PAGES.length);
   });
 
   it("n'écrit aucun match déjà joué", async () => {
@@ -63,105 +63,85 @@ describe("construction du site", () => {
     assert.match(accueil, /<h1 class="une__titre" id="titre-accueil">The Great Escape<\/h1>/u);
     assert.match(accueil, /encoche__baie--haut-droite"><p class="une__adresse">Rue de la Madeleine 18, Lausanne<\/p>/u);
     const bar = await page("le-bar/index.html");
-    assert.equal(bar.match(/<div class="encoche__baie encoche__baie--haut-(?:gauche|droite)"><h2 /gu)?.length, 3);
+    assert.equal(bar.match(/<div class="encoche__baie encoche__baie--haut-droite"><h2 class="lieu__titre"/gu)?.length, 3, "les trois titres du même côté");
   });
 
-  it("pose une photo par rubrique de la liste géante, cachée aux lecteurs d'écran", async () => {
+  it("donne une seule photo à chaque rubrique de la liste géante, cachée aux lecteurs d'écran", async () => {
     const accueil = await page("index.html");
-    const caseSurvol = /<div class="geant__case" aria-hidden="true">([\s\S]*?)<\/div>/u.exec(accueil)?.[1] ?? "";
-    const rubriques = [...accueil.matchAll(/class="geant__lien[^"]*" href="[^"]*" data-case="([a-z]+)"/gu)].map((trouve) => trouve[1]);
-    const photos = [...caseSurvol.matchAll(/class="geant__vue" data-case="([a-z]+)"/gu)].map((trouve) => trouve[1]);
-    assert.equal(rubriques.length, 5);
-    assert.deepEqual(photos, rubriques);
-    assert.doesNotMatch(caseSurvol, /alt="[^"]/u);
-    assert.doesNotMatch(caseSurvol, /fetchpriority/u);
-    /* Sur téléphone, chaque rubrique porte sa photo, l'info dans une encoche, et chacune a sa
-       composition (format, encoche, place du nom) */
-    const lignes = [...accueil.matchAll(/<a class="geant__lien[\s\S]*?<\/a>/gu)].map((trouve) => trouve[0]);
+    const lignes = [...accueil.matchAll(/<a class="geant__lien"[\s\S]*?<\/a>/gu)].map((trouve) => trouve[0]);
     assert.equal(lignes.length, 5);
-    const compositions = new Set<string>();
+    const photos = new Set<string>();
     for (const ligne of lignes) {
-      const format = /<div class="encoche geant__affiche geant__affiche--([a-z]+)">\s*<img class="encoche__photo"[^>]*alt=""[^>]*loading="lazy">/u.exec(ligne)?.[1];
-      const place = /<div class="encoche__baie encoche__baie--([a-z-]+) geant__baie--telephone"><span class="geant__detail"/u.exec(ligne)?.[1];
-      const nom = /geant__lien--nom-([a-z]+)/u.exec(ligne)?.[1];
-      assert.ok(format !== undefined && place !== undefined && nom !== undefined, ligne.slice(0, 80));
-      compositions.add(`${format} ${place} ${nom}`);
+      const images = [...ligne.matchAll(/<img [^>]*>/gu)].map((trouve) => trouve[0]);
+      assert.equal(images.length, 1, "une image par idée");
+      assert.match(images[0] ?? "", /alt=""[^>]*loading="lazy"/u);
+      assert.equal(ligne.match(/class="geant__detail"/gu)?.length, 1);
+      photos.add(/src="([^"]+)"/u.exec(images[0] ?? "")?.[1] ?? "");
     }
-    assert.equal(compositions.size, 5);
-    /* Deux textes ne se touchent jamais, un bord de photo les sépare (remarque d'Eliott). Pour
-       chaque rubrique : le texte posé contre son bord du haut et contre son bord du bas, s'il y
-       en a un (« nom », ou la place de l'encoche) */
-    const bords = lignes.map((ligne) => {
-      const nom = /geant__lien--nom-([a-z]+)/u.exec(ligne)?.[1];
-      const place = /encoche__baie--([a-z-]+) geant__baie--telephone"><span class="geant__detail"/u.exec(ligne)?.[1] ?? "";
-      return {
-        nom, place,
-        haut: nom === "dessus" ? "nom" : place.startsWith("haut-") ? place : undefined,
-        bas: nom === "dessous" ? "nom" : place.startsWith("bas-") ? place : undefined,
-      };
-    });
-    const cote = (place: string): string | undefined => place.split("-")[1];
-    bords.forEach((rubrique, index) => {
-      /* L'info logée contre son propre nom : seulement pour le menu, comme l'adresse de la une */
-      if (index > 0) assert.ok(rubrique.nom === "dessus" ? rubrique.haut === "nom" && !rubrique.place.startsWith("haut-") : !rubrique.place.startsWith("bas-"), `rubrique ${index + 1}`);
-      const dessous = bords[index + 1];
-      if (dessous === undefined || rubrique.bas === undefined || dessous.haut === undefined) return;
-      /* Deux infos de part et d'autre du filet : seulement en diagonale */
-      const diagonale = rubrique.bas !== "nom" && dessous.haut !== "nom" && cote(rubrique.bas) !== cote(dessous.haut);
-      assert.ok(diagonale, `rubriques ${index + 1} et ${index + 2} : deux textes se touchent`);
-    });
-    /* Sur ordinateur, la photo commence juste après le mot : l'info s'ouvre à droite, et jamais
-       en bas d'une rubrique quand la suivante a la sienne en haut */
-    const bureau = lignes.map((ligne) => /encoche__baie--([a-z-]+) geant__baie--bureau"><span class="geant__detail"/u.exec(ligne)?.[1] ?? "");
-    bureau.forEach((place, index) => {
-      assert.ok(place.endsWith("droite"), `rubrique ${index + 1} : encoche à droite sur ordinateur`);
-      assert.ok(!(place.startsWith("bas-") && (bureau[index + 1] ?? "").startsWith("haut-")), `rubriques ${index + 1} et ${index + 2} sur ordinateur`);
-    });
-    /* La case montre une autre photo que celle de la rubrique */
-    const photoDe = (texte: string): string | undefined => /src="\.\/images\/([a-z-]+)-\d+\.webp"/u.exec(texte)?.[1];
-    const vues = [...caseSurvol.matchAll(/<span class="geant__vue"[\s\S]*?<\/span>/gu)].map((vue) => photoDe(vue[0]));
-    lignes.forEach((ligne, index) => {
-      const affiche = /<div class="encoche geant__affiche[\s\S]*?<\/div>/u.exec(ligne)?.[0] ?? "";
-      assert.notEqual(vues[index], photoDe(affiche), `rubrique ${index + 1} : la case répète la photo`);
-    });
+    assert.equal(photos.size, 5, "cinq photos différentes");
   });
 
-  it("trouve chaque image appelée par les pages, et range le menu en trois niveaux, photos réparties", async () => {
-    for (const fichier of ["index.html", "menu/index.html", "matchs/index.html", "le-bar/index.html", "infos/index.html", "404.html"]) {
-      const html = await page(fichier);
-      const images = new Set([...html.matchAll(/images\/([a-z0-9-]+\.(?:webp|svg|jpg))/gu)].map((trouve) => trouve[1] ?? ""));
+  it("trouve chaque image et chaque partie de page appelées par un lien", async () => {
+    const identifiants = new Map<string, ReadonlySet<string>>();
+    for (const fichier of PAGES) identifiants.set(fichier, new Set([...(await page(fichier)).matchAll(/ id="([^"]+)"/gu)].map((trouve) => trouve[1] ?? "")));
+    for (const fichier of PAGES) {
+      const contenu = await page(fichier);
+      const images = new Set([...contenu.matchAll(/images\/([a-z0-9-]+\.(?:webp|svg|jpg))/gu)].map((trouve) => trouve[1] ?? ""));
       for (const image of images) await access(join(sortie, "images", image));
+      for (const [, chemin = "", ancre = ""] of contenu.matchAll(/href="((?:\.\.?\/)[a-z/-]*|)#([^"]+)"/gu)) {
+        const cible = chemin === "" ? fichier : `${chemin.replace(/^\.\.?\//u, "")}index.html`;
+        assert.ok(identifiants.get(cible)?.has(ancre), `${fichier} : le lien vers ${cible}#${ancre} ne mène nulle part`);
+      }
     }
-    /* Trois niveaux, toujours dans le même ordre (remarque d'Eliott : « pas du tout
-       hiérarchisé ») : la carte s'ouvre sur son titre puis sa photo, qui loge l'heure du service ;
-       chaque rubrique donne son titre, ses plats, puis sa photo, qui ne s'empile donc jamais sous
-       celle de la carte (« elles sont toutes au même endroit ») */
+  });
+
+  it("annonce l'événement en cours sur un aplat : le titre dans l'encoche, un prix par ligne, l'affiche", async () => {
+    const accueil = await page("index.html");
+    const section = /<section class="affiches"[\s\S]*?<\/section>/u.exec(accueil)?.[0] ?? "";
+    assert.match(section, /encoche__baie--haut-gauche"><h2 class="affiches__titre"/u);
+    const aplats = section.split(/<li class="affiche"/u).slice(1);
+    assert.equal(aplats.length, 2, "Oyster Festival et Live Football, le 12 décembre");
+    for (const aplat of aplats) assert.match(aplat, /<h3 class="affiche__nom">[\s\S]*?class="bouton affiche__lien"[\s\S]*?class="affiche__image"/u);
+    assert.equal(aplats[0]?.match(/<span class="prix__montant">\d+\.–<\/span>/gu)?.length, 4);
+  });
+
+  it("propose les trois cartes du menu, chacune avec un sommaire dans l'ordre de ses rubriques", async () => {
     const menu = await page("menu/index.html");
-    assert.doesNotMatch(menu, /class="galerie/u);
-    const cartes = menu.split(/<section class="carte" /u).slice(1);
-    assert.equal(cartes.length, 3);
-    let photos = 0;
-    for (const carte of cartes) {
-      assert.match(carte, /^[^>]*>\s*<div class="carte__tete"><h2 class="carte__titre"[^>]*>[^<]+<\/h2><div class="encoche carte__photo">[\s\S]*?<p class="carte__service">/u);
-      const rangees = [...carte.matchAll(/<section class="rubrique">\s*<h3 class="rubrique__titre">[^<]+<\/h3>(?:<p class="rubrique__note">[^<]*<\/p>)?<ul class="plats">[\s\S]*?<\/ul><div class="encoche rubrique__photo">/gu)];
-      assert.equal(rangees.length, (carte.match(/rubrique__photo/gu) ?? []).length, "chaque photo suit les plats de sa rubrique");
-      photos += rangees.length;
+    const choix = /<ul class="choix__liste">([\s\S]*?)<\/ul>/u.exec(menu)?.[1] ?? "";
+    const cartes = [...menu.matchAll(/<section class="carte" id="([a-z-]+)"[\s\S]*?(?=<section class="carte"|<p class="menu__lettre"|<footer)/gu)];
+    const ids = cartes.map((carte) => carte[1]);
+    assert.deepEqual([...choix.matchAll(/href="#([a-z-]+)"/gu)].map((lien) => lien[1]), ids);
+    assert.deepEqual(ids, ["tous-les-jours", "midi", "brunch"]);
+    /* Le CSS place la pastille sous le nom de la carte ouverte : il connaît les trois */
+    const styles = await readFile(join(sortie, "css", "choix.css"), "utf8");
+    for (const id of ids) assert.match(styles, new RegExp(`:has\\(#${id}:target`, "u"), `css/choix.css ne connaît pas « ${id} »`);
+    for (const [carte, id] of cartes) {
+      const sommaire = /<ul class="carte__liens">([\s\S]*?)<\/ul>/u.exec(carte)?.[1] ?? "";
+      const liens = [...sommaire.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/gu)].map((lien) => [lien[1], lien[2]]);
+      const rubriques = [...carte.matchAll(/<section class="rubrique" id="([^"]+)"><h3 class="rubrique__titre">([^<]+)<\/h3>/gu)].map((rubrique) => [rubrique[1], rubrique[2]]);
+      assert.deepEqual(liens, rubriques, `${id} : le sommaire reprend les titres, mot pour mot`);
     }
-    assert.equal(photos, 5);
+    assert.doesNotMatch(menu.replace(/<div class="fiches">[\s\S]*?<\/article><\/div>/gu, "").replace(/<header class="entree">[\s\S]*?<\/header>/u, "").replace(/<footer[\s\S]*/u, "").replace(/[\s\S]*<main/u, ""), /<img/u, "aucune photo entre les plats");
+  });
+
+  it("loge chaque onglet du menu dans la bande, au plus court, et n'a plus de flèche hors du logo", async () => {
+    const menu = await page("menu/index.html");
+    const mots = [...menu.matchAll(/<li class="choix__onglet" data-carte="([a-z-]+)"><a href="#\1"><span class="choix__mot">([^<]+)<\/span>/gu)].map((onglet) => onglet[2]);
+    assert.deepEqual(mots, ["Tous les jours", "Midi", "Brunch"]);
+    assert.match(menu, /<h2 class="visuellement-cache" id="titre-midi">Menu midi<\/h2>/u, "le titre reste entier pour Google et les lecteurs d'écran");
+    for (const feuille of await readdir(join(sortie, "css"))) {
+      assert.doesNotMatch(await readFile(join(sortie, "css", feuille), "utf8"), /polygon\(/u, feuille);
+    }
   });
 
   it("ouvre chaque page intérieure sur le mot cliqué dans la liste géante, puis sa photo à encoches", async () => {
     const accueil = await page("index.html");
-    const liens = [...accueil.matchAll(/class="geant__lien[^"]*" href="\.\/([^"#]+)"[^>]*><span class="geant__mot">([^<]+)<\/span>/gu)];
+    const liens = [...accueil.matchAll(/class="geant__lien" href="\.\/([^"#]+)"[^>]*><span class="geant__ligne"><span class="geant__mot">([^<]+)<\/span>/gu)];
     const pages = new Map(liens.map((lien) => [lien[1] ?? "", lien[2] ?? ""]));
     for (const [chemin, mot] of [["menu/", "Menu"], ["matchs/", "Matchs"], ["le-bar/", "Le bar"], ["infos/", "Infos"]] as const) {
       assert.equal(pages.get(chemin), mot, `la liste mène à ${chemin}`);
       const interieure = await page(`${chemin}index.html`);
-      assert.match(interieure, new RegExp(`<header class="entree">\\s*<h1 class="entree__titre">${mot}</h1>`, "u"), chemin);
-    }
-    for (const chemin of ["menu/", "matchs/", "infos/"]) {
-      const interieure = await page(`${chemin}index.html`);
-      assert.match(interieure, /class="encoche entree__photo"/u, `${chemin} : la photo de l'entrée`);
+      assert.match(interieure, new RegExp(`<header class="entree">\\s*<h1 class="entree__titre">${mot}</h1>\\s*<div class="encoche entree__photo">`, "u"), chemin);
       assert.match(interieure, /entree__photo[\s\S]*?fetchpriority="high"/u, `${chemin} : chargée en premier`);
     }
   });

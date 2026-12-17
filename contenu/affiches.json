@@ -3,7 +3,13 @@
     "id": "oyster-festival",
     "titre": "Oyster Festival",
     "quand": "Du jeudi au samedi, de 17h à 20h, tout le mois de décembre",
-    "texte": "Des huîtres Irish Ostra Regal avec un shot de Guinness : 1 huître et 1 shot 6.–, 3 huîtres 15.–, 6 huîtres 27.–, 3 huîtres et une petite Guinness 20.–.",
+    "texte": "Des huîtres Irish Ostra Regal, servies avec un shot de Guinness.",
+    "prix": [
+      { "nom": "1 huître et 1 shot", "prix": "6.–" },
+      { "nom": "3 huîtres", "prix": "15.–" },
+      { "nom": "6 huîtres", "prix": "27.–" },
+      { "nom": "3 huîtres et une petite Guinness", "prix": "20.–" }
+    ],
     "image": {
       "nom": "affiche-oyster-festival",
       "largeurs": [400, 720, 1080],
@@ -11,7 +17,7 @@
       "hauteur": 1518,
       "alt": "Affiche The Great Oyster Festival : lettres noires au pinceau sur papier kraft et un verre de Guinness dessiné. Du jeudi au samedi de 17h à 20h, chaque semaine de décembre."
     },
-    "lien": { "href": "menu/#tous-les-jours", "libelle": "Les huîtres à la carte" },
+    "lien": { "href": "menu/#tous-les-jours-l-apero-du-great", "libelle": "Les huîtres à la carte" },
     "au": "2026-12-31"
   },
   {

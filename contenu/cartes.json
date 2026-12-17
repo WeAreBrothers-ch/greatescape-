@@ -1,11 +1,91 @@
 [
   {
+    "id": "tous-les-jours",
+    "titre": "Tous les jours",
+    "service": "Tous les jours, de 12h à 22h30",
+    "rubriques": [
+      {
+        "titre": "L’apéro du Great",
+        "note": "Tous les jours de 15h à 21h.",
+        "plats": [
+          { "nom": "Pimientos de padrón", "description": "Homemade seasoning, sel de Maldon", "prix": "9.–" },
+          { "nom": "Cheesy fries", "description": "Frites, sauce cheddar, ciboulette, jalapeños pickles, relish", "prix": "10.–" },
+          { "nom": "Pinsa alpina", "description": "Mozzarella, gruyère, oignons caramélisés, lard fumé, ciboulette", "prix": "15.–" },
+          { "nom": "La planchette apéro", "description": "Jambon de Parme 20 mois, fromages affinés et condiments", "prix": "22.–" },
+          { "nom": "La petite Suisse", "description": "Sharing plate avec fromages et viandes froides", "prix": "15.–" },
+          { "nom": "Huîtres Irish Ostra Regal", "description": "Du jeudi au samedi, de 17h à 20h. 1 huître et 1 shot de Guinness (6 cl) 6.–, 3 pièces 15.–, 6 pièces 27.–", "prix": "Dès 6.–", "fiche": { "image": { "nom": "huitres-guinness", "largeurs": [400, 600], "largeur": 632, "hauteur": 412, "alt": "Trois verres de Guinness, une huître posée sur chacun, sur une planche en bois du bar." } } }
+        ]
+      },
+      {
+        "titre": "Smash burgers",
+        "note": "Avec potatoes : +5.–",
+        "plats": [
+          { "nom": "Great smash", "description": "Sans potatoes. Smashed beef patty, potato bun, cheddar, sweet relish ketchup, secret sauce", "prix": "18.–", "fiche": { "photoProvisoire": true, "image": { "nom": "burger", "largeurs": [400, 800, 1178], "largeur": 1178, "hauteur": 1545, "alt": "Un burger au cheddar fondu, oignons et jalapeños, sur fond blanc." } } },
+          { "nom": "Bacon smash", "description": "Sans potatoes. Potato bun, smashed beef patty, crispy bacon, cheddar, oignons blancs, iceberg, secret sauce", "prix": "20.–" },
+          { "nom": "Stan the smash", "description": "Potato bun, smashed beef patty, Gruyère AOP, crispy rösti, mayo aux herbes de montagne, frites maison", "prix": "20.–" }
+        ]
+      },
+      {
+        "titre": "Classic burgers",
+        "note": "Servis avec potatoes ou side-salade et deux sauces au choix, sauf indication contraire.",
+        "plats": [
+          { "nom": "Baby cheese slider", "description": "Sans potatoes. Mini cheeseburger, cheddar, ketchup", "prix": "10.–" },
+          { "nom": "The CBO", "description": "180 g de bœuf, cheddar, bacon, oignons grillés, coleslaw, salade iceberg, tomate, ketchup", "prix": "20.–" },
+          { "nom": "The cheeseburger", "description": "180 g de bœuf, double cheddar, bacon, cornichons doux, mesclun, moutarde américaine", "prix": "20.–" },
+          { "nom": "The drugstore burger", "description": "180 g de bœuf, BBQ sweet & hellfire, double cheddar, tomates, oignons rouges, mesclun, mayo habanero", "prix": "20.–" },
+          { "nom": "The fried chicken burger", "description": "Poulet mariné frit, cheddar, tomates, oignons, mesclun, mustard honey sauce", "prix": "20.–" },
+          { "nom": "Vegas burger", "description": "Steak de patate douce et haricots rouges ail et cumin, cheddar, salade, tomate, oignons rouges, tzatziki jalapeño", "prix": "20.–" }
+        ]
+      },
+      {
+        "titre": "Salades",
+        "plats": [
+          { "nom": "Mushroom cheese toast", "description": "Pain au levain toasté, béchamel à la moutarde à l’ancienne, champignons sautés en persillade, gruyère gratiné, œuf poché, noisettes torréfiées et pousses d’épinards", "prix": "25.–" },
+          { "nom": "Salade de chèvre chaud", "description": "Chèvre croustillant, lollo rouge et verte, courge rôtie, grenade, radis rouges, noix de pécan et vinaigrette au miel", "prix": "24.–" }
+        ]
+      },
+      {
+        "titre": "Finger food",
+        "plats": [
+          { "nom": "Chicken nuggets", "description": "Aiguillettes de poulet suisse panées, servies avec des potatoes ou une side-salade et deux sauces au choix", "prix": "20.–" },
+          { "nom": "Wings BBQ", "description": "Sauce au choix : spicy buffalo ou BBQ. 12 pièces 15.–, 19 pièces 21.–, 25 pièces 28.–. Avec potatoes : +5.–", "prix": "Dès 15.–", "fiche": {} },
+          { "nom": "Spicy sticky cauliflower", "description": "Chou-fleur croustillant, sauce teriyaki épicée. Avec potatoes : +5.–", "prix": "14.–" }
+        ]
+      },
+      {
+        "titre": "Extras",
+        "note": "Steak, bacon et pain sans gluten : à ajouter à un burger.",
+        "plats": [
+          { "nom": "Potatoes", "prix": "7.50" },
+          { "nom": "Side-salade", "prix": "5.–" },
+          { "nom": "Steak", "prix": "7.–" },
+          { "nom": "Bacon", "prix": "3.–" },
+          { "nom": "Pain sans gluten", "prix": "+2.–" }
+        ]
+      },
+      {
+        "titre": "Les sauces",
+        "note": "+ un peu piquant, ++ un peu plus, +++ un peu beaucoup.",
+        "plats": [
+          { "nom": "Sauces maison", "description": "Chilli-chilli-Bang-Bang ++, Man-bun Potato Dip, Mellow Yellow +, Wing and a Prayer +++, Son of a Peach +++, Mumbai Masala" },
+          { "nom": "Les classiques", "description": "Ketchup, mayonnaise, Smokey BBQ" }
+        ]
+      },
+      {
+        "titre": "Desserts",
+        "plats": [
+          { "nom": "Gâteau ou tarte du jour", "description": "À voir directement au bar" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "midi",
     "titre": "Menu midi",
+    "onglet": "Midi",
     "service": "Du lundi au vendredi, de 12h à 14h",
     "du": "2026-12-07",
     "au": "2026-12-11",
-    "image": { "nom": "couverts", "largeurs": [400, 600], "largeur": 632, "hauteur": 600, "alt": "Une assiette vide, un couteau et une fourchette posés dessus." },
     "rubriques": [
       {
         "plats": [
@@ -19,116 +99,28 @@
     ]
   },
   {
-    "id": "tous-les-jours",
-    "titre": "Tous les jours",
-    "service": "Tous les jours, de 12h à 22h30",
-    "image": { "nom": "huitres-guinness", "largeurs": [400, 600], "largeur": 632, "hauteur": 412, "alt": "Trois verres de Guinness, une huître posée sur chacun, sur une planche en bois du bar." },
-    "rubriques": [
-      {
-        "titre": "L’apéro du Great",
-        "image": { "nom": "frites", "largeurs": [400, 500], "largeur": 500, "hauteur": 750, "alt": "Des frites dorées au sel et au romarin." },
-        "note": "Tous les jours de 15h à 21h.",
-        "plats": [
-          { "nom": "Pimientos de padrón", "description": "Homemade seasoning, sel de Maldon", "prix": "9.–" },
-          { "nom": "Cheesy fries", "description": "Frites, sauce cheddar, ciboulette, jalapeños pickles, relish", "prix": "10.–" },
-          { "nom": "Pinsa alpina", "description": "Mozzarella, gruyère, oignons caramélisés, lard fumé, ciboulette", "prix": "15.–" },
-          { "nom": "La planchette apéro", "description": "Jambon de Parme 20 mois, fromages affinés et condiments", "prix": "22.–" },
-          { "nom": "La petite Suisse", "description": "Sharing plate avec fromages et viandes froides", "prix": "15.–" },
-          { "nom": "Huîtres Irish Ostra Regal", "description": "Du jeudi au samedi, de 17h à 20h. 1 huître et 1 shot de Guinness (6 cl) 6.–, 3 pièces 15.–, 6 pièces 27.–" }
-        ]
-      },
-      {
-        "titre": "Smash burgers",
-        "note": "Avec potatoes : +5.–",
-        "plats": [
-          { "nom": "Great smash", "description": "Sans potatoes. Smashed beef patty, potato bun, cheddar, sweet relish ketchup, secret sauce", "prix": "18.–" },
-          { "nom": "Bacon smash", "description": "Sans potatoes. Potato bun, smashed beef patty, crispy bacon, cheddar, oignons blancs, iceberg, secret sauce", "prix": "20.–" },
-          { "nom": "Stan the smash", "description": "Potato bun, smashed beef patty, Gruyère AOP, crispy rösti, mayo aux herbes de montagne, frites maison", "prix": "20.–" }
-        ]
-      },
-      {
-        "titre": "Classic burgers",
-        "image": { "nom": "cuisine-plateau", "largeurs": [400, 736], "largeur": 736, "hauteur": 981, "alt": "Un cuisinier en tablier porte un bac de viande grillée dans la cuisine." },
-        "note": "Servis avec potatoes ou side-salade et deux sauces au choix, sauf indication contraire.",
-        "plats": [
-          { "nom": "Baby cheese slider", "description": "Sans potatoes. Mini cheeseburger, cheddar, ketchup", "prix": "10.–" },
-          { "nom": "The CBO", "description": "180 g de bœuf, cheddar, bacon, oignons grillés, coleslaw, salade iceberg, tomate, ketchup", "prix": "20.–" },
-          { "nom": "The cheeseburger", "description": "180 g de bœuf, double cheddar, bacon, cornichons doux, mesclun, moutarde américaine", "prix": "20.–" },
-          { "nom": "The drugstore burger", "description": "180 g de bœuf, BBQ sweet & hellfire, double cheddar, tomates, oignons rouges, mesclun, mayo habanero", "prix": "20.–" },
-          { "nom": "The fried chicken burger", "description": "Poulet mariné frit, cheddar, tomates, oignons, mesclun, mustard honey sauce", "prix": "20.–" },
-          { "nom": "Vegas burger", "description": "Steak de patate douce et haricots rouges ail et cumin, cheddar, salade, tomate, oignons rouges, tzatziki jalapeño", "prix": "20.–" }
-        ]
-      },
-      {
-        "titre": "Les sauces",
-        "note": "Maison : Chilli-chilli-Bang-Bang ++, Man-bun Potato Dip, Mellow Yellow +, Wing and a Prayer +++, Son of a Peach +++, Mumbai Masala. Et aussi : ketchup, mayonnaise, Smokey BBQ. + un peu piquant, ++ un peu plus, +++ un peu beaucoup.",
-        "plats": []
-      },
-      {
-        "titre": "Extras burgers",
-        "plats": [
-          { "nom": "Pain sans gluten", "prix": "+2.–" },
-          { "nom": "Steak", "prix": "7.–" },
-          { "nom": "Bacon", "prix": "3.–" }
-        ]
-      },
-      {
-        "titre": "Salades",
-        "image": { "nom": "legumes", "largeurs": [400, 928], "largeur": 928, "hauteur": 1232, "alt": "Un oignon, un concombre et deux tomates empilés." },
-        "plats": [
-          { "nom": "Mushroom cheese toast", "description": "Pain au levain toasté, béchamel à la moutarde à l’ancienne, champignons sautés en persillade, gruyère gratiné, œuf poché, noisettes torréfiées et pousses d’épinards", "prix": "25.–" },
-          { "nom": "Salade de chèvre chaud", "description": "Chèvre croustillant, lollo rouge et verte, courge rôtie, grenade, radis rouges, noix de pécan et vinaigrette au miel", "prix": "24.–" }
-        ]
-      },
-      {
-        "titre": "Finger food",
-        "plats": [
-          { "nom": "Chicken nuggets", "description": "Aiguillettes de poulet suisse panées, servies avec des potatoes ou une side-salade et deux sauces au choix", "prix": "20.–" },
-          { "nom": "Wings BBQ", "description": "Sauce au choix : spicy buffalo ou BBQ. 12 pièces 15.–, 19 pièces 21.–, 25 pièces 28.–. Avec potatoes : +5.–" },
-          { "nom": "Spicy sticky cauliflower", "description": "Chou-fleur croustillant, sauce teriyaki épicée. Avec potatoes : +5.–", "prix": "14.–" }
-        ]
-      },
-      {
-        "titre": "Extras",
-        "plats": [
-          { "nom": "Potatoes", "prix": "7.50" },
-          { "nom": "Side-salade", "prix": "5.–" }
-        ]
-      },
-      {
-        "titre": "Desserts",
-        "plats": [
-          { "nom": "Gâteau ou tarte du jour", "description": "À voir directement au bar" }
-        ]
-      }
-    ]
-  },
-  {
     "id": "brunch",
     "titre": "Brunch",
     "service": "Samedi et dimanche, de 11h30 à 15h",
-    "image": { "nom": "brunch", "largeurs": [400, 600], "largeur": 632, "hauteur": 516, "alt": "Le brunch du Great\u202f: deux œufs pochés sur des épinards, et un cappuccino." },
     "rubriques": [
       {
         "titre": "Brunch",
-        "image": { "nom": "brunch-avocat", "largeurs": [400, 736], "largeur": 736, "hauteur": 981, "alt": "Des tartines à l’avocat et à la courge, une limonade verte et une fleur jaune sur une table en bois." },
         "plats": [
-          { "nom": "Huevos rancheros", "description": "Œufs au plat, pain grillé, haricots noirs, sauce piquillos ranchero, avocat, feta, coriandre, pickles", "prix": "20.–" },
+          { "nom": "Huevos rancheros", "description": "Œufs au plat, pain grillé, haricots noirs, sauce piquillos ranchero, avocat, feta, coriandre, pickles", "prix": "20.–", "fiche": {} },
           { "nom": "Butternut & chèvre croustillant", "description": "Butternut rôtie au four, chèvre croustillant en feuille de brick, noix de pécan, miel, vinaigre balsamique, rampon", "prix": "20.–" },
           { "nom": "Salmon breakfast toast", "description": "Tresse toastée, œuf au plat, béchamel au parmesan, saumon fumé, Philadelphia citronné, aneth et pourpier d’hiver", "prix": "20.–" },
           { "nom": "The chicken crunch", "description": "Poulet frit, salade de chou blanc et kale, sauce César, tomates cerises, pickles de concombre, copeaux de parmesan", "prix": "20.–" },
-          { "nom": "Egg bagel", "description": "Bagel maison, œufs brouillés crémeux, Chilli-Chilli-Bang-Bang, roquette, parmesan, Creamy Herb Dip", "prix": "20.–" }
+          { "nom": "Egg bagel", "description": "Bagel maison, œufs brouillés crémeux, Chilli-Chilli-Bang-Bang, roquette, parmesan, Creamy Herb Dip", "prix": "20.–", "fiche": { "photoProvisoire": true, "image": { "nom": "brunch-table", "largeurs": [400, 736], "largeur": 736, "hauteur": 1308, "alt": "Une table de brunch vue d’en haut, avec un bagel aux graines." } } }
         ]
       },
       {
         "titre": "Sweet",
         "plats": [
-          { "nom": "Golden tresse", "description": "Tresse dorée aux œufs, sucre vanillé, salade de fruits de saison, sauce au yaourt grec et miel de fleurs, à prendre seul ou à partager", "prix": "15.–" }
+          { "nom": "Golden tresse", "description": "Tresse dorée aux œufs, sucre vanillé, salade de fruits de saison, sauce au yaourt grec et miel de fleurs, à prendre seul ou à partager", "prix": "15.–", "fiche": {} }
         ]
       },
       {
         "titre": "Extras",
-        "image": { "nom": "brunch-table", "largeurs": [400, 736], "largeur": 736, "hauteur": 1308, "alt": "Une table de brunch vue d’en haut : pain perdu aux fruits rouges, bagel au saumon, smoothie vert et cappuccino." },
         "plats": [
           { "nom": "Bacon ou œuf", "prix": "+3.–" },
           { "nom": "Saumon fumé maison", "prix": "+5.–" },

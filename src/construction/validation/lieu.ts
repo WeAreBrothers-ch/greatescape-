@@ -1,8 +1,8 @@
 /* Les fichiers qui décrivent le lieu : réglages, accueil, page du bar, recrutement. */
 
 import { CLES_RUBRIQUES, JOURS, type Accueil, type CleRubrique, type Horaires, type ImageDuSite, type Jobs, type PageBar, type Plage, type Reglages } from "../../commun/types.ts";
-import { lireGalerie, lireImage } from "./images.ts";
-import { email, heure, lienExterne, liste, objet, texte } from "./lecture.ts";
+import { lireImage } from "./images.ts";
+import { email, heure, lien, lienExterne, liste, objet, texte } from "./lecture.ts";
 
 function plage(valeur: unknown, chemin: string): Plage | null {
   if (valeur === null) return null;
@@ -54,17 +54,10 @@ export function lireReglages(valeur: unknown): Reglages {
   };
 }
 
-function lireSurvol(valeur: unknown): Readonly<Record<CleRubrique, ImageDuSite>> {
-  const brut = objet(valeur, "accueil.json › survol");
-  const lu = Object.fromEntries(CLES_RUBRIQUES.map((cle) => [cle, lireImage(brut[cle], `accueil.json › survol.${cle}`)]));
+function lireRubriques(valeur: unknown): Accueil["rubriques"] {
+  const brut = objet(valeur, "accueil.json › rubriques");
+  const lu = Object.fromEntries(CLES_RUBRIQUES.map((cle) => [cle, lireImage(brut[cle], `accueil.json › rubriques.${cle}`)]));
   return lu as Record<CleRubrique, ImageDuSite>;
-}
-
-function lireAppoints(valeur: unknown): Readonly<Partial<Record<CleRubrique, ImageDuSite>>> {
-  if (valeur === undefined) return {};
-  const brut = objet(valeur, "accueil.json › appoints");
-  const lus = CLES_RUBRIQUES.flatMap((cle) => (brut[cle] === undefined ? [] : [[cle, lireImage(brut[cle], `accueil.json › appoints.${cle}`)] as const]));
-  return Object.fromEntries(lus);
 }
 
 export function lireAccueil(valeur: unknown): Accueil {
@@ -78,16 +71,8 @@ export function lireAccueil(valeur: unknown): Accueil {
       pied: texte(laUne["pied"], "accueil.json › une.pied"),
     },
     presentation: texte(brut["presentation"], "accueil.json › presentation"),
-    photos: {
-      terrasse: lireImage(photos["terrasse"], "accueil.json › photos.terrasse"),
-      salle: lireImage(photos["salle"], "accueil.json › photos.salle"),
-      matchs: lireImage(photos["matchs"], "accueil.json › photos.matchs"),
-      huitres: lireImage(photos["huitres"], "accueil.json › photos.huitres"),
-      brunch: lireImage(photos["brunch"], "accueil.json › photos.brunch"),
-    },
-    photoPresentation: lireImage(brut["photoPresentation"], "accueil.json › photoPresentation"),
-    appoints: lireAppoints(brut["appoints"]),
-    survol: lireSurvol(brut["survol"]),
+    photos: { terrasse: lireImage(photos["terrasse"], "accueil.json › photos.terrasse") },
+    rubriques: lireRubriques(brut["rubriques"]),
   };
 }
 
@@ -98,13 +83,11 @@ export function lireBar(valeur: unknown): PageBar {
     sections: liste(brut["sections"], "bar.json › sections").map((section, index) => {
       const chemin = `bar.json › sections[${index}]`;
       const lu = objet(section, chemin);
-      const image = lu["image"] === undefined ? undefined : lireImage(lu["image"], `${chemin}.image`);
-      const galerie = lireGalerie(lu["galerie"], `${chemin}.galerie`);
       return {
         titre: texte(lu["titre"], `${chemin}.titre`),
         texte: texte(lu["texte"], `${chemin}.texte`),
-        ...(image === undefined ? {} : { image }),
-        ...(galerie === undefined ? {} : { galerie }),
+        image: lireImage(lu["image"], `${chemin}.image`),
+        lien: lien(lu["lien"], `${chemin}.lien`),
       };
     }),
   };
@@ -112,6 +95,5 @@ export function lireBar(valeur: unknown): PageBar {
 
 export function lireJobs(valeur: unknown): Jobs {
   const brut = objet(valeur, "jobs.json");
-  const image = brut["image"] === undefined ? undefined : lireImage(brut["image"], "jobs.json › image");
-  return { titre: texte(brut["titre"], "jobs.json › titre"), texte: texte(brut["texte"], "jobs.json › texte"), ...(image === undefined ? {} : { image }) };
+  return { titre: texte(brut["titre"], "jobs.json › titre"), texte: texte(brut["texte"], "jobs.json › texte") };
 }

@@ -1,32 +1,52 @@
-/* La page des infos : sous l'entrée (adresse, ouvert ou fermé, téléphone), des blocs pratiques. */
+/* La page des infos : des rangées de la grille commune (css/pages.css), une question chacune. */
 
-.infos {
-  display: grid;
-  gap: 0 var(--l-2);
+.infos__telephone {
+  font-size: var(--taille-titre);
+  line-height: var(--interligne-serre);
 }
 
-.infos__bloc {
-  display: grid;
-  align-content: start;
-  gap: var(--l-quart);
-  padding-block: var(--l-2);
-  border-bottom: var(--filet-epais) solid var(--filet);
+.page--infos .rangee__contenu > p + p {
+  margin-top: var(--l-demi);
 }
 
-.infos__titre {
-  font-size: var(--taille-intertitre);
+.infos__horaires {
+  display: grid;
+  gap: var(--l-et-demi) var(--l-3);
+  font-size: var(--taille-texte);
 }
 
 .infos__sous-titre {
-  margin-top: var(--l-demi);
+  margin-bottom: var(--l-demi);
+  font-size: var(--taille-plat);
+}
+
+.page--infos .rangee__contenu > .infos__note {
+  margin-top: var(--ligne);
   font-size: var(--taille-texte);
   color: var(--texte-secondaire);
 }
 
-.infos__note {
+.infos__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--l-et-demi);
   margin-top: var(--l-demi);
-  font-size: var(--taille-petite);
-  color: var(--texte-secondaire);
+}
+
+/* Une cible confortable au doigt pour chaque lien isolé (44 px visés, UI-11) */
+.infos__liens a,
+.infos__suite a {
+  display: inline-block;
+  padding-block: 0.6em;
+}
+
+.infos__jobs {
+  display: grid;
+  gap: var(--ligne) var(--l-3);
+}
+
+.infos__jobs p {
+  max-width: 34ch;
 }
 
 .infos__affiche {
@@ -34,57 +54,12 @@
   border: var(--filet-epais) solid var(--encre);
 }
 
-/* La photo de la cuisine (D16) porte le titre dans son encoche, en capitales comme sur la une */
-.infos__photo {
-  max-width: 26rem;
-  aspect-ratio: 4 / 5;
-}
-
-.infos__photo .infos__titre {
-  text-transform: uppercase;
-}
-
-.infos__jobs {
-  display: grid;
-  align-content: start;
-  gap: var(--l-demi);
-  max-width: var(--mesure);
-}
-
-/* L'appel du recrutement, à la taille des textes du bar : c'est le contenu du bloc */
-.infos__jobs > p:first-child {
-  max-width: 34ch;
-  font-size: var(--taille-intertitre);
-  line-height: 1.3;
-}
-
-/* Sur ordinateur : les horaires à gauche, sur toute leur hauteur ; l'adresse et « Écrire »
-   empilés à droite. Deux colonnes et non trois : le pied de page, juste dessous, est déjà en
-   trois colonnes avec l'adresse et les horaires. Le recrutement : l'affiche, la photo de la
-   cuisine, puis le texte sur ce qui reste. */
-@media (min-width: 64em) {
-  .infos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 48em) {
+  .infos__horaires {
+    grid-template-columns: repeat(2, minmax(0, 24rem));
   }
 
-  .infos__bloc--horaires {
-    grid-row: span 2;
+  .infos__jobs {
+    grid-template-columns: 20rem minmax(0, 1fr);
   }
-
-  .infos__bloc--jobs {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 20rem) minmax(0, 1fr);
-    column-gap: var(--l-2);
-  }
-
-  .infos__bloc--jobs > .infos__affiche {
-    order: -1;
-    width: 100%;
-  }
-}
-
-/* Une cible confortable au doigt pour chaque lien (44 px visés, UI-11) */
-.infos__bloc a {
-  display: inline-block;
-  padding-block: 0.6em;
 }

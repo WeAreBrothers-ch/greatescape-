@@ -1,0 +1,170 @@
+/* Le choix des menus : une capsule jaune qui flotte sous la barre de navigation, et une pastille de
+   papier qui glisse dedans jusqu'au menu ouvert, comme « Réserver » logé dans le vert. Que des
+   demi-cercles, aucun coin (Eliott, 17.12.2026 : « cette barre-là, c'est pas du tout smooth »). La
+   page marche sans JavaScript : l'adresse dit quel menu est ouvert (:target, voir css/menu.css). */
+
+.choix {
+  position: sticky;
+  top: var(--entete-hauteur);
+  z-index: var(--plan-choix);
+  height: var(--choix-hauteur);
+  padding: var(--l-quart) var(--marge) 0;
+  font-size: var(--taille-barre-etroite);
+  pointer-events: none;
+}
+
+/* Sur téléphone, les trois noms se partagent toute la largeur */
+ul.choix__liste {
+  isolation: isolate;
+  display: flex;
+  height: 100%;
+  padding: var(--bord-bande);
+  border-radius: var(--capsule);
+  background: var(--jaune);
+  /* Sa propre couche, comme la barre de navigation (css/entete.css) */
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.choix__onglet {
+  position: relative;
+  flex: auto;
+}
+
+/* Le lien prend toute la hauteur de la capsule, pour le doigt ; la pastille, elle, reste dedans */
+.choix a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--capsule);
+  margin-block: calc(-1 * var(--bord-bande));
+  padding-inline: 0.6em;
+  border-radius: var(--capsule);
+  text-decoration-color: transparent;
+  white-space: nowrap;
+}
+
+/* Le lettrage de Special Elite est posé haut dans sa ligne : on le recentre */
+.choix__mot {
+  padding-top: 0.32em;
+}
+
+/* La pastille en trois morceaux : deux demi-cercles, et le papier entre eux, qui mord d'un pixel sur
+   chacun (--joint). En trois morceaux, elle change de largeur sans que ses bouts se déforment. */
+.choix__onglet::before,
+.choix a::before,
+.choix a::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--fond);
+  visibility: var(--pastille, hidden);
+}
+
+.choix__onglet::before {
+  inset: 0 calc(var(--demi-cercle) - var(--joint));
+  transform-origin: 0 50%;
+}
+
+.choix a::before,
+.choix a::after {
+  inset-block: var(--bord-bande);
+  width: var(--demi-cercle);
+}
+
+.choix a::before {
+  left: 0;
+  border-radius: var(--capsule) 0 0 var(--capsule);
+}
+
+.choix a::after {
+  right: 0;
+  border-radius: 0 var(--capsule) var(--capsule) 0;
+}
+
+.menu:not(:has(.carte:target, .carte :target)) .choix__onglet:first-child,
+.menu:has(#tous-les-jours:target, #tous-les-jours :target) .choix__onglet[data-carte="tous-les-jours"],
+.menu:has(#midi:target, #midi :target) .choix__onglet[data-carte="midi"],
+.menu:has(#brunch:target, #brunch :target) .choix__onglet[data-carte="brunch"] {
+  --pastille: visible;
+}
+
+.choix a:focus-visible {
+  outline-offset: -0.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choix a:hover {
+    color: var(--texte);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* On choisit un autre menu : la pastille glisse du nom qu'on quitte au nom qu'on ouvre, et la carte
+   arrive en fondu. navigateur/choix.ts mesure le trajet (--gauche, --droite, --etirement) ; le
+   mouvement est ici, coupé si le visiteur préfère moins d'animations (UI-24). */
+.cartes--fondu > .carte {
+  animation: carte-arrive var(--duree-fondu) ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .choix__onglet--glisse::before,
+  .choix__onglet--glisse a::before,
+  .choix__onglet--glisse a::after {
+    animation: pastille-milieu var(--duree-glisse) var(--ease-glisse);
+  }
+
+  .choix__onglet--glisse a::before {
+    animation-name: pastille-gauche;
+  }
+
+  .choix__onglet--glisse a::after {
+    animation-name: pastille-droite;
+  }
+}
+
+@keyframes carte-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pastille-milieu {
+  from {
+    transform: translateX(var(--gauche)) scaleX(var(--etirement));
+  }
+}
+
+@keyframes pastille-gauche {
+  from {
+    transform: translateX(var(--gauche));
+  }
+}
+
+@keyframes pastille-droite {
+  from {
+    transform: translateX(var(--droite));
+  }
+}
+
+@media (min-width: 23em) {
+  .choix {
+    font-size: var(--taille-petite);
+  }
+}
+
+/* Dès la tablette, la capsule s'arrête après le dernier nom : pas de jaune vide jusqu'au bord */
+@media (min-width: 48em) {
+  .choix {
+    font-size: var(--taille-plat);
+  }
+
+  ul.choix__liste {
+    width: fit-content;
+  }
+
+  .choix a {
+    padding-inline: 1.1em;
+  }
+}

@@ -33,6 +33,12 @@ describe("ouvert ou fermé", () => {
     assert.deepEqual(statutOuverture(fermeLeLundi, "2026-12-14T12:00"), { ouvert: false, phrase: "Fermé pour l’instant, ouvre demain à 10h" });
   });
 
+  it("parle aussi de la cuisine, qui ferme avant le bar", () => {
+    const cuisine: Horaires = { ...BAR, jeudi: { ouverture: "12:00", fermeture: "22:30" }, vendredi: { ouverture: "12:00", fermeture: "22:30" } };
+    assert.deepEqual(statutOuverture(cuisine, "2026-12-10T15:00", "cuisine"), { ouvert: true, phrase: "Cuisine ouverte, jusqu’à 22h30" });
+    assert.deepEqual(statutOuverture(cuisine, "2026-12-10T23:00", "cuisine"), { ouvert: false, phrase: "Cuisine fermée, ouvre demain à 12h" });
+  });
+
   it("regroupe les jours aux mêmes horaires", () => {
     assert.deepEqual(regrouperHoraires(BAR), [
       { jours: "lundi – jeudi", plage: "10h – 1h" },

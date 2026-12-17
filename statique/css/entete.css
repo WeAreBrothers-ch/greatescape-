@@ -1,14 +1,16 @@
-/* L'en-tête : la flèche du logo (D1), une bande vert forêt qui pointe à droite et porte les
-   rubriques, le logo en blanc comme l'original (D1), et le bouton pour réserver : une flèche
-   blanche dans la flèche verte. Fixe en haut, petite et opaque (UI-04). Demande d'Eliott du
-   12.12.2026 : « améliore la barre de navigation et les boutons », « un vert forêt bien deep ». */
+/* L'en-tête : une bande vert forêt aux bouts en demi-cercle, qui porte les rubriques, le logo en blanc comme l'original (D1), et le bouton pour réserver, un papier logé
+   dans le vert. Elle flotte : rien derrière elle, la page passe dessous et tout autour (Eliott,
+   17.12.2026 : « vraiment flottante »). Petite et opaque (UI-04). Demandes d'Eliott : « améliore la barre de
+   navigation et les boutons », « un vert forêt bien deep » (12.12.2026), puis « changer la barre de
+   navigation en forme de flèche » (17.12.2026). */
 
+/* Les marges autour de la bande laissent passer les clics vers la page */
 .entete {
   position: sticky;
-  top: 0;
+  top: var(--l-quart);
   z-index: var(--plan-entete);
   padding: var(--l-quart) var(--marge) 0;
-  background: var(--fond);
+  pointer-events: none;
 }
 
 /* Sur les petits téléphones, le logo et les quatre rubriques doivent tenir dans la bande
@@ -16,16 +18,35 @@
    davantage dès 25em */
 .panneau {
   --hauteur: var(--panneau-hauteur);
-  --focus: var(--sur-accent);
+  --bande: var(--foret);
+  --sur-bande: var(--papier);
+  --focus: var(--sur-bande);
   display: flex;
   align-items: center;
   gap: var(--l-quart);
   min-height: var(--hauteur);
-  padding: 0 calc(var(--hauteur) * 0.6) 0 var(--l-quart);
-  background: var(--foret);
-  color: var(--sur-accent);
-  clip-path: polygon(0 0, calc(100% - var(--hauteur) * 0.45) 0, 100% 50%, calc(100% - var(--hauteur) * 0.45) 100%, 0 100%);
+  padding: 0 var(--l-demi);
+  border-radius: var(--hauteur);
+  background: var(--bande);
+  color: var(--sur-bande);
+  transition: background-color var(--duree-couleur) ease;
   font-size: var(--taille-barre-etroite);
+  /* Sa propre couche : dans celle de l'en-tête fixe, Chrome étire le bas de la bande en un trait
+     vert sur toute la largeur quand la page est zoomée (vu par Eliott, 17.12.2026). La bande du
+     choix des menus a la même protection (css/choix.css). */
+  will-change: transform;
+  pointer-events: auto;
+}
+
+/* Au-dessus d'un aplat vert (pied de page, affiche), la bande s'y perdrait : elle passe en papier,
+   et le logo en noir, comme sur la une (navigateur/entete.ts) */
+.panneau--papier {
+  --bande: var(--papier);
+  --sur-bande: var(--foret);
+}
+
+.panneau--papier .panneau__logo img {
+  filter: invert(1);
 }
 
 .panneau a {
@@ -38,7 +59,7 @@
   white-space: nowrap;
 }
 
-/* La flèche découpe tout ce qui dépasse : le contour de focus se dessine donc dedans */
+/* Le contour de focus se dessine dans la bande : papier sur vert, il se voit partout */
 .panneau a:focus-visible {
   outline-offset: -0.375rem;
 }
@@ -52,9 +73,12 @@
   height: calc(var(--hauteur) * 0.8);
 }
 
+/* Sur téléphone, sans le numéro, les rubriques se répartissent sur toute la bande */
 .panneau__liens {
   display: flex;
+  flex: 1;
   flex-wrap: nowrap;
+  justify-content: space-between;
   gap: 0.125rem;
 }
 
@@ -66,16 +90,17 @@
   text-underline-offset: 0.35em;
 }
 
-/* Réserver : le papier dans le vert, en flèche comme le panneau, le numéro en entier */
+/* Réserver : le papier dans le vert, à la même distance des trois bords, et des bouts qui suivent
+   ceux de la bande. Le numéro en entier. */
 .panneau .panneau__tel {
-  --focus: var(--foret);
+  --focus: var(--bande);
   display: none;
-  min-height: auto;
+  min-height: calc(var(--hauteur) - 2 * var(--bord-bande));
   margin-left: auto;
-  padding: 0.35em calc(var(--pointe) + 0.5em) 0.3em 0.75em;
-  background: var(--papier);
-  color: var(--foret);
-  clip-path: polygon(0 0, calc(100% - var(--pointe)) 0, 100% 50%, calc(100% - var(--pointe)) 100%, 0 100%);
+  padding: 0.1em 1em 0;
+  border-radius: var(--hauteur);
+  background: var(--sur-bande);
+  color: var(--bande);
 }
 
 .panneau .panneau__tel:focus-visible {
@@ -88,15 +113,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   .panneau a:hover {
-    background-color: transparent;
     color: inherit;
+    text-decoration-thickness: 0.08em;
     text-decoration-color: currentColor;
   }
 
   /* Réserver garde ses couleurs au survol : seul le trait apparaît sous le numéro */
   .panneau .panneau__tel:hover {
-    background-color: var(--papier);
-    color: var(--foret);
+    color: var(--bande);
   }
 }
 
@@ -109,7 +133,6 @@
 @media (min-width: 25em) {
   .panneau {
     gap: var(--l-demi);
-    padding-left: var(--l-demi);
   }
 
   .panneau a {
@@ -123,11 +146,12 @@
 
 @media (min-width: 40em) {
   .panneau {
-    --hauteur: 3rem;
+    padding-right: var(--bord-bande);
     font-size: var(--taille-texte);
   }
 
   .panneau__liens {
+    flex: none;
     gap: var(--l-quart);
   }
 

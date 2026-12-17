@@ -24,12 +24,34 @@
   color: var(--texte);
 }
 
+/* Les raccords mordent d'un pixel sur l'encoche (--joint) : posés bord à bord, ils laissaient voir
+   un fil de photo entre eux et elle quand la page est zoomée. --bord est ce pas en arrière. */
 .encoche__baie::before,
 .encoche__baie::after {
+  --bord: calc(100% - var(--joint));
   content: "";
   position: absolute;
   width: var(--rayon);
   height: var(--rayon);
+}
+
+/* Ceux qui prolongent l'encoche à côté, puis ceux qui la prolongent au-dessus ou au-dessous */
+.encoche__baie--haut-droite::before,
+.encoche__baie--haut-gauche::before,
+.encoche__baie--bas-gauche::after,
+.encoche__baie--bas-droite::after {
+  width: calc(var(--rayon) + var(--joint));
+}
+
+.encoche__baie--haut-droite::after,
+.encoche__baie--haut-gauche::after,
+.encoche__baie--bas-gauche::before,
+.encoche__baie--bas-droite::before,
+.encoche__baie--droite::before,
+.encoche__baie--droite::after,
+.encoche__baie--gauche::before,
+.encoche__baie--gauche::after {
+  height: calc(var(--rayon) + var(--joint));
 }
 
 /* Les quatre raccords possibles : le centre du cercle est le coin indiqué de la boîte */
@@ -71,11 +93,11 @@
 
 .encoche__baie--haut-droite::before {
   top: 0;
-  right: 100%;
+  right: var(--bord);
 }
 
 .encoche__baie--haut-droite::after {
-  top: 100%;
+  top: var(--bord);
   right: 0;
 }
 
@@ -90,11 +112,11 @@
 
 .encoche__baie--haut-gauche::before {
   top: 0;
-  left: 100%;
+  left: var(--bord);
 }
 
 .encoche__baie--haut-gauche::after {
-  top: 100%;
+  top: var(--bord);
   left: 0;
 }
 
@@ -108,13 +130,13 @@
 }
 
 .encoche__baie--bas-gauche::before {
-  bottom: 100%;
+  bottom: var(--bord);
   left: 0;
 }
 
 .encoche__baie--bas-gauche::after {
   bottom: 0;
-  left: 100%;
+  left: var(--bord);
 }
 
 .encoche__baie--bas-droite {
@@ -128,11 +150,11 @@
 
 .encoche__baie--bas-droite::before {
   right: 0;
-  bottom: 100%;
+  bottom: var(--bord);
 }
 
 .encoche__baie--bas-droite::after {
-  right: 100%;
+  right: var(--bord);
   bottom: 0;
 }
 
@@ -147,11 +169,11 @@
 
 .encoche__baie--droite::before {
   right: 0;
-  bottom: 100%;
+  bottom: var(--bord);
 }
 
 .encoche__baie--droite::after {
-  top: 100%;
+  top: var(--bord);
   right: 0;
 }
 
@@ -165,11 +187,11 @@
 }
 
 .encoche__baie--gauche::before {
-  bottom: 100%;
+  bottom: var(--bord);
   left: 0;
 }
 
 .encoche__baie--gauche::after {
-  top: 100%;
+  top: var(--bord);
   left: 0;
 }

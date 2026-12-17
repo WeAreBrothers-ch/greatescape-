@@ -1,69 +1,71 @@
-/* Le pied de page : un aplat vert forêt, le seul grand aplat du site, le logo en blanc comme
-   l'original (D1). Le texte y est blanc : l'encre ne se lit pas sur le vert. */
+/* Le pied de page : un aplat vert forêt, le seul grand aplat du site. Une action en grand,
+   réserver, et le logo en face ; dessous, trois petits blocs pour venir et écrire. Le texte y est blanc : l'encre
+   ne se lit pas sur le vert. */
 
 .pied {
   --fond: var(--foret);
   --texte: var(--sur-accent);
   --focus: var(--sur-accent);
   display: grid;
-  gap: var(--l-2) var(--ligne);
-  margin-top: var(--l-4);
-  padding: var(--l-2) var(--marge) var(--l-3);
+  gap: var(--l-2) var(--l-3);
+  margin-top: var(--air);
+  padding: var(--l-3) var(--marge);
   background: var(--fond);
   color: var(--texte);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .pied a:hover {
-    background-color: var(--papier);
-    color: var(--foret);
+    color: inherit;
   }
+}
+
+.pied__reserver {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--l-demi);
+  padding-bottom: var(--ligne);
+}
+
+.pied__appel {
+  font-size: var(--taille-presentation);
+}
+
+.pied__telephone {
+  font-size: var(--taille-titre);
+  line-height: var(--interligne-serre);
 }
 
 .pied__logo {
   display: block;
-  width: min(15rem, 60%);
+  width: 12rem;
 }
 
 .pied__logo img {
   width: 100%;
 }
 
-.pied__bloc {
-  display: grid;
-  align-content: start;
-  gap: 0;
-}
-
 .pied__titre {
-  margin-bottom: var(--l-quart);
-  font-size: var(--taille-intertitre);
+  margin-bottom: var(--l-demi);
+  font-size: var(--taille-plat);
 }
 
-.pied__fort {
-  font-size: var(--taille-intertitre);
+/* Une cible confortable au doigt pour chaque lien (44 px visés, UI-11) */
+.pied__bloc a {
+  display: inline-block;
+  padding-block: 0.5em;
 }
 
 .pied__note {
-  margin-top: var(--l-quart);
+  margin-top: var(--l-demi);
   font-size: var(--taille-petite);
 }
 
-.pied__reseaux {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--l-demi) var(--ligne);
-}
-
-.pied__reseaux a {
-  display: inline-block;
-  padding-block: var(--l-quart);
-}
-
-/* Tableau des horaires (pied de page, menu, infos) */
+/* Tableau des horaires (pied de page, infos) */
 .horaires {
   display: grid;
-  gap: 0.125rem;
+  gap: 0.25rem;
 }
 
 .horaires__ligne {
@@ -79,29 +81,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .pied__logo {
-    grid-row: span 2;
+  .pied__reserver {
+    grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 64em) {
   .pied {
-    grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--l-3);
+    padding-block: var(--l-4);
+  }
+
+  .pied__reserver {
+    grid-column: 1 / 3;
+    padding-bottom: 0;
   }
 
   .pied__logo {
-    grid-row: span 2;
-    width: min(17rem, 90%);
+    grid-area: 1 / 3;
+    width: 15rem;
   }
-
-  .pied__reseaux {
-    grid-column: 2 / -1;
-  }
-}
-
-/* Une cible confortable au doigt pour chaque lien du pied (44 px visés, UI-11) */
-.pied__bloc a {
-  display: inline-block;
-  padding-block: 0.6em;
 }

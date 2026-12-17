@@ -1,0 +1,114 @@
+/* Les fiches des plats phares (DIRECTION-ARTISTIQUE.md, principe 6, R3) : trois aplats de couleur
+   sur une rangée, de la même hauteur. Trois couleurs du bar tournent dans l'ordre des plats. Elles
+   ne sont pas cliquables : rien ne change au survol. Le cadre de la photo et ses encoches viennent
+   de css/encoche.css, qui prend le fond de la fiche (--fond) ; sans photo, l'encoche du prix
+   s'ouvre dans l'aplat et reprend le papier de la page. Sous 64em, la rangée se fait défiler du
+   doigt, et la fiche suivante dépasse toujours du bord. */
+
+.fiches {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(76vw, 20rem);
+  gap: var(--l-demi);
+  margin: var(--l-et-demi) calc(var(--marge) * -1) 0;
+  padding: var(--joint) var(--marge);
+  overflow-x: auto;
+  scroll-padding-inline: var(--marge);
+  scroll-snap-type: x proximity;
+}
+
+.fiche {
+  --fiche-air: var(--l-demi);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--fiche-air);
+  /* Arrondi concentrique à celui de la photo posée dedans */
+  border-radius: calc(var(--rayon) + var(--fiche-air));
+  background-color: var(--fond);
+  color: var(--texte);
+  container-type: inline-size;
+  scroll-snap-align: start;
+}
+
+.fiche:nth-of-type(3n + 1) {
+  --fond: var(--orange);
+}
+
+.fiche:nth-of-type(3n + 2) {
+  --fond: var(--jaune);
+}
+
+.fiche:nth-of-type(3n) {
+  --fond: var(--foret);
+  --texte: var(--sur-accent);
+}
+
+.fiche:nth-of-type(3n) ::selection {
+  background: var(--papier);
+  color: var(--foret);
+}
+
+/* La photo garde son format : sans « min-height », un original debout l'étirait */
+.fiche__photo {
+  flex: none;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.fiche__photo > .encoche__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.fiche--sans-photo > .encoche__baie {
+  --fond: var(--papier);
+  --texte: var(--encre);
+}
+
+/* Le nom en haut, la composition en bas : sans photo, l'aplat se compose comme une affiche */
+.fiche__texte {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--ligne);
+  padding: var(--ligne) var(--l-quart) var(--l-quart);
+}
+
+.fiche--sans-photo > .fiche__texte {
+  padding-top: var(--l-3);
+}
+
+/* « Huîtres Irish » : 13 signes, environ 7,5 em. À 12,5 % de la largeur de la fiche, ils tiennent
+   sur une ligne, au téléphone comme sur ordinateur */
+.fiche__nom {
+  font-size: clamp(1.75rem, 12.5cqi, 3.25rem);
+  line-height: 0.95;
+}
+
+.fiche__prix {
+  font-size: var(--taille-intertitre);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fiche__mention {
+  font-size: var(--taille-petite);
+  line-height: 1;
+}
+
+.fiche__description {
+  line-height: 1.35;
+}
+
+@media (min-width: 64em) {
+  .fiches {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ligne);
+    margin: var(--l-2) 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+}

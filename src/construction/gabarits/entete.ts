@@ -1,4 +1,4 @@
-/* L'en-tête : le panneau-flèche du logo (D1) devenu la barre de navigation.
+/* L'en-tête : la barre de navigation, une bande vert forêt à l'arrondi des photos.
    Les quatre rubriques restent visibles sur téléphone (UI-01) ; le numéro sert à réserver. */
 
 import type { Reglages } from "../../commun/types.ts";

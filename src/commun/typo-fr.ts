@@ -14,7 +14,8 @@ export function typographier(texte: string): string {
     .replace(/[   ]*([;!?])(?=\s|$|[»)])/gu, (_, signe: string) => `${FINE}${signe}`)
     .replace(/(\S)[   ]*:(?=\s|$)/gu, (_, avant: string) => `${avant}${FINE}:`)
     .replace(/(\d)\.-(?=$|[\s,;.)/])/gu, "$1.–")
-    .replace(/(\d) (g|kg|cl|dl|ml|mois|pièces)(?=$|[\s,;.)])/gu, `$1${INSECABLE}$2`);
+    .replace(/(\d) (g|kg|cl|dl|ml|mois|pièces)(?=$|[\s,;.)])/gu, `$1${INSECABLE}$2`)
+    .replace(/(\d{1,2}h(?:\d{2})?) à (?=\d{1,2}h)/gu, `$1${INSECABLE}à${INSECABLE}`);
 }
 
 /** « samedi 12 décembre » → « Samedi 12 décembre », en tête de ligne. */

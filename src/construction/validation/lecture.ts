@@ -2,6 +2,8 @@
    contenu arrête la construction avec un message qui dit où chercher, et le site en
    ligne reste celui d'avant. */
 
+import type { LienInterne } from "../../commun/types.ts";
+
 export class ContenuInvalide extends Error {
   constructor(chemin: string, attendu: string) {
     super(`${chemin} : ${attendu}`);
@@ -30,6 +32,13 @@ export function texte(valeur: unknown, chemin: string): string {
 
 export function texteFacultatif(valeur: unknown, chemin: string): string | undefined {
   return valeur === undefined ? undefined : texte(valeur, chemin);
+}
+
+/** Absent : faux. */
+export function ouiOuNon(valeur: unknown, chemin: string): boolean {
+  if (valeur === undefined) return false;
+  if (typeof valeur !== "boolean") throw new ContenuInvalide(chemin, "true ou false était attendu, sans guillemets");
+  return valeur;
 }
 
 export function nombre(valeur: unknown, chemin: string): number {
@@ -87,6 +96,12 @@ export function lienInterne(valeur: unknown, chemin: string): string {
     throw new ContenuInvalide(chemin, `un lien vers une page du site était attendu (ex. « menu/#brunch »), reçu « ${brut} »`);
   }
   return brut;
+}
+
+/** Un lien interne et son libellé : { "href": "menu/", "libelle": "Voir le menu" }. */
+export function lien(valeur: unknown, chemin: string): LienInterne {
+  const brut = objet(valeur, chemin);
+  return { href: lienInterne(brut["href"], `${chemin}.href`), libelle: texte(brut["libelle"], `${chemin}.libelle`) };
 }
 
 export function email(valeur: unknown, chemin: string): string {

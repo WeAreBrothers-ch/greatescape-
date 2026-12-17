@@ -1,51 +1,90 @@
-/* « À l'affiche » (principe 4) : les vraies affiches du bar. La première, l'événement du
-   moment, est la plus grande ; les autres la suivent, plus petites. */
+/* « À l'affiche » (principe 4) : un événement s'annonce comme une affiche. Un grand aplat, son nom
+   en très grand, ses prix en liste, et la vraie affiche du bar en entier. Le premier aplat est
+   jaune kraft, le papier de l'affiche Oyster (D5) ; le suivant, vert forêt. Le titre de la partie
+   se loge dans l'encoche. Refait le 17.12.2026 (Eliott : « très vide et très moche »). */
 
 .affiches {
-  margin-top: var(--l-4);
-  padding-inline: var(--marge);
+  position: relative;
+  margin: var(--air) var(--marge) 0;
 }
 
 .affiches__titre {
-  margin-bottom: var(--ligne);
+  padding-right: var(--l-quart);
   font-size: var(--taille-titre);
 }
 
 .affiches__liste {
   display: grid;
-  gap: var(--l-2) var(--ligne);
+  gap: var(--ligne);
+  container-type: inline-size;
 }
 
 .affiche {
+  --fond: var(--jaune);
+  --texte-secondaire: var(--texte);
   position: relative;
   display: grid;
-  align-content: start;
-  gap: var(--l-quart);
+  gap: var(--ligne) var(--l-3);
+  padding: var(--l-demi);
+  border-radius: var(--rayon);
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* La place de l'encoche, au-dessus du premier nom */
+.affiche:first-child > .affiche__nom {
+  margin-top: calc(var(--taille-titre) + var(--ligne));
+}
+
+.affiche:nth-child(even) {
+  --fond: var(--foret);
+  --texte: var(--papier);
+  --focus: var(--papier);
+  --accent: var(--papier);
+  --sur-accent: var(--foret);
+}
+
+/* « Festival », huit lettres, fait 4,6 em : il remplit la colonne sans en sortir */
+.affiche__nom {
+  --taille-nom: clamp(3.75rem, 19cqi, 9rem);
+  margin-top: 0.1em;
+  font-size: var(--taille-nom);
+  line-height: 0.9;
+  letter-spacing: var(--approche-geant);
+}
+
+.affiche__nom--long {
+  font-size: calc(var(--taille-nom) * 0.6);
+}
+
+.affiche__detail {
+  display: grid;
+  gap: var(--ligne);
+}
+
+.affiche__quand {
+  font-size: var(--taille-intertitre);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.affiche__texte {
+  max-width: 34ch;
+  font-size: var(--taille-plat);
+  line-height: 1.4;
+}
+
+.affiche__offres {
+  display: grid;
+  gap: var(--l-demi);
 }
 
 .affiche__image {
   width: 100%;
-  margin-bottom: var(--l-quart);
-  border: var(--filet-epais) solid var(--encre);
+  border-radius: calc(var(--rayon) - var(--l-quart));
 }
 
-.affiche__nom {
-  font-size: var(--taille-intertitre);
-}
-
-.affiche__quand {
-  color: var(--texte-secondaire);
-}
-
-.affiche__texte {
-  max-width: var(--mesure);
-}
-
-.affiche__suite {
-  margin-top: var(--l-quart);
-}
-
-/* Toute l'affiche mène au lien, qui garde son libellé pour les lecteurs d'écran */
+/* Tout l'aplat mène au lien, qui garde son libellé pour les lecteurs d'écran */
 .affiche__lien::after {
   content: "";
   position: absolute;
@@ -54,15 +93,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .affiche:hover .affiche__lien {
-    background-color: var(--accent);
-    color: var(--sur-accent);
-    text-decoration-color: transparent;
+    text-decoration-color: currentColor;
   }
 }
 
-/* Au clavier, le contour entoure toute l'affiche, puisque toute l'affiche est le lien */
+/* Au clavier, le contour entoure tout l'aplat, puisque tout l'aplat est le lien */
 .affiche:has(.affiche__lien:focus-visible) {
-  outline: 0.1875rem solid var(--focus);
+  outline: 0.1875rem solid var(--encre);
   outline-offset: var(--l-quart);
 }
 
@@ -70,34 +107,77 @@
   outline-color: transparent;
 }
 
+/* Tablette et petit ordinateur : l'affiche à droite du nom et de la date, entière dans l'écran
+   (1080 × 1518) ; la liste des prix dessous, sur toute la largeur */
 @media (min-width: 48em) {
-  .affiches__liste {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .affiche {
+    --affiche-hauteur: 100svh - var(--entete-hauteur) - var(--l-3);
+    grid-template: repeat(3, auto) 1fr auto / minmax(0, 1fr) min(42cqi, 38rem, (var(--affiche-hauteur)) * 0.711);
+    padding: var(--ligne);
   }
 
-  .affiche--1 {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--ligne);
+  .affiche__nom {
+    --taille-nom: clamp(3.75rem, 10cqi, 9.375rem);
   }
 
-  .affiche--1 .affiche__image {
-    grid-row: 1 / span 5;
+  .affiche__detail {
+    display: contents;
+  }
+
+  .affiche__suite {
+    align-self: end;
+    grid-row: 4;
+  }
+
+  .affiche__offres {
+    grid-area: 5 / 1 / auto / span 2;
+  }
+
+  .affiche__image {
+    grid-area: 1 / 2 / span 4;
   }
 }
 
-@media (min-width: 64em) {
-  .affiches__liste {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr);
-    align-items: end;
+/* Ordinateur : le nom en haut, le reste en bas, sur toute la hauteur de l'affiche */
+@media (min-width: 88em) {
+  .affiche {
+    grid-template-rows: auto 1fr;
   }
 
-  .affiche--1 {
-    grid-column: auto;
-    grid-template-columns: minmax(0, 1fr);
+  .affiche__detail {
+    display: grid;
+    align-self: end;
   }
 
-  .affiche--1 .affiche__image {
-    grid-row: auto;
+  .affiche__suite,
+  .affiche__offres {
+    grid-area: auto;
+  }
+
+  .affiche__image {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* Grand écran : le nom grandit encore, et la liste des prix passe à côté de la date */
+@media (min-width: 100em) {
+  .affiche__nom {
+    --taille-nom: clamp(6rem, min(12.4cqi, 25svh), 15rem);
+  }
+
+  .affiche__detail {
+    grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+    column-gap: var(--l-3);
+  }
+
+  .affiche__quand,
+  .affiche__texte,
+  .affiche__suite {
+    grid-column: 1;
+  }
+
+  .affiche__offres {
+    grid-area: 1 / 2 / span 3;
+    align-content: end;
   }
 }

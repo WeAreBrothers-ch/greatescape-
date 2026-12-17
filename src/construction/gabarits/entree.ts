@@ -1,44 +1,29 @@
-/* L'entrée d'une page intérieure, sur le modèle de la une (principe 1, R2) : le nom de la page
-   en lettres géantes, à la taille de la rubrique qu'on vient de cliquer dans la liste géante,
-   puis une photo du lieu dont les encoches portent ce qu'il faut savoir tout de suite.
-   Sans photo (page du bar, dont les photos suivent), le nom est suivi de son introduction. */
+/* L'entrée d'une page intérieure (principe 1) : la ligne de la liste géante qu'on vient de
+   cliquer, posée en haut de sa page. Le même mot à la même place, la même photo à sa droite, et
+   dans l'encoche la seule chose à savoir tout de suite. Le contenu commence donc dès le premier
+   écran, au même endroit sur toutes les pages (COMPO-08). */
 
-import type { ImageDuSite, Reglages } from "../../commun/types.ts";
+import type { ImageDuSite } from "../../commun/types.ts";
 import { html, type Html } from "../html.ts";
-import { photoEncochee, type Encoche } from "./encoche.ts";
-
-export interface AfficheDePage {
-  readonly photo: ImageDuSite;
-  readonly encoches: readonly Encoche[];
-}
+import { photoEncochee } from "./encoche.ts";
 
 export interface Entree {
   readonly titre: string;
-  readonly affiche?: AfficheDePage;
+  readonly photo: ImageDuSite;
+  readonly encoche: Html;
   readonly chapo?: Html;
 }
 
-function afficheDePage(affiche: AfficheDePage | undefined, racine: string): Html {
-  if (affiche === undefined) return html``;
-  const options = { racine, tailles: "(min-width: 48em) 96vw, 175vw", classe: "entree__photo", prioritaire: true };
-  return photoEncochee(affiche.photo, options, affiche.encoches);
-}
-
-export function entree(page: Entree, racine: string): Html {
-  const chapo = page.chapo === undefined ? "" : html`<div class="entree__chapo">${page.chapo}</div>`;
+export function entree({ titre, photo, encoche, chapo }: Entree, racine: string): Html {
+  const options = { racine, tailles: "(min-width: 64em) 45vw, 96vw", classe: "entree__photo", prioritaire: true };
   return html`<header class="entree">
-  <h1 class="entree__titre">${page.titre}</h1>
-  ${afficheDePage(page.affiche, racine)}
-  ${chapo}
+  <h1 class="entree__titre">${titre}</h1>
+  ${photoEncochee(photo, options, [{ place: "haut-droite", contenu: encoche }])}
+  ${chapo === undefined ? "" : html`<div class="entree__chapo">${chapo}</div>`}
 </header>`;
 }
 
 /** Un texte d'encoche en capitales, comme l'adresse de la une. */
-export function ligneEncoche(contenu: Html | string): Html {
+export function ligneEncoche(contenu: string): Html {
   return html`<p class="entree__texte">${contenu}</p>`;
-}
-
-/** Le téléphone en grand dans une encoche, pour réserver. */
-export function reserverEncoche(etiquette: string, telephone: Reglages["telephone"]): Html {
-  return html`${ligneEncoche(etiquette)}<p class="entree__fort"><a href="tel:${telephone.international}">${telephone.affiche}</a></p>`;
 }
