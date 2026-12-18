@@ -15,9 +15,16 @@ export const RUBRIQUES: readonly Rubrique[] = [
   { id: "infos", libelle: "Infos", chemin: "infos/" },
 ];
 
-/** Préfixe des liens : relatif depuis une page à une profondeur connue, depuis la racine pour la page introuvable (servie à toute adresse). */
-export function racineDe(id: IdPage): string {
+/** Le chemin du site dans son adresse, avec ses deux barres : « / » sur le domaine du bar,
+    « /greatescape-/ » pour l'exemple publié sur GitHub Pages. */
+export function racineDuSite(url: string): string {
+  return new URL(url).pathname;
+}
+
+/** Préfixe des liens : relatif depuis une page à une profondeur connue, depuis la racine du site
+    (`racineDuSite`) pour la page introuvable, servie à toute adresse. */
+export function racineDe(id: IdPage, url: string): string {
   if (id === "accueil") return "./";
-  if (id === "introuvable") return "/";
+  if (id === "introuvable") return racineDuSite(url);
   return "../";
 }

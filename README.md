@@ -53,11 +53,26 @@ fichier et quelle ligne corriger, et l'ancienne version reste en ligne.
 ## Mettre en ligne
 
 Le site est prévu pour Vercel (`vercel.json` : construction, en-têtes de sécurité, cache).
-`npm run build` vérifie les types, lance les 32 tests et construit le site dans `dist/`.
+`npm run build` vérifie les types, lance les tests et construit le site dans `dist/`.
 
 Conseil : programmer une reconstruction chaque nuit (un « Deploy Hook » Vercel appelé par
 une tâche planifiée). Le tri des contenus périmés marche déjà dans le navigateur, mais la
 reconstruction garde aussi les moteurs de recherche à jour.
+
+### L'exemple sur GitHub Pages
+
+Une copie du site, pour le montrer : `https://wearebrothers-ch.github.io/greatescape-/`.
+`.github/workflows/github-pages.yml` la construit et la publie à chaque poussée sur `main`,
+chaque nuit et à la demande (onglet Actions). Elle est tenue hors des moteurs de recherche.
+
+- À faire une fois : **Settings › Pages › Build and deployment › Source : « GitHub Actions »**.
+  Le dépôt étant privé, GitHub Pages demande un abonnement payant de l'organisation (Team ou
+  Enterprise) ; sinon, rendre le dépôt public.
+- Deux variables de construction servent à cette copie : `SITE_URL` remplace l'adresse de
+  `reglages.json` (pages de partage, plan du site, liens de la page introuvable, servie à toute
+  adresse du dossier `/greatescape-/`), `SITE_NOINDEX=1` remplace l'adresse canonique par
+  `noindex` et ferme `robots.txt`. Les autres pages se lient déjà entre elles par des chemins
+  relatifs.
 
 ## Les commandes
 

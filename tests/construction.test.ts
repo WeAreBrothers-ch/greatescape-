@@ -171,3 +171,37 @@ describe("construction du site", () => {
     assert.doesNotMatch(accueil, /<script>(?!.*ld\+json)/u);
   });
 });
+
+describe("construction de l'exemple publié dans un dossier (GitHub Pages)", () => {
+  let dossier = "";
+  const lire = async (fichier: string): Promise<string> => readFile(join(dossier, fichier), "utf8");
+
+  before(async () => {
+    dossier = await mkdtemp(join(tmpdir(), "great-pages-"));
+    const env = { SITE_URL: "https://wearebrothers-ch.github.io/greatescape-", SITE_NOINDEX: "1" };
+    await construire({ maintenant: new Date("2026-12-12T17:00:00Z"), dossierContenu: CONTENU, sortie: dossier, env });
+  });
+
+  after(async () => {
+    await rm(dossier, { recursive: true, force: true });
+  });
+
+  it("lie les fichiers de la page introuvable depuis le dossier du site, servie à toute adresse", async () => {
+    const introuvable = await lire("404.html");
+    const adresses = [...introuvable.matchAll(/(?:href|src)="([^"]+)"/gu)].map((m) => m[1] ?? "");
+    const locales = adresses.filter((a) => !/^(?:https?:|tel:|mailto:|#)/u.test(a));
+    assert.ok(locales.length > 5);
+    assert.deepEqual(locales.filter((a) => !a.startsWith("/greatescape-/")), []);
+  });
+
+  it("garde les liens relatifs des autres pages, et tient l'exemple hors des moteurs de recherche", async () => {
+    for (const fichier of ["index.html", "menu/index.html", "infos/index.html"]) {
+      const contenu = await lire(fichier);
+      assert.doesNotMatch(contenu, /(?:href|src)="\/(?!\/)/u, fichier);
+      assert.match(contenu, /<meta name="robots" content="noindex">/u, fichier);
+      assert.doesNotMatch(contenu, /rel="canonical"/u, fichier);
+      assert.match(contenu, /<meta property="og:url" content="https:\/\/wearebrothers-ch\.github\.io\/greatescape-\//u, fichier);
+    }
+    assert.equal(await lire("robots.txt"), "User-agent: *\nDisallow: /\n");
+  });
+});

@@ -21,10 +21,10 @@ export interface DescriptionPage {
   readonly fiche?: boolean;
 }
 
-function metadonnees(page: DescriptionPage, reglages: Reglages): Html {
+function metadonnees(page: DescriptionPage, reglages: Reglages, horsIndex: boolean): Html {
   const adresse = `${reglages.url}${page.chemin}`;
   const image = `${reglages.url}images/partage.jpg`;
-  const indexation = page.id === "introuvable" ? html`<meta name="robots" content="noindex">` : html`<link rel="canonical" href="${adresse}">`;
+  const indexation = page.id === "introuvable" || horsIndex ? html`<meta name="robots" content="noindex">` : html`<link rel="canonical" href="${adresse}">`;
   return html`<title>${page.titre}</title>
 <meta name="description" content="${page.description}">
 ${indexation}
@@ -41,8 +41,9 @@ ${indexation}
 <meta name="twitter:card" content="summary_large_image">`;
 }
 
-export function documentHtml(page: DescriptionPage, reglages: Reglages): string {
-  const racine = racineDe(page.id);
+/** `horsIndex` : une page à tenir hors des moteurs de recherche (l'exemple publié sur GitHub Pages). */
+export function documentHtml(page: DescriptionPage, reglages: Reglages, horsIndex = false): string {
+  const racine = racineDe(page.id, reglages.url);
   const feuilles = [...FEUILLES_COMMUNES, ...page.feuilles].map((nom) => html`<link rel="stylesheet" href="${racine}css/${nom}.css">`);
   const fiche = page.fiche === true
     ? new Html(`<script type="application/ld+json">${donneesStructurees(reglages)}</script>`)
@@ -52,7 +53,7 @@ export function documentHtml(page: DescriptionPage, reglages: Reglages): string 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${metadonnees(page, reglages)}
+${metadonnees(page, reglages, horsIndex)}
 <meta name="theme-color" content="#14361d">
 <link rel="icon" href="${racine}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="${racine}apple-touch-icon.png">
