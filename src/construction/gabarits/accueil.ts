@@ -1,5 +1,6 @@
-/* L'accueil : la une, deux phrases sur le Great et une photo qui porte l'ouverture et le
-   téléphone dans son encoche (principe 1), la liste géante, les affiches. */
+/* L'accueil : la une, deux phrases sur le Great avec l'ouverture au-dessus, puis une photo
+   à l'encoche vide : le téléphone est dans la barre du menu (demande d'Anaïs du 18.12.2026). Puis
+   la liste géante et les affiches. */
 
 import type { ContenuGreat, Horaires } from "../../commun/types.ts";
 import { html, t, type Html } from "../html.ts";
@@ -16,17 +17,17 @@ export function ouverture(horaires: Horaires, classe: string): Html {
 /** Sur ordinateur, la photo prend la colonne des photos de la liste géante, juste dessous. */
 function presentation(contenu: ContenuGreat, racine: string): Html {
   const { reglages } = contenu;
-  const pratique = html`<div class="presentation__pratique">
-    ${ouverture(reglages.horairesBar, "presentation__ouverture")}
-    <p><a class="presentation__tel" href="tel:${reglages.telephone.international}">Réserver une table : ${reglages.telephone.affiche}</a></p>
-  </div>`;
   const photo = photoEncochee(
     contenu.accueil.photoPresentation,
     { racine, tailles: "(min-width: 64em) 55vw, (min-width: 48em) 30rem, 100vw", classe: "presentation__photo" },
-    [{ place: "bas-gauche", contenu: pratique }],
+    /* L'encoche reste, vide : sa forme suffit (demande d'Anaïs du 18.12.2026) */
+    [{ place: "bas-gauche", contenu: html`<div class="presentation__vide" aria-hidden="true"></div>` }],
   );
   return html`<section class="presentation" aria-label="Le Great en deux phrases">
-  <p class="presentation__texte">${t(contenu.accueil.presentation)}</p>
+  <div class="presentation__gauche">
+    ${ouverture(reglages.horairesBar, "presentation__ouverture")}
+    <p class="presentation__texte">${t(contenu.accueil.presentation)}</p>
+  </div>
   ${photo}
 </section>`;
 }

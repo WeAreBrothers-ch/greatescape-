@@ -26,6 +26,19 @@ h3 {
   text-wrap: balance;
 }
 
+/* Les gros textes dans le vert du menu et du pied de page (demande d'Anaïs, 18.12.2026). Les
+   dates des matchs gardent leur rouge (css/matchs.css). */
+.une__titre,
+.une__pied,
+.entree__titre,
+.page__titre,
+.carte__titre,
+.affiches__titre,
+.lieu__titre,
+.geant__mot {
+  color: var(--foret);
+}
+
 p,
 li,
 dd {
@@ -89,8 +102,7 @@ main:focus {
 /* Une pression se sent (Emil Kowalski) : tout ce qui se presse se tasse un peu. Le panneau du
    sommaire se tasse en entier, flèche et contour (css/pages.css). */
 @media (prefers-reduced-motion: no-preference) {
-  .panneau a,
-  .presentation__tel {
+  .panneau a {
     transition: transform var(--duree-pression) var(--ease-out), background-color var(--duree-couleur) ease, color var(--duree-couleur) ease, text-decoration-color var(--duree-couleur) ease;
   }
 
@@ -99,7 +111,6 @@ main:focus {
   }
 
   .panneau a:active,
-  .presentation__tel:active,
   .sommaire li:active {
     transform: var(--pression);
   }
@@ -123,4 +134,37 @@ main:focus {
 
 .ouverture--ouvert::before {
   background: var(--encre);
+}
+
+/* Le grain : un voile de bruit sur toutes les images, comme une photo tirée sur papier (demande
+   d'Anaïs du 18.12.2026). Un seul motif de bruit en SVG, répété, mêlé à l'image en incrustation ;
+   rien à télécharger de plus. Les photos à encoche le portent sur leur cadre, sous les encoches ;
+   les affiches dans une boîte .grain. */
+.encoche::after,
+.grain::after,
+.geant__case::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 180px 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+}
+
+.encoche::after {
+  border-radius: var(--rayon);
+}
+
+.geant__case::after {
+  z-index: 1;
+}
+
+.grain {
+  position: relative;
+}
+
+.grain__image {
+  display: block;
+  width: 100%;
 }

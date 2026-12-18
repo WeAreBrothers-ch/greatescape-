@@ -1,4 +1,4 @@
-/* Le pied de page : un aplat vert forêt, le seul grand aplat du site, le logo en blanc comme
+/* Le pied de page : un aplat vert forêt au haut arrondi, le seul grand aplat du site, le logo en blanc comme
    l'original (D1). Le texte y est blanc : l'encre ne se lit pas sur le vert. */
 
 .pied {
@@ -11,12 +11,20 @@
   padding: var(--l-2) var(--marge) var(--l-3);
   background: var(--fond);
   color: var(--texte);
+  /* Le haut arrondi, comme le bas de la barre du menu (css/entete.css) */
+  border-radius: var(--rayon) var(--rayon) 0 0;
+}
+
+/* Les liens du pied se soulignent au survol, sans fond (demande d'Anaïs du 18.12.2026) */
+.pied a {
+  text-decoration-color: transparent;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .pied a:hover {
-    background-color: var(--papier);
-    color: var(--foret);
+    background-color: transparent;
+    color: inherit;
+    text-decoration-color: currentColor;
   }
 }
 
@@ -42,6 +50,7 @@
 
 .pied__fort {
   font-size: var(--taille-intertitre);
+  line-height: 1.1;
 }
 
 .pied__note {
@@ -49,15 +58,21 @@
   font-size: var(--taille-petite);
 }
 
+/* Le mail, puis Instagram et Facebook côte à côte, sans espace vertical (demande d'Anaïs
+   du 18.12.2026) */
+.pied__mail {
+  margin-top: var(--l-demi);
+}
+
 .pied__reseaux {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--l-demi) var(--ligne);
+  gap: 0 var(--ligne);
 }
 
-.pied__reseaux a {
-  display: inline-block;
-  padding-block: var(--l-quart);
+/* Les jours abrégés des horaires : sans le pointillé des abréviations */
+.horaires abbr {
+  text-decoration: none;
 }
 
 /* Tableau des horaires (pied de page, menu, infos) */
@@ -86,7 +101,9 @@
 
 @media (min-width: 64em) {
   .pied {
-    grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+    /* Trois colonnes d'infos de même largeur, les Horaires finissent sur la marge de droite du
+       site ; le logo prend le reste (demandes d'Anaïs du 18.12.2026) */
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 17.25rem));
     align-items: start;
   }
 
@@ -95,13 +112,11 @@
     width: min(17rem, 90%);
   }
 
-  .pied__reseaux {
-    grid-column: 2 / -1;
-  }
 }
 
-/* Une cible confortable au doigt pour chaque lien du pied (44 px visés, UI-11) */
+/* Les liens du pied se lisent comme le texte autour, sans air en plus : le numéro commence à
+   la même hauteur que l'adresse et les horaires des autres colonnes (demande d'Anaïs du
+   18.12.2026) */
 .pied__bloc a {
   display: inline-block;
-  padding-block: 0.6em;
 }

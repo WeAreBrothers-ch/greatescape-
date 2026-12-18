@@ -10,7 +10,7 @@ function uneAffiche(affiche: Affiche, racine: string, index: number): Html {
   const fin = limite(affiche);
   const jusqua = fin === undefined ? "" : html` data-jusqua="${fin}"`;
   return html`<li class="affiche affiche--${index + 1}"${jusqua}>
-    ${image(affiche.image, { racine, tailles: index === 0 ? "(min-width: 64em) 40vw, 88vw" : "(min-width: 64em) 26vw, 88vw", classe: "affiche__image" })}
+    <div class="grain affiche__image">${image(affiche.image, { racine, tailles: index === 0 ? "(min-width: 64em) 40vw, 88vw" : "(min-width: 64em) 26vw, 88vw", classe: "grain__image" })}</div>
     <h3 class="affiche__nom">${t(affiche.titre)}</h3>
     <p class="affiche__quand">${t(affiche.quand)}</p>
     <p class="affiche__texte">${t(affiche.texte)}</p>

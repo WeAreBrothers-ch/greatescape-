@@ -1,6 +1,6 @@
-/* Deux phrases sous la une, et une photo qui porte dans son encoche ce qu'on vient chercher :
-   ouvert ou fermé, et le téléphone pour réserver (principe 1, demande d'Eliott du 12.12.2026 :
-   « applique notre DA » sur les nouvelles photos). Sur ordinateur, la photo remplit la ligne
+/* Deux phrases sous la une, ouvert ou fermé au-dessus, et une photo aux coins arrondis
+   (principe 1 ; demande d'Anaïs du 18.12.2026 : l'ouverture à gauche, plus de téléphone dans
+   l'encoche). Sur ordinateur, la photo remplit la ligne
    jusqu'au bord, comme celles de la liste géante juste dessous. */
 
 .presentation {
@@ -15,6 +15,21 @@
   margin-inline: var(--marge);
 }
 
+/* Ouvert ou fermé, au-dessus du texte, aligné à gauche ; sur ordinateur, en haut de la colonne,
+   à la hauteur du haut de la photo (demande d'Anaïs du 18.12.2026) */
+.presentation__gauche {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--ligne);
+}
+
+.presentation__ouverture {
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-serre);
+  text-transform: uppercase;
+}
+
 .presentation__texte {
   max-width: 34ch;
   font-size: var(--taille-presentation);
@@ -25,19 +40,10 @@
   aspect-ratio: 1;
 }
 
-/* En capitales, comme tout ce qui se loge dans une encoche */
-.presentation__pratique {
-  display: grid;
-  gap: var(--l-quart);
-  max-width: 14em;
-  font-size: var(--taille-texte);
-  line-height: var(--interligne-serre);
-  text-transform: uppercase;
-}
-
-.presentation__tel {
-  display: inline-block;
-  padding-block: var(--l-quart);
+/* L'encoche vide : la place qu'occupait « Réserver une table » sur deux lignes */
+.presentation__vide {
+  width: 11rem;
+  height: calc(var(--ligne) * 2);
 }
 
 @media (min-width: 48em) {
@@ -57,7 +63,8 @@
     margin-top: var(--l-3);
   }
 
-  .presentation__texte {
+  .presentation__gauche {
+    align-self: stretch;
     margin-right: 0;
   }
 
@@ -72,9 +79,5 @@
   .presentation__photo > .encoche__photo {
     position: absolute;
     inset: 0;
-  }
-
-  .presentation__pratique {
-    max-width: none;
   }
 }

@@ -29,7 +29,13 @@ function afficher(element: HTMLElement, maintenant: Date): void {
   /* Horaires illisibles : l'élément reste caché, les horaires complets restent dans le pied de page. */
   if (horaires === undefined) return;
   const statut = statutOuverture(horaires, instantLocal(maintenant));
-  element.textContent = statut.phrase;
+  /* La suite de la phrase (« ouvre aujourd'hui à 10h ») passe à la ligne (demande d'Anaïs du
+     18.12.2026) */
+  const [etat, ...suite] = statut.phrase.split(", ");
+  const texte = document.createElement("span");
+  texte.append(etat ?? "");
+  if (suite.length > 0) texte.append(document.createElement("br"), suite.join(", "));
+  element.replaceChildren(texte);
   element.classList.toggle("ouverture--ouvert", statut.ouvert);
   element.hidden = false;
 }

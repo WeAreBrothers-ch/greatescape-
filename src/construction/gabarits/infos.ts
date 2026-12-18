@@ -13,7 +13,7 @@ import { tableHoraires } from "./pied.ts";
 function afficheJobs(affiches: readonly Affiche[], racine: string): Html {
   const affiche = affiches.find((element) => element.id === "on-recrute");
   if (affiche === undefined) return html``;
-  return image(affiche.image, { racine, tailles: "(min-width: 64em) 24vw, 70vw", classe: "infos__affiche" });
+  return html`<div class="grain infos__affiche">${image(affiche.image, { racine, tailles: "(min-width: 64em) 24vw, 70vw", classe: "grain__image" })}</div>`;
 }
 
 function titreJobs(contenu: ContenuGreat, racine: string): Html {

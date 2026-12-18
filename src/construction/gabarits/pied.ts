@@ -1,14 +1,25 @@
 /* Le pied de page : un aplat vert forêt (demande d'Eliott du 12.12.2026),
-   avec ce qu'on cherche en dernier : l'adresse, le téléphone, les horaires. */
+   avec ce qu'on cherche en dernier, dans l'ordre demandé par Anaïs le 18.12.2026 : l'adresse,
+   puis réserver (téléphone, e-mail, réseaux), puis les horaires. */
 
 import { regrouperHoraires } from "../../commun/horaires.ts";
 import { majusculeInitiale } from "../../commun/typo-fr.ts";
 import type { Reglages } from "../../commun/types.ts";
 import { html, t, type Html } from "../html.ts";
 
+/** Les jours en deux lettres, LU MA ME JE VE SA DI (demande d'Anaïs du 18.12.2026) ; le nom
+    entier reste lisible au survol et par les lecteurs d'écran. « lundi – jeudi » devient
+    « LU – JE », « vendredi et samedi » devient « VE – SA ». */
+function joursCourts(jours: string): Html {
+  const noms = jours.split(/ – | et /);
+  const abreges = noms.map((nom) => html`<abbr title="${majusculeInitiale(nom)}">${nom.slice(0, 2).toUpperCase()}</abbr>`);
+  const [premier, dernier] = abreges;
+  return dernier === undefined ? html`${premier ?? ""}` : html`${premier ?? ""} – ${dernier}`;
+}
+
 export function tableHoraires(horaires: Reglages["horairesBar"], legende: string): Html {
   const lignes = regrouperHoraires(horaires).map(
-    (ligne) => html`<div class="horaires__ligne"><dt>${majusculeInitiale(ligne.jours)}</dt><dd>${ligne.plage}</dd></div>`,
+    (ligne) => html`<div class="horaires__ligne"><dt>${joursCourts(ligne.jours)}</dt><dd>${ligne.plage}</dd></div>`,
   );
   return html`<dl class="horaires" aria-label="${legende}">${lignes}</dl>`;
 }
@@ -18,24 +29,23 @@ export function pied(racine: string, reglages: Reglages): Html {
   return html`<footer class="pied">
   <a class="pied__logo" href="${racine}"><img src="${racine}images/logo-clair.svg" alt="The Great Escape, accueil" width="478" height="364" loading="lazy"></a>
   <div class="pied__bloc">
-    <h2 class="pied__titre">Réserver</h2>
-    <p>Uniquement par téléphone.</p>
-    <p><a class="pied__fort" href="tel:${telephone.international}">${telephone.affiche}</a></p>
-    <p><a href="mailto:${reglages.email}">${reglages.email}</a></p>
-  </div>
-  <div class="pied__bloc">
     <h2 class="pied__titre">Adresse</h2>
-    <p>${adresse.rue}<br>${adresse.npa} ${adresse.ville}</p>
-    <p><a href="${reglages.carte}" rel="noopener" target="_blank">Itinéraire <span class="visuellement-cache">(Google Maps, nouvel onglet)</span><span aria-hidden="true">↗</span></a></p>
+    <p><a href="${reglages.carte}" rel="noopener" target="_blank">${adresse.rue}<br>${adresse.npa} ${adresse.ville}<span class="visuellement-cache"> (itinéraire sur Google Maps, nouvel onglet)</span></a></p>
   </div>
   <div class="pied__bloc">
-    <h2 class="pied__titre">Le bar est ouvert</h2>
+    <h2 class="pied__titre">Réserver</h2>
+    <p><a class="pied__fort" href="tel:${telephone.international}">${telephone.affiche}</a></p>
+    <p>Uniquement par téléphone.</p>
+    <p class="pied__mail"><a href="mailto:${reglages.email}">${reglages.email}</a></p>
+    <ul class="pied__reseaux" aria-label="Le Great sur les réseaux">
+      <li><a href="${reglages.instagram.lien}" rel="noopener" target="_blank">Instagram <span class="visuellement-cache">(nouvel onglet)</span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="${reglages.facebook.lien}" rel="noopener" target="_blank">Facebook <span class="visuellement-cache">(nouvel onglet)</span><span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+  <div class="pied__bloc">
+    <h2 class="pied__titre">Horaires</h2>
     ${tableHoraires(reglages.horairesBar, "Horaires du bar")}
     <p class="pied__note">${t(reglages.remarqueHoraires)}</p>
   </div>
-  <ul class="pied__reseaux" aria-label="Le Great sur les réseaux">
-    <li><a href="${reglages.instagram.lien}" rel="noopener" target="_blank">Instagram <span class="visuellement-cache">(nouvel onglet)</span><span aria-hidden="true">↗</span></a></li>
-    <li><a href="${reglages.facebook.lien}" rel="noopener" target="_blank">Facebook <span class="visuellement-cache">(nouvel onglet)</span><span aria-hidden="true">↗</span></a></li>
-  </ul>
 </footer>`;
 }

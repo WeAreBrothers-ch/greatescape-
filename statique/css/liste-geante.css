@@ -1,7 +1,6 @@
 /* La liste géante (principe 2) : les rubriques tapées en très grand, une par ligne.
-   Au clavier et au doigt, le vert remplit la ligne depuis la gauche en forme de flèche : la
-   flèche du logo pointe vers la rubrique. À la souris, c'est la case photo et son cadre vert
-   qui la montrent (css/case-survol.css) : la bande les cacherait (DIRECTION-ARTISTIQUE.md §9).
+   Au clavier et au doigt, le vert remplit toute la ligne. À la souris aussi, avec la case photo et son cadre
+   vert par-dessus (css/case-survol.css ; demande d'Anaïs du 18.12.2026).
    Chaque rubrique porte sa photo à encoche, l'info dans l'encoche : sous le nom sur téléphone
    (demande d'Eliott, 11.12.2026 : « pour ici il faut aussi appliquer la DA »), en colonne à
    droite du nom sur ordinateur (12.12.2026 : « plus chargé, trop d'espace blanc mal géré »). */
@@ -37,8 +36,8 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  /* Un aplat vert uni, sans pointe (demande d'Anaïs du 18.12.2026 : « simplifier ») */
   background: var(--foret);
-  clip-path: polygon(0 0, calc(100% - var(--l-2)) 0, 100% 50%, calc(100% - var(--l-2)) 100%, 0 100%);
   transform: translateX(-101%);
 }
 
@@ -51,23 +50,16 @@
   transform: none;
 }
 
+/* Au survol de la souris, la bande verte arrive et le texte passe en blanc, comme au clavier
+   (demande d'Anaïs, 18.12.2026 : « background vert et texte blanc si on passe dessus ») */
 @media (hover: hover) and (pointer: fine) {
-  /* À la souris, c'est la case qui montre la rubrique : le mot garde son encre (sans cette
-     ligne, le survol commun des liens le passait en blanc sur le papier) */
-  .geant__lien:hover {
-    background-color: transparent;
-    color: var(--texte);
-  }
-}
-
-/* Souris en mouvement réduit : pas de case, la bande reste le signe du survol, et le mot passe en
-   blanc dessus, comme au clavier */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
   .geant__lien:hover::before {
     transform: none;
   }
 
-  .geant__lien:hover {
+  .geant__lien:hover,
+  .geant__lien:hover .geant__mot {
+    background-color: transparent;
     color: var(--sur-accent);
   }
 
@@ -116,6 +108,11 @@
 .geant__lien:is(:focus-visible, :active) {
   --focus: var(--sur-accent);
   color: var(--sur-accent);
+}
+
+/* Le mot, vert sur le papier (css/base.css), passe au blanc sur la bande verte */
+.geant__lien:is(:focus-visible, :active) .geant__mot {
+  color: inherit;
 }
 
 /* Au clavier, le mot passe au blanc d'un coup, comme la bande arrive (UI-20) */
