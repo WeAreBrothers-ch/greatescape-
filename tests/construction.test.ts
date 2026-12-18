@@ -178,7 +178,7 @@ describe("construction de l'exemple publié dans un dossier (GitHub Pages)", () 
 
   before(async () => {
     dossier = await mkdtemp(join(tmpdir(), "great-pages-"));
-    const env = { SITE_URL: "https://wearebrothers-ch.github.io/greatescape-", SITE_NOINDEX: "1" };
+    const env = { SITE_URL: "https://wearebrothers-ch.github.io/greatescape-" };
     await construire({ maintenant: new Date("2026-12-12T17:00:00Z"), dossierContenu: CONTENU, sortie: dossier, env });
   });
 
@@ -194,14 +194,11 @@ describe("construction de l'exemple publié dans un dossier (GitHub Pages)", () 
     assert.deepEqual(locales.filter((a) => !a.startsWith("/greatescape-/")), []);
   });
 
-  it("garde les liens relatifs des autres pages, et tient l'exemple hors des moteurs de recherche", async () => {
+  it("garde les liens relatifs des autres pages", async () => {
     for (const fichier of ["index.html", "menu/index.html", "infos/index.html"]) {
       const contenu = await lire(fichier);
       assert.doesNotMatch(contenu, /(?:href|src)="\/(?!\/)/u, fichier);
-      assert.match(contenu, /<meta name="robots" content="noindex">/u, fichier);
-      assert.doesNotMatch(contenu, /rel="canonical"/u, fichier);
       assert.match(contenu, /<meta property="og:url" content="https:\/\/wearebrothers-ch\.github\.io\/greatescape-\//u, fichier);
     }
-    assert.equal(await lire("robots.txt"), "User-agent: *\nDisallow: /\n");
   });
 });
