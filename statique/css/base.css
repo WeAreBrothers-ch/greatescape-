@@ -26,6 +26,17 @@ h3 {
   text-wrap: balance;
 }
 
+/* Les gros textes dans le vert du menu et du pied de page (demande d'Anaïs, 18.12.2026). La une
+   garde son encre (validée par Eliott, 11.12.2026) et les dates des matchs leur rouge
+   (css/matchs.css). Les mots de la liste géante : css/liste-geante.css. */
+.entree__titre,
+.page__titre,
+.rubrique__titre,
+.affiches__titre,
+.lieu__titre {
+  color: var(--foret);
+}
+
 p,
 li,
 dd {
@@ -83,6 +94,11 @@ main:focus {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Des heures qui restent ensemble sur leur ligne (gabarits/service.ts) */
+.heures {
+  display: inline-block;
 }
 
 /* Le bouton du site : un aplat vert aux coins arrondis, comme les photos. Au survol, il garde ses

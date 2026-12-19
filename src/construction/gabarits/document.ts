@@ -8,7 +8,7 @@ import { entete } from "./entete.ts";
 import { pied } from "./pied.ts";
 import { racineDe, type IdPage } from "./rubriques.ts";
 
-const FEUILLES_COMMUNES = ["jetons", "polices", "reset", "base", "entete", "pied"] as const;
+const FEUILLES_COMMUNES = ["jetons", "polices", "reset", "base", "grain", "entete", "pied"] as const;
 
 export interface DescriptionPage {
   readonly id: IdPage;
@@ -42,7 +42,7 @@ ${indexation}
 }
 
 export function documentHtml(page: DescriptionPage, reglages: Reglages): string {
-  const racine = racineDe(page.id);
+  const racine = racineDe(page.id, reglages.url);
   const feuilles = [...FEUILLES_COMMUNES, ...page.feuilles].map((nom) => html`<link rel="stylesheet" href="${racine}css/${nom}.css">`);
   const fiche = page.fiche === true
     ? new Html(`<script type="application/ld+json">${donneesStructurees(reglages)}</script>`)

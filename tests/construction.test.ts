@@ -101,7 +101,7 @@ describe("construction du site", () => {
     assert.match(section, /encoche__baie--haut-gauche"><h2 class="affiches__titre"/u);
     const aplats = section.split(/<li class="affiche"/u).slice(1);
     assert.equal(aplats.length, 2, "Oyster Festival et Live Football, le 12 décembre");
-    for (const aplat of aplats) assert.match(aplat, /<h3 class="affiche__nom">[\s\S]*?class="bouton affiche__lien"[\s\S]*?class="affiche__image"/u);
+    for (const aplat of aplats) assert.match(aplat, /<h3 class="affiche__nom">[\s\S]*?class="bouton affiche__lien"[\s\S]*?class="grain affiche__image"/u);
     assert.equal(aplats[0]?.match(/<span class="prix__montant">\d+\.–<\/span>/gu)?.length, 4);
   });
 
@@ -122,6 +122,12 @@ describe("construction du site", () => {
       assert.deepEqual(liens, rubriques, `${id} : le sommaire reprend les titres, mot pour mot`);
     }
     assert.doesNotMatch(menu.replace(/<div class="fiches">[\s\S]*?<\/article><\/div>/gu, "").replace(/<header class="entree">[\s\S]*?<\/header>/u, "").replace(/<footer[\s\S]*/u, "").replace(/[\s\S]*<main/u, ""), /<img/u, "aucune photo entre les plats");
+  });
+
+  it("garde les heures de service ensemble, sur la carte et dans la liste géante", async () => {
+    const heures = /Samedi et dimanche, <span class="heures">de 11h30\u00a0à\u00a015h<\/span>/u;
+    assert.match(await page("menu/index.html"), heures);
+    assert.match(await page("index.html"), heures);
   });
 
   it("loge chaque onglet du menu dans la bande, au plus court, et n'a plus de flèche hors du logo", async () => {
@@ -149,5 +155,36 @@ describe("construction du site", () => {
   it("n'insère aucun texte du contenu sans l'échapper", async () => {
     const accueil = await page("index.html");
     assert.doesNotMatch(accueil, /<script>(?!.*ld\+json)/u);
+  });
+});
+
+describe("construction de l'exemple publié dans un dossier (GitHub Pages)", () => {
+  let dossier = "";
+  const lire = async (fichier: string): Promise<string> => readFile(join(dossier, fichier), "utf8");
+
+  before(async () => {
+    dossier = await mkdtemp(join(tmpdir(), "great-pages-"));
+    const env = { SITE_URL: "https://wearebrothers-ch.github.io/greatescape-" };
+    await construire({ maintenant: new Date("2026-12-12T17:00:00Z"), dossierContenu: CONTENU, sortie: dossier, env });
+  });
+
+  after(async () => {
+    await rm(dossier, { recursive: true, force: true });
+  });
+
+  it("lie les fichiers de la page introuvable depuis le dossier du site, servie à toute adresse", async () => {
+    const introuvable = await lire("404.html");
+    const adresses = [...introuvable.matchAll(/(?:href|src)="([^"]+)"/gu)].map((m) => m[1] ?? "");
+    const locales = adresses.filter((a) => !/^(?:https?:|tel:|mailto:|#)/u.test(a));
+    assert.ok(locales.length > 5);
+    assert.deepEqual(locales.filter((a) => !a.startsWith("/greatescape-/")), []);
+  });
+
+  it("garde les liens relatifs des autres pages", async () => {
+    for (const fichier of ["index.html", "menu/index.html", "infos/index.html"]) {
+      const contenu = await lire(fichier);
+      assert.doesNotMatch(contenu, /(?:href|src)="\/(?!\/)/u, fichier);
+      assert.match(contenu, /<meta property="og:url" content="https:\/\/wearebrothers-ch\.github\.io\/greatescape-\//u, fichier);
+    }
   });
 });

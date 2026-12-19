@@ -80,7 +80,8 @@
 }
 
 .affiche__image {
-  width: 100%;
+  align-self: start;
+  overflow: hidden;
   border-radius: calc(var(--rayon) - var(--l-quart));
 }
 
@@ -88,7 +89,14 @@
 .affiche__lien::after {
   content: "";
   position: absolute;
+  z-index: 1;
   inset: 0;
+}
+
+/* Le bouton ne se tasse pas à la pression : réduit, il ne couvrirait plus l'aplat, et le clic serait
+   perdu avant d'arriver */
+.affiche__lien:active {
+  transform: none;
 }
 
 @media (hover: hover) and (pointer: fine) {

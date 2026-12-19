@@ -6,7 +6,8 @@
 .entree {
   display: grid;
   gap: var(--ligne);
-  padding-top: var(--l-2);
+  /* Le mot et sa photo commencent une ligne sous l'onglet du numéro (css/entete.css) */
+  padding-top: calc(var(--entete-onglet) + var(--ligne));
   container-type: inline-size;
 }
 
@@ -41,6 +42,12 @@
   font-size: var(--taille-texte);
   line-height: var(--interligne-serre);
   text-transform: uppercase;
+}
+
+/* Une seule ligne de texte : l'encoche garde la hauteur de ses deux arrondis, sinon ils se croisent
+   et laissent une pointe blanche dans la photo */
+.entree__photo > .encoche__baie {
+  min-height: calc(var(--rayon) * 2);
 }
 
 /* Ouvert ou fermé : écrit dans le navigateur ; sans JavaScript, pas d'encoche vide */

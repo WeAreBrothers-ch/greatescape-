@@ -11,6 +11,7 @@ import { dateLongue, heureDe, heureMatch, periode } from "../../commun/temps.ts"
 import type { Carte, CleRubrique, ContenuGreat, IdCarte } from "../../commun/types.ts";
 import { attribut, html, t, type Html } from "../html.ts";
 import { photoEncochee, type PlaceEncoche } from "./encoche.ts";
+import { service } from "./service.ts";
 
 interface Ligne {
   readonly cle: CleRubrique;
@@ -42,7 +43,7 @@ function detailMenu(contenu: ContenuGreat, instant: string): Html {
   const ligneMidi = valable && midi.du !== undefined && midi.au !== undefined
     ? html`<span data-jusqua="${fin}">Menu midi ${periode(midi.du, midi.au)}</span>`
     : "";
-  return html`<span class="geant__detail" data-fraicheur>${ligneMidi}<span data-si-vide${attribut("hidden", valable)}>${t(tousLesJours.service)}</span></span>`;
+  return html`<span class="geant__detail" data-fraicheur>${ligneMidi}<span data-si-vide${attribut("hidden", valable)}>${service(tousLesJours.service)}</span></span>`;
 }
 
 function detailMatchs(contenu: ContenuGreat, instant: string): Html {
@@ -58,7 +59,7 @@ function lignes(contenu: ContenuGreat, instant: string): readonly Ligne[] {
   return [
     { cle: "menu", mot: "Menu", href: "menu/", detail: detailMenu(contenu, instant), place: "bas-gauche" },
     { cle: "matchs", mot: "Matchs", href: "matchs/", detail: detailMatchs(contenu, instant), place: "bas-gauche" },
-    { cle: "brunch", mot: "Brunch", href: "menu/#brunch", detail: detail(t(carte(contenu.cartes, "brunch").service)), place: "bas-gauche" },
+    { cle: "brunch", mot: "Brunch", href: "menu/#brunch", detail: detail(service(carte(contenu.cartes, "brunch").service)), place: "bas-gauche" },
     { cle: "bar", mot: "Le bar", href: "le-bar/", detail: detail(`${adresse.rue}, ${adresse.ville}`), place: "bas-droite" },
     { cle: "infos", mot: "Infos", href: "infos/", detail: detail("Horaires, réservation, jobs"), place: "bas-gauche" },
   ];

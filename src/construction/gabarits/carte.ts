@@ -8,6 +8,7 @@ import type { Carte, IdCarte, Plat, Reglages, Rubrique } from "../../commun/type
 import { attribut, html, t, type Html } from "../html.ts";
 import { fiches, platsPhares } from "./fiches.ts";
 import { lignePrix } from "./prix.ts";
+import { service } from "./service.ts";
 
 const TITRE_PHARES = "Les plats phares";
 
@@ -49,7 +50,7 @@ function sommaire(carte: Carte): Html {
   const titres = carte.rubriques.flatMap(({ titre }) => (titre === undefined ? [] : [titre]));
   if (titres.length === 0) return html``;
   const liens = [...(platsPhares(carte).length === 0 ? [] : [TITRE_PHARES]), ...titres];
-  return html`<nav class="carte__sommaire" aria-label="Rubriques : ${t(carte.titre)}"><ul class="carte__liens">${liens.map((titre) => html`<li><a href="#${ancre(carte.id, titre)}">${t(titre)}</a></li>`)}</ul></nav>`;
+  return html`<nav class="carte__sommaire" aria-label="Rubriques : ${t(carte.titre)}"><p class="carte__aller">Aller directement à</p><ul class="carte__liens">${liens.map((titre) => html`<li><a href="#${ancre(carte.id, titre)}">${t(titre)}</a></li>`)}</ul></nav>`;
 }
 
 export function uneCarte(carte: Carte, racine: string, instant: string, telephone: Reglages["telephone"]): Html {
@@ -60,7 +61,7 @@ export function uneCarte(carte: Carte, racine: string, instant: string, telephon
   return html`<section class="carte" id="${carte.id}" aria-labelledby="titre-${carte.id}">
   <div class="carte__tete">
     <h2 class="visuellement-cache" id="titre-${carte.id}">${t(carte.titre)}</h2>
-    <p class="carte__service">${t(carte.service)}</p>
+    <p class="carte__service">${service(carte.service)}</p>
     ${sommaire(carte)}
   </div>
   <div class="carte__corps">${contenu}</div>

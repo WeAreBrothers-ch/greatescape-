@@ -68,6 +68,12 @@ Conseil : programmer une reconstruction chaque nuit (un « Deploy Hook » Vercel
 une tâche planifiée). Le tri des contenus périmés marche déjà dans le navigateur, mais la
 reconstruction garde aussi les moteurs de recherche à jour.
 
+### Sur GitHub Pages
+
+`.github/workflows/github-pages.yml` publie le site sur `https://wearebrothers-ch.github.io/greatescape-/`
+à chaque poussée sur `main`. À faire une fois : **Settings › Pages › Source : « GitHub Actions »**.
+Le site y vit dans un dossier : `SITE_URL` donne ce dossier à la construction.
+
 ## Les commandes
 
 | Commande | Ce qu'elle fait |

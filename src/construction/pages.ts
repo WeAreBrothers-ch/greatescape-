@@ -8,6 +8,7 @@ import { pageInfos } from "./gabarits/infos.ts";
 import { pageIntrouvable } from "./gabarits/introuvable.ts";
 import { pageMatchs } from "./gabarits/matchs.ts";
 import { pageMenu } from "./gabarits/menu.ts";
+import { racineDuSite } from "./gabarits/rubriques.ts";
 
 export interface PageAEcrire {
   readonly fichier: string;
@@ -74,7 +75,7 @@ export function pagesDuSite(contenu: ContenuGreat, instant: string): readonly Pa
         titre: "Page introuvable – The Great Escape",
         description: "Cette page n’existe pas sur le site du Great Escape.",
         feuilles: ["pages", "encoche", "liste-geante"],
-        corps: pageIntrouvable(contenu, "/", instant),
+        corps: pageIntrouvable(contenu, racineDuSite(contenu.reglages.url), instant),
       },
     },
   ];

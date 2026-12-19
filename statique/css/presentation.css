@@ -1,6 +1,6 @@
 /* Deux phrases et un bouton, entre la grande photo de la une et la liste géante : un passage calme,
-   sans photo (demande d'Eliott, 17.12.2026 : « moins d'informations, mieux réparties »). À gauche
-   ce qu'est le Great, à droite s'il est ouvert et comment réserver. */
+   sans photo (demande d'Eliott, 17.12.2026 : « moins d'informations, mieux réparties »). À gauche,
+   ouvert ou fermé au-dessus du texte (demande d'Anaïs du 18.12.2026) ; à droite, réserver. */
 
 .presentation {
   display: grid;
@@ -9,27 +9,34 @@
   padding-inline: var(--marge);
 }
 
+.presentation__gauche {
+  display: grid;
+  justify-items: start;
+  gap: var(--ligne);
+}
+
+.presentation__ouverture {
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-serre);
+  text-transform: uppercase;
+}
+
 .presentation__texte {
   max-width: 34ch;
   font-size: var(--taille-presentation);
   line-height: 1.35;
 }
 
-.presentation__pratique {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: var(--ligne);
-}
-
-/* Les deux colonnes de la liste géante : le bouton commence là où commence sa photo */
+/* Les deux colonnes de la liste géante : le bouton commence là où commence sa photo, et finit sur
+   la dernière ligne du texte */
 @media (min-width: 64em) {
   .presentation {
     grid-template-columns: minmax(0, 1fr) var(--colonne-image);
+    align-items: end;
     column-gap: var(--l-2);
   }
 
-  .presentation__pratique {
+  .presentation__reserver {
     font-size: var(--taille-plat);
   }
 }

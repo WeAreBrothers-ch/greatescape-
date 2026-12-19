@@ -12,11 +12,11 @@ import { une } from "./une.ts";
 function presentation({ accueil, reglages }: ContenuGreat): Html {
   const { affiche, international } = reglages.telephone;
   return html`<section class="presentation" aria-label="Le Great en deux phrases">
-  <p class="presentation__texte">${t(accueil.presentation)}</p>
-  <div class="presentation__pratique">
+  <div class="presentation__gauche">
     ${ouverture(reglages.horairesBar, "bar", "presentation__ouverture")}
-    <p><a class="bouton" href="tel:${international}">Réserver : ${affiche}</a></p>
+    <p class="presentation__texte">${t(accueil.presentation)}</p>
   </div>
+  <p class="presentation__reserver"><a class="bouton" href="tel:${international}">Réserver : ${affiche}</a></p>
 </section>`;
 }
 

@@ -32,7 +32,7 @@ function horaires(reglages: Reglages): Html {
 function afficheJobs(affiches: readonly Affiche[], racine: string): Html {
   const affiche = affiches.find((element) => element.id === "on-recrute");
   if (affiche === undefined) return html``;
-  return image(affiche.image, { racine, tailles: "20rem", classe: "infos__affiche" });
+  return html`<div class="grain infos__affiche">${image(affiche.image, { racine, tailles: "20rem", classe: "grain__image" })}</div>`;
 }
 
 function jobs(contenu: ContenuGreat, racine: string): Html {

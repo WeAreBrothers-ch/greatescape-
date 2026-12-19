@@ -259,7 +259,7 @@ clean », puis « C'est notre DA ça » pour toutes les photos. Le collage est r
 |---|---|---|
 | Typographie | Special Elite seule, en une graisse ; quatre tailles : texte, intertitre, titre, géant | **Ancre 1 : Special Elite (D9)** |
 | Couleur | papier, encre, encre douce, vert forêt ; orange seulement sur les fiches du menu ; jaune sur les fiches, les onglets du menu et « À l'affiche » ; rouge seulement sur la page des matchs | Ancre 2 : le vert forêt (D17, D8), qui remplace l'ambre depuis le 12.12.2026 |
-| Forme | photo à coins arrondis et encoches (R2) ; les deux barres flottantes (navigation, choix du menu) sont des capsules, bouts en demi-cercle, avec un papier logé dedans ; la ligne pointée de la liste a l'arrondi des photos, les boutons la moitié (CO-03) ; aucune flèche hors du logo | **Ancre 3 : l'encoche (R2, demandée par Eliott)** |
+| Forme | photo à coins arrondis et encoches (R2) ; la barre de navigation est une bande verte collée en haut, d'un bord à l'autre, avec le numéro dans un onglet arrondi ; le choix du menu est une capsule, bouts en demi-cercle, avec un papier logé dedans ; la ligne pointée de la liste a l'arrondi des photos, les boutons la moitié (CO-03) ; aucune flèche hors du logo | **Ancre 3 : l'encoche (R2, demandée par Eliott)** |
 | Image | une par idée ; vraies photos du bar, toujours dans leur cadre à encoches ; vraies affiches, telles quelles | — |
 | Inclinaison | 0° partout | — |
 | Mouvement | la pression, et la pastille du choix des menus qui glisse ; rien au défilement, rien sous la souris | — |
@@ -297,7 +297,7 @@ clean », puis « C'est notre DA ça » pour toutes les photos. Le collage est r
 | `--papier` | `#fcfcfc` | Papier de l'affiche Live Football (D6, relevé) | fond |
 | `--encre` | `#17120a` | Encre du lettrage au pinceau de l'affiche Oyster (D5, relevé `#140e05`) | texte, logo, filets |
 | `--encre-douce` | `#5c554b` | Même encre éclaircie | texte secondaire (7:1 sur papier) |
-| `--foret` | `#14361d` | Vert forêt demandé par Eliott (D17), relevé sur le verre de Guinness du post huîtres-Guinness (D8) et éclairci, oklch(0.30 0.06 150) | barre de navigation, boutons, ligne pointée de la liste, pied de page |
+| `--foret` | `#14361d` | Vert forêt demandé par Eliott (D17), relevé sur le verre de Guinness du post huîtres-Guinness (D8) et éclairci, oklch(0.30 0.06 150) | barre de navigation, grands titres (sauf la une), boutons, ligne pointée de la liste, pied de page |
 | `--orange` | `#ff7802` | Fond du post Instagram « Brunch » du bar (D8, relevé) | fiches des plats phares uniquement, texte en encre (7:1) |
 | `--jaune` | `#efc672` | Papier kraft de l'affiche Oyster (D5, relevé) | fiches des plats phares, barre des onglets du menu, premier aplat de « À l'affiche », texte en encre (11:1) ; proche de l'ambre retiré le 12.12.2026, choisi en le sachant |
 | `--rouge` | `#ac2f33` | Rouge des dates de l'affiche Live Football (D6, relevé) | page des matchs uniquement |
@@ -329,6 +329,11 @@ Refaite le 17.12.2026 (« les espaces sont mal gérés, c'est trop serré, on n'
   soulignée d'un trait épais, comme la page ouverte dans la barre de navigation. Les plats se lisent de gauche à droite, rangée par rangée : une
   colonne sur téléphone, deux dès 48em, trois dès 110em. Plus de colonnes de journal : il fallait
   remonter la page pour lire la suite.
+- **Sommaire d'une carte, sous 80em** (19.12.2026, Eliott : « pas très très clair ») : les rubriques
+  étaient des mots soulignés à la suite. Elles se rangent en deux colonnes (trois dès 48em), séparées
+  par les traits de la liste géante, en vert comme tout ce qu'on peut presser, sous une phrase qui dit
+  à quoi elles servent : « Aller directement à ». L'horaire se coupe après la virgule, jamais au
+  milieu des heures (`gabarits/service.ts`).
 - **Images, une par idée** : elles sont toujours du même côté sur une page, pour qu'on lise les
   textes d'une traite (NN/g : des images qui alternent de côté cassent la lecture).
 - **Fiches des plats phares** : trois de même hauteur dès 64em, une rangée à faire glisser en
@@ -401,8 +406,7 @@ Site statique en français : accueil, menu, matchs, le bar, infos, page introuva
   versions en encoche ont été refusées avant (« c'est pas assez smooth », « cette barre-là, c'est pas
   du tout smooth ») : une encoche coupée par le bord d'une bande basse laisse des pointes et une
   languette. La pastille avait d'abord été écartée comme onglet de kit (CO-01) ; elle est retenue
-  parce que c'est la forme de « Réserver » dans la barre du haut, avec le kraft de l'affiche Oyster
-  et la machine à écrire. L'encoche reste aux photos et aux aplats assez hauts pour elle.
+  pour le kraft de l'affiche Oyster et la machine à écrire. L'encoche reste aux photos et aux aplats assez hauts pour elle.
 - **La page ne saute plus** quand on change de menu (17.12.2026) : si la barre est déjà en haut, on
   arrive au début de la carte ; sinon la page ne bouge pas, ou monte doucement si la barre est dans
   la moitié basse de l'écran. Vérifié dans les moteurs de Chrome et de Safari.
@@ -422,3 +426,18 @@ Site statique en français : accueil, menu, matchs, le bar, infos, page introuva
   celle des menus ont chacune leur propre couche de dessin, et les raccords des encoches mordent
   d'un pixel sur elles. Contrôlé de 67 à 300 % de zoom, à 320, 379 et 1440 px.
 - Le numéro de téléphone ne se coupe pas en fin de ligne, sur tout le site.
+- **Fusion avec les retouches d'Anaïs** (19.12.2026, Eliott : « fusionne, je veux le menu de
+  Anaïs »). Les deux versions partaient du même site et se contredisaient. Choix :
+  - **Le menu est celui d'Anaïs** (18.12.2026) et remplace la capsule flottante : bande verte collée
+    en haut, pleine largeur, bas gauche arrondi, logo sur toutes les pages ; « Réserver » dans la
+    bande et le numéro dessous, dans un onglet qui va jusqu'au bord droit. La barre ne passe plus en
+    papier sur les aplats verts. Ce qui suit se cale sous l'onglet (`--entete-onglet`) : l'entrée
+    des pages, la photo de la liste géante et, sur téléphone, la capsule des menus.
+  - **Repris aussi d'Anaïs** : les grands titres en vert ; le grain sur les photos et les affiches
+    (exception CO-11) ; « ouvert ou fermé » au-dessus du texte de l'accueil, sur deux lignes ; le
+    pied de page (logo, adresse, réserver, horaires) ; les jours en deux lettres, le nom entier
+    restant dit aux lecteurs d'écran.
+  - **Gardé d'Eliott** : la une (encre noire, sans grain ; elle descend de 6,5 px pour laisser passer
+    l'onglet), l'accueil sans photo entre la une et la liste, aucun signe ↗.
+  - **Sur téléphone**, le logo du pied finit la page : en tête, il butait contre celui de la barre,
+    vert sur vert.

@@ -78,13 +78,13 @@
   /* Ce qu'une encoche déborde au-delà du bord de la photo, pour qu'aucun fil de photo ne reste */
   --joint: 1px;
 
-  /* La hauteur du panneau de l'en-tête (css/entete.css), et jusqu'où il descend quand la page
-     défile : il flotte à une demi-ligne du haut de l'écran */
+  /* L'en-tête (css/entete.css) : la bande collée en haut de l'écran, et l'onglet du numéro qui pend
+     dessous, à droite */
   --panneau-hauteur: 2.75rem;
-  --entete-hauteur: calc(var(--panneau-hauteur) + var(--l-demi));
+  --entete-hauteur: var(--panneau-hauteur);
+  --entete-onglet: calc(var(--rayon) * 2);
 
-  /* Ce que les deux barres flottantes (navigation, choix du menu) laissent voir de leur couleur
-     autour du papier qui s'y loge */
+  /* Ce que la capsule du choix des menus laisse voir de sa couleur autour du papier qui s'y loge */
   --bord-bande: 0.375rem;
   /* Le petit arrondi, pour les boutons : la moitié de celui des photos */
   --rayon-petit: var(--l-demi);

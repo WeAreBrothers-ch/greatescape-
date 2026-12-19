@@ -32,7 +32,7 @@ function uneAffiche(affiche: Affiche, racine: string, fin: string): Html {
       ${offres(affiche)}
       <p class="affiche__suite"><a class="bouton affiche__lien" href="${racine}${affiche.lien.href}">${t(affiche.lien.libelle)}</a></p>
     </div>
-    ${image(affiche.image, { racine, tailles: "(min-width: 48em) 36rem, 84vw", classe: "affiche__image" })}
+    <div class="grain affiche__image">${image(affiche.image, { racine, tailles: "(min-width: 48em) 36rem, 84vw", classe: "grain__image" })}</div>
   </li>`;
 }
 

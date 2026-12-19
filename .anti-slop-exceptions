@@ -1,3 +1,4 @@
 # ID | fichier concerné (ou *) | raison et source
 CT-09 | * | Trois couleurs en alternance sur les fiches des plats phares du menu (statique/css/fiches.css) : choix écrit d'Eliott le 17.12.2026 (« Vert, orange et jaune »), d'après la référence R3. Teintes relevées sur la matière du bar : vert forêt (D17), orange du post Brunch (D8), kraft de l'affiche Oyster (D5).
+CO-11 | statique/css/grain.css | Grain sur les photos et les affiches : demande écrite d'Anaïs du 18.12.2026 (commit « mieux »), fusion demandée par Eliott le 19.12.2026. Jamais en plein écran ni sur les aplats ; la photo de la une n'en a pas.
 CO-09 | * | Plats phares du menu montrés en fiches : demande écrite d'Eliott le 17.12.2026 (« il faut faire des fiches sur les plats »). Trois par carte ; la liste complète suit.

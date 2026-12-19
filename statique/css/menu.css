@@ -6,6 +6,8 @@
   --capsule: 3rem;
   --demi-cercle: calc(var(--capsule) / 2 - var(--bord-bande));
   --choix-hauteur: calc(var(--capsule) + var(--l-quart));
+  /* Sur téléphone, la capsule prend toute la largeur : elle passe sous l'onglet du numéro */
+  --choix-sous-onglet: var(--entete-onglet);
   margin-top: var(--l-et-demi);
 }
 
@@ -19,11 +21,11 @@
 
 /* La carte choisie s'ouvre juste sous la barre ; une rubrique, une ligne plus bas */
 .carte {
-  scroll-margin-top: calc(var(--choix-hauteur) - var(--ligne));
+  scroll-margin-top: calc(var(--choix-sous-onglet) + var(--choix-hauteur) - var(--ligne));
 }
 
 .rubrique {
-  scroll-margin-top: var(--choix-hauteur);
+  scroll-margin-top: calc(var(--choix-sous-onglet) + var(--choix-hauteur));
 }
 
 .cartes {
@@ -37,6 +39,7 @@
 @media (min-width: 48em) {
   .menu {
     --capsule: 3.5rem;
+    --choix-sous-onglet: 0px;
     margin-top: var(--l-2);
   }
 }

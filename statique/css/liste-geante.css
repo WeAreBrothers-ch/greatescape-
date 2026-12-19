@@ -34,10 +34,12 @@
   isolation: isolate;
   display: block;
   padding-block: var(--ligne);
+  /* Le mot en vert, en blanc sur la bande verte (demandes d'Anaïs, 18.12.2026) */
+  color: var(--foret);
 }
 
-/* La bande verte part du bord de la page, pour que le mot garde sa marge, et finit arrondie comme
-   la barre de navigation */
+/* La bande verte part du bord de la page, pour que le mot garde sa marge, et finit arrondie
+   comme les photos */
 .geant__ligne::before {
   content: "";
   position: absolute;
@@ -125,8 +127,10 @@
 
   .geant__photo {
     position: sticky;
-    top: calc(var(--entete-hauteur) + var(--ligne));
-    height: min(100%, 100svh - var(--entete-hauteur) - 2 * var(--ligne));
+    /* Sous l'onglet du numéro, qui pend à droite comme elle */
+    --haut: calc(var(--entete-hauteur) + var(--entete-onglet) + var(--l-quart));
+    top: var(--haut);
+    height: min(100%, 100svh - var(--haut) - var(--ligne));
     aspect-ratio: auto;
   }
 

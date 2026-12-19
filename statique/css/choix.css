@@ -1,11 +1,11 @@
 /* Le choix des menus : une capsule jaune qui flotte sous la barre de navigation, et une pastille de
-   papier qui glisse dedans jusqu'au menu ouvert, comme « Réserver » logé dans le vert. Que des
+   papier qui glisse dedans jusqu'au menu ouvert. Que des
    demi-cercles, aucun coin (Eliott, 17.12.2026 : « cette barre-là, c'est pas du tout smooth »). La
    page marche sans JavaScript : l'adresse dit quel menu est ouvert (:target, voir css/menu.css). */
 
 .choix {
   position: sticky;
-  top: var(--entete-hauteur);
+  top: calc(var(--entete-hauteur) + var(--choix-sous-onglet));
   z-index: var(--plan-choix);
   height: var(--choix-hauteur);
   padding: var(--l-quart) var(--marge) 0;

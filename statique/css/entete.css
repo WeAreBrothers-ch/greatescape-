@@ -1,52 +1,38 @@
-/* L'en-tête : une bande vert forêt aux bouts en demi-cercle, qui porte les rubriques, le logo en blanc comme l'original (D1), et le bouton pour réserver, un papier logé
-   dans le vert. Elle flotte : rien derrière elle, la page passe dessous et tout autour (Eliott,
-   17.12.2026 : « vraiment flottante »). Petite et opaque (UI-04). Demandes d'Eliott : « améliore la barre de
-   navigation et les boutons », « un vert forêt bien deep » (12.12.2026), puis « changer la barre de
-   navigation en forme de flèche » (17.12.2026). */
+/* L'en-tête : une bande vert forêt collée en haut de la fenêtre, d'un bord à l'autre, au bas
+   arrondi comme le haut du pied de page (css/pied.css). La même sur toutes les pages : le logo en
+   blanc tout à gauche, puis les rubriques, puis « Réserver » ; le numéro pend juste dessous dans
+   un onglet vert, aligné à gauche sur le mot, d'un seul tenant avec la bande : il va jusqu'au
+   bord droit, son coin du bas arrondi, et une courbe en S adoucit le passage depuis la bande.
+   Demandes d'Eliott du 12.12.2026 (« un vert forêt bien deep ») et d'Anaïs du 18.12.2026
+   (« toute la largeur », « le même sur toutes les pages », « réserver sur la même ligne du menu
+   et le numéro juste en bas », « enlève l'effet flèche », « le bas du menu arrondi »). */
 
-/* Les marges autour de la bande laissent passer les clics vers la page */
 .entete {
   position: sticky;
-  top: var(--l-quart);
+  top: 0;
   z-index: var(--plan-entete);
-  padding: var(--l-quart) var(--marge) 0;
-  pointer-events: none;
 }
 
 /* Sur les petits téléphones, le logo et les quatre rubriques doivent tenir dans la bande
-   (mesuré à 320 px : 314 px demandés pour 242 disponibles) : peu d'air autour des mots, puis
-   davantage dès 25em */
+   (mesuré à 320 px : peu d'air autour des mots, puis davantage dès 25em) */
 .panneau {
   --hauteur: var(--panneau-hauteur);
-  --bande: var(--foret);
-  --sur-bande: var(--papier);
-  --focus: var(--sur-bande);
+  /* L'arrondi de l'onglet du numéro et de son raccord : celui des photos */
+  --arrondi: var(--rayon);
+  --focus: var(--sur-accent);
   display: flex;
   align-items: center;
   gap: var(--l-quart);
   min-height: var(--hauteur);
-  padding: 0 var(--l-demi);
-  border-radius: var(--hauteur);
-  background: var(--bande);
-  color: var(--sur-bande);
-  transition: background-color var(--duree-couleur) ease;
+  padding: 0 var(--marge);
+  background: var(--foret);
+  color: var(--sur-accent);
+  /* En bas à droite, pas d'arrondi : l'onglet du numéro prolonge la bande jusqu'au bord */
+  border-radius: 0 0 0 var(--rayon);
   font-size: var(--taille-barre-etroite);
-  /* Sa propre couche : dans celle de l'en-tête fixe, Chrome étire le bas de la bande en un trait
-     vert sur toute la largeur quand la page est zoomée (vu par Eliott, 17.12.2026). La bande du
-     choix des menus a la même protection (css/choix.css). */
+  /* Sa propre couche : dans celle de l'en-tête fixe, Chrome étirait le bas de la bande en un trait
+     vert quand la page est zoomée (vu par Eliott, 17.12.2026) */
   will-change: transform;
-  pointer-events: auto;
-}
-
-/* Au-dessus d'un aplat vert (pied de page, affiche), la bande s'y perdrait : elle passe en papier,
-   et le logo en noir, comme sur la une (navigateur/entete.ts) */
-.panneau--papier {
-  --bande: var(--papier);
-  --sur-bande: var(--foret);
-}
-
-.panneau--papier .panneau__logo img {
-  filter: invert(1);
 }
 
 .panneau a {
@@ -59,7 +45,6 @@
   white-space: nowrap;
 }
 
-/* Le contour de focus se dessine dans la bande : papier sur vert, il se voit partout */
 .panneau a:focus-visible {
   outline-offset: -0.375rem;
 }
@@ -73,12 +58,9 @@
   height: calc(var(--hauteur) * 0.8);
 }
 
-/* Sur téléphone, sans le numéro, les rubriques se répartissent sur toute la bande */
 .panneau__liens {
   display: flex;
-  flex: 1;
   flex-wrap: nowrap;
-  justify-content: space-between;
   gap: 0.125rem;
 }
 
@@ -90,25 +72,46 @@
   text-underline-offset: 0.35em;
 }
 
-/* Réserver : le papier dans le vert, à la même distance des trois bords, et des bouts qui suivent
-   ceux de la bande. Le numéro en entier. */
+/* Réserver : le mot dans la bande, au bout des rubriques ; le numéro dans l'onglet dessous.
+   Sur téléphone, seul le numéro se voit, dans l'onglet calé à droite. */
 .panneau .panneau__tel {
-  --focus: var(--bande);
-  display: none;
-  min-height: calc(var(--hauteur) - 2 * var(--bord-bande));
+  position: relative;
   margin-left: auto;
-  padding: 0.1em 1em 0;
-  border-radius: var(--hauteur);
-  background: var(--sur-bande);
-  color: var(--bande);
-}
-
-.panneau .panneau__tel:focus-visible {
-  outline-offset: -0.25rem;
 }
 
 .panneau__tel-mot {
   display: none;
+}
+
+.panneau__tel-num {
+  position: absolute;
+  top: calc(100% - 1px);
+  /* L'onglet va jusqu'au bord droit de la fenêtre (demande d'Anaïs du 18.12.2026) */
+  right: calc(var(--marge) * -1);
+  padding: calc(0.1em + 1px) 0.9em 0.3em;
+  background: var(--foret);
+  border-radius: 0 0 var(--arrondi) 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--arrondi) * 2);
+  box-sizing: border-box;
+}
+
+/* Le raccord : à gauche de l'onglet, une courbe en S d'un seul tenant (une Bézier douce, sans
+   cassure) qui descend de la bande jusqu'au bas de l'onglet. Il chevauche la bande et l'onglet
+   d'un pixel pour qu'aucun joint ne se voie. */
+.panneau__tel-num::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(100% - 1px);
+  width: calc(var(--arrondi) * 2.5);
+  background: var(--foret);
+  --raccord-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H10V10C5.5 10 4.5 0 0 0Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--raccord-dessin) 0 0 / 100% 100% no-repeat;
+  mask: var(--raccord-dessin) 0 0 / 100% 100% no-repeat;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -118,9 +121,10 @@
     text-decoration-color: currentColor;
   }
 
-  /* Réserver garde ses couleurs au survol : seul le trait apparaît sous le numéro */
-  .panneau .panneau__tel:hover {
-    color: var(--bande);
+  /* Réserver : le mot et le numéro se soulignent ensemble */
+  .panneau .panneau__tel:hover :is(.panneau__tel-mot, .panneau__tel-num) {
+    text-decoration: underline 0.08em currentColor;
+    text-underline-offset: 0.2em;
   }
 }
 
@@ -144,29 +148,40 @@
   }
 }
 
+/* Dès qu'il y a la place, le mot « Réserver » s'écrit dans la bande, et le numéro dessous,
+   aligné à gauche sur lui : le lien prend la largeur du numéro, qui reste dans le flux */
 @media (min-width: 40em) {
   .panneau {
-    padding-right: var(--bord-bande);
     font-size: var(--taille-texte);
   }
 
   .panneau__liens {
-    flex: none;
     gap: var(--l-quart);
   }
 
   .panneau .panneau__tel {
-    display: flex;
+    display: grid;
+    grid-template-rows: var(--hauteur) 0;
+    align-items: center;
+    padding: 0;
+  }
+
+  .panneau__tel-mot {
+    display: block;
+    padding-inline: 0.9em;
+  }
+
+  .panneau__tel-num {
+    position: relative;
+    top: auto;
+    right: auto;
+    align-self: start;
+    margin: -1px calc(var(--marge) * -1) 0 0;
   }
 }
 
 @media (min-width: 64em) {
   .panneau__liens {
     gap: var(--l-demi);
-  }
-
-  .panneau__tel-mot {
-    display: inline;
-    margin-right: 0.5ch;
   }
 }
