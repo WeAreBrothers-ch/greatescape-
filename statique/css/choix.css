@@ -1,4 +1,4 @@
-/* Le choix des menus : une capsule jaune qui flotte sous la barre de navigation, et une pastille de
+/* Le choix des menus : une capsule ambre qui flotte sous la barre de navigation, et une pastille de
    papier qui glisse dedans jusqu'au menu ouvert. Que des
    demi-cercles, aucun coin (Eliott, 17.12.2026 : « cette barre-là, c'est pas du tout smooth »). La
    page marche sans JavaScript : l'adresse dit quel menu est ouvert (:target, voir css/menu.css). */
@@ -20,7 +20,7 @@ ul.choix__liste {
   height: 100%;
   padding: var(--bord-bande);
   border-radius: var(--capsule);
-  background: var(--jaune);
+  background: var(--ambre);
   /* Sa propre couche, comme la barre de navigation (css/entete.css) */
   will-change: transform;
   pointer-events: auto;
@@ -154,7 +154,7 @@ ul.choix__liste {
   }
 }
 
-/* Dès la tablette, la capsule s'arrête après le dernier nom : pas de jaune vide jusqu'au bord */
+/* Dès la tablette, la capsule s'arrête après le dernier nom : pas d'ambre vide jusqu'au bord */
 @media (min-width: 48em) {
   .choix {
     font-size: var(--taille-plat);

@@ -12,6 +12,9 @@
   --foret: #14361d;
   /* Les fiches des plats phares (demande d'Eliott du 17.12.2026), page du menu seulement */
   --orange: #ff7802;      /* fond du post Instagram « Brunch » du bar (D8, relevé) */
+  /* La barre du choix et les raccourcis du menu (Eliott, 19.12.2026 : « quelque chose d'un peu plus
+     orange » que le kraft) */
+  --ambre: #fc9c1c;       /* la bougie allumée sur une table du bar (photo de la salle, relevé) */
   --jaune: #efc672;       /* papier kraft de l'affiche Oyster (D5, relevé) */
   --rouge: #ac2f33;       /* dates de l'affiche Live Football (D6) : page des matchs seulement */
 

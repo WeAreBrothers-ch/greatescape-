@@ -17,7 +17,7 @@
   line-height: 1.3;
 }
 
-/* Le sommaire. Avant les plats, sur téléphone et tablette : des capsules du même kraft que la barre
+/* Le sommaire. Avant les plats, sur téléphone et tablette : des capsules du même ambre que la barre
    du choix, chacune à la largeur de son mot (Eliott, 19.12.2026 : « des boutons arrondis », après une
    suite de mots soulignés puis un tableau à traits). Sur ordinateur, une liste à gauche des plats. */
 .carte__sommaire a {
@@ -50,7 +50,7 @@
     min-height: 2.75rem;
     padding: 0.2em 0.95em 0;
     border-radius: 2.75rem;
-    background: var(--jaune);
+    background: var(--ambre);
     font-size: 1rem;
     white-space: nowrap;
   }

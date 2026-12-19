@@ -13,5 +13,7 @@
 # Les fiches des plats phares (menu) : l'encre sur l'orange et le jaune, le papier sur le vert
 --encre | --orange | courant
 --encre | --jaune | courant
+# La barre du choix et les raccourcis du menu
+--encre | --ambre | contenu
 # Le bouton vert sur l'aplat jaune de « À l'affiche »
 --foret | --jaune | ui

@@ -110,8 +110,8 @@ le chemin vers ce qu'on cherche : le menu d'abord.
 
 ### Tensions tranchées
 - R3 met une couleur par plat, le principe 5 réservait la couleur à ce qu'on peut faire : l'orange
-  reste aux fiches du menu (choix d'Eliott du 17.12.2026) ; le jaune kraft sert aussi à la barre du
-  choix des menus et au premier aplat de « À l'affiche », dont il est le papier. Ailleurs, le vert
+  reste aux fiches du menu (choix d'Eliott du 17.12.2026) ; l'ambre sert à la barre du choix
+  des menus et à ses raccourcis ; le jaune kraft, au premier aplat de « À l'affiche », dont il est le papier. Ailleurs, le vert
   forêt reste seul.
 - R1 demande d'être suivie de près, l'anti-slop et le skill `inspirations` interdisent la copie :
   on garde **les trois mécanismes** choisis par Eliott, et on change toute la surface (police,
@@ -258,7 +258,7 @@ clean », puis « C'est notre DA ça » pour toutes les photos. Le collage est r
 | Paramètre | Valeurs permises | Ancre |
 |---|---|---|
 | Typographie | Special Elite seule, en une graisse ; quatre tailles : texte, intertitre, titre, géant | **Ancre 1 : Special Elite (D9)** |
-| Couleur | papier, encre, encre douce, vert forêt ; orange seulement sur les fiches du menu ; jaune sur les fiches, les onglets du menu et « À l'affiche » ; rouge seulement sur la page des matchs | Ancre 2 : le vert forêt (D17, D8), qui remplace l'ambre depuis le 12.12.2026 |
+| Couleur | papier, encre, encre douce, vert forêt ; orange seulement sur les fiches du menu ; ambre sur la barre du choix et les raccourcis du menu ; jaune sur les fiches et « À l'affiche » ; rouge seulement sur la page des matchs | Ancre 2 : le vert forêt (D17, D8), qui remplace l'ambre depuis le 12.12.2026 |
 | Forme | photo à coins arrondis et encoches (R2) ; la barre de navigation est une bande verte collée en haut, d'un bord à l'autre, avec le numéro dans un onglet arrondi ; le choix du menu est une capsule, bouts en demi-cercle, avec un papier logé dedans ; la ligne pointée de la liste a l'arrondi des photos, les boutons la moitié (CO-03) ; aucune flèche hors du logo | **Ancre 3 : l'encoche (R2, demandée par Eliott)** |
 | Image | une par idée ; vraies photos du bar, toujours dans leur cadre à encoches ; vraies affiches, telles quelles | — |
 | Inclinaison | 0° partout | — |
@@ -299,7 +299,8 @@ clean », puis « C'est notre DA ça » pour toutes les photos. Le collage est r
 | `--encre-douce` | `#5c554b` | Même encre éclaircie | texte secondaire (7:1 sur papier) |
 | `--foret` | `#14361d` | Vert forêt demandé par Eliott (D17), relevé sur le verre de Guinness du post huîtres-Guinness (D8) et éclairci, oklch(0.30 0.06 150) | barre de navigation, grands titres (sauf la une), boutons, ligne pointée de la liste, pied de page |
 | `--orange` | `#ff7802` | Fond du post Instagram « Brunch » du bar (D8, relevé) | fiches des plats phares uniquement, texte en encre (7:1) |
-| `--jaune` | `#efc672` | Papier kraft de l'affiche Oyster (D5, relevé) | fiches des plats phares, barre des onglets et raccourcis du menu, premier aplat de « À l'affiche », texte en encre (11:1) ; proche de l'ambre retiré le 12.12.2026, choisi en le sachant |
+| `--ambre` | `#fc9c1c` | La bougie allumée sur une table du bar (photo de la salle, relevé) ; demandé par Eliott le 19.12.2026 (« quelque chose d'un peu plus orange » que le kraft) | barre du choix et raccourcis du menu, texte en encre (8,8:1) |
+| `--jaune` | `#efc672` | Papier kraft de l'affiche Oyster (D5, relevé) | fiches des plats phares, premier aplat de « À l'affiche », texte en encre (11:1) ; proche de l'ambre retiré le 12.12.2026, choisi en le sachant |
 | `--rouge` | `#ac2f33` | Rouge des dates de l'affiche Live Football (D6, relevé) | page des matchs uniquement |
 
 Proportions : papier dominant, encre subordonnée, vert forêt en accent ; la barre de navigation
@@ -330,7 +331,7 @@ Refaite le 17.12.2026 (« les espaces sont mal gérés, c'est trop serré, on n'
   colonne sur téléphone, deux dès 48em, trois dès 110em. Plus de colonnes de journal : il fallait
   remonter la page pour lire la suite.
 - **Sommaire d'une carte, sous 80em** (19.12.2026, Eliott : « des boutons arrondis ») : une capsule
-  kraft par rubrique, à la largeur de son mot, 44 px de haut, comme la barre du choix juste au-dessus ;
+  ambre par rubrique, à la largeur de son mot, 44 px de haut, comme la barre du choix juste au-dessus ;
   « Aller directement à » dit à quoi elles servent. Deux formes refusées avant : les mots soulignés à
   la suite (« pas très très clair »), puis un tableau à traits. Essayé et écarté : les capsules étirées
   sur toute la largeur (une seule sur sa ligne devient énorme) et en vert (elles écrasent les plats).
@@ -400,14 +401,14 @@ Site statique en français : accueil, menu, matchs, le bar, infos, page introuva
   retiré) ; « Réserver » devient un bouton, en papier dans la bande verte. À 320 px, le
   logo et les quatre rubriques demandaient 314 px pour 242 disponibles (défaut déjà présent sur
   les pages intérieures) : moins d'air autour des mots sous 25em, texte à 13 px sous 22,5em.
-- **Choix du menu** (17.12.2026) : une capsule jaune kraft, et une pastille de papier qui glisse
+- **Choix du menu** (17.12.2026) : une capsule jaune kraft, devenue ambre le 19.12.2026, et une pastille de papier qui glisse
   dedans jusqu'au menu ouvert. Les autres noms se soulignent au survol. Sur ordinateur la capsule
   s'arrête après le dernier nom ; sur téléphone les trois noms se partagent la largeur. « Menu
   midi » s'y lit « Midi » (`onglet`) : les trois noms disent quand, et tiennent à 320 px. Deux
   versions en encoche ont été refusées avant (« c'est pas assez smooth », « cette barre-là, c'est pas
   du tout smooth ») : une encoche coupée par le bord d'une bande basse laisse des pointes et une
   languette. La pastille avait d'abord été écartée comme onglet de kit (CO-01) ; elle est retenue
-  pour le kraft de l'affiche Oyster et la machine à écrire. L'encoche reste aux photos et aux aplats assez hauts pour elle.
+  pour sa couleur, prise dans la salle du bar, et la machine à écrire. L'encoche reste aux photos et aux aplats assez hauts pour elle.
 - **La page ne saute plus** quand on change de menu (17.12.2026) : si la barre est déjà en haut, on
   arrive au début de la carte ; sinon la page ne bouge pas, ou monte doucement si la barre est dans
   la moitié basse de l'écran. Vérifié dans les moteurs de Chrome et de Safari.
