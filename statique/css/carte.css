@@ -17,41 +17,52 @@
   line-height: 1.3;
 }
 
-/* Le sommaire, avant les plats : des lignes séparées par les traits de la liste géante, en deux
-   colonnes (Eliott, 19.12.2026 : les mots soulignés à la suite n'étaient « pas très clairs »). Le
-   texte suit la largeur du téléphone : « Brunch cocktails » tient dans sa colonne dès 320 px. */
-.carte__aller {
-  margin-top: var(--ligne);
-}
-
-.carte__liens {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--l-demi);
-  margin-top: var(--l-demi);
-  border-bottom: var(--filet-epais) solid var(--filet);
-  font-size: clamp(0.9375rem, 4.6vw, 1.125rem);
-}
-
-.carte__liens > li {
-  border-top: var(--filet-epais) solid var(--filet);
-}
-
-/* Un nombre impair de rubriques : la dernière prend toute la ligne, sans case vide */
-.carte__liens > li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
+/* Le sommaire. Avant les plats, sur téléphone et tablette : des capsules du même kraft que la barre
+   du choix, chacune à la largeur de son mot (Eliott, 19.12.2026 : « des boutons arrondis », après une
+   suite de mots soulignés puis un tableau à traits). Sur ordinateur, une liste à gauche des plats. */
 .carte__sommaire a {
-  display: block;
-  padding-block: 0.7em 0.5em;
-  color: var(--accent);
   text-decoration-color: transparent;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .carte__sommaire a:hover {
+    color: var(--texte);
     text-decoration-color: currentColor;
+  }
+}
+
+@media (max-width: 79.99em) {
+  .carte__aller {
+    margin-top: var(--ligne);
+  }
+
+  .carte__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--l-demi);
+  }
+
+  /* Le lettrage de Special Elite est posé haut dans sa ligne : un peu d'air au-dessus le recentre */
+  .carte__sommaire a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.2em 0.95em 0;
+    border-radius: 2.75rem;
+    background: var(--jaune);
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 79.99em) and (prefers-reduced-motion: no-preference) {
+  .carte__sommaire a {
+    transition: transform var(--duree-pression) var(--ease-out), text-decoration-color var(--duree-couleur) ease;
+  }
+
+  .carte__sommaire a:active {
+    transform: var(--pression);
   }
 }
 
@@ -96,15 +107,6 @@
 }
 
 @media (min-width: 48em) {
-  .carte__liens {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--ligne);
-  }
-
-  .carte__liens > li:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
-
   .plats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--l-2) var(--l-2);
@@ -125,25 +127,19 @@
     align-self: start;
   }
 
-  /* À gauche des plats, la liste reste à l'écran et suit la lecture : ni phrase ni traits */
+  /* À gauche des plats, la liste reste à l'écran et suit la lecture : pas besoin de phrase */
   .carte__aller {
     display: none;
   }
 
   .carte__liens {
-    grid-template-columns: minmax(0, 1fr);
+    display: grid;
     margin-top: var(--ligne);
-    border-bottom: 0;
-  }
-
-  .carte__liens > li {
-    border-top: 0;
   }
 
   .carte__sommaire a {
     display: inline-block;
     padding-block: 0.35em;
-    color: inherit;
   }
 
   /* La rubrique qu'on lit : le même trait épais que la page ouverte, dans la barre de navigation */

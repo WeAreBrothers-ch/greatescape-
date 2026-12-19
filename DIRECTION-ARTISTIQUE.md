@@ -299,7 +299,7 @@ clean », puis « C'est notre DA ça » pour toutes les photos. Le collage est r
 | `--encre-douce` | `#5c554b` | Même encre éclaircie | texte secondaire (7:1 sur papier) |
 | `--foret` | `#14361d` | Vert forêt demandé par Eliott (D17), relevé sur le verre de Guinness du post huîtres-Guinness (D8) et éclairci, oklch(0.30 0.06 150) | barre de navigation, grands titres (sauf la une), boutons, ligne pointée de la liste, pied de page |
 | `--orange` | `#ff7802` | Fond du post Instagram « Brunch » du bar (D8, relevé) | fiches des plats phares uniquement, texte en encre (7:1) |
-| `--jaune` | `#efc672` | Papier kraft de l'affiche Oyster (D5, relevé) | fiches des plats phares, barre des onglets du menu, premier aplat de « À l'affiche », texte en encre (11:1) ; proche de l'ambre retiré le 12.12.2026, choisi en le sachant |
+| `--jaune` | `#efc672` | Papier kraft de l'affiche Oyster (D5, relevé) | fiches des plats phares, barre des onglets et raccourcis du menu, premier aplat de « À l'affiche », texte en encre (11:1) ; proche de l'ambre retiré le 12.12.2026, choisi en le sachant |
 | `--rouge` | `#ac2f33` | Rouge des dates de l'affiche Live Football (D6, relevé) | page des matchs uniquement |
 
 Proportions : papier dominant, encre subordonnée, vert forêt en accent ; la barre de navigation
@@ -329,11 +329,12 @@ Refaite le 17.12.2026 (« les espaces sont mal gérés, c'est trop serré, on n'
   soulignée d'un trait épais, comme la page ouverte dans la barre de navigation. Les plats se lisent de gauche à droite, rangée par rangée : une
   colonne sur téléphone, deux dès 48em, trois dès 110em. Plus de colonnes de journal : il fallait
   remonter la page pour lire la suite.
-- **Sommaire d'une carte, sous 80em** (19.12.2026, Eliott : « pas très très clair ») : les rubriques
-  étaient des mots soulignés à la suite. Elles se rangent en deux colonnes (trois dès 48em), séparées
-  par les traits de la liste géante, en vert comme tout ce qu'on peut presser, sous une phrase qui dit
-  à quoi elles servent : « Aller directement à ». L'horaire se coupe après la virgule, jamais au
-  milieu des heures (`gabarits/service.ts`).
+- **Sommaire d'une carte, sous 80em** (19.12.2026, Eliott : « des boutons arrondis ») : une capsule
+  kraft par rubrique, à la largeur de son mot, 44 px de haut, comme la barre du choix juste au-dessus ;
+  « Aller directement à » dit à quoi elles servent. Deux formes refusées avant : les mots soulignés à
+  la suite (« pas très très clair »), puis un tableau à traits. Essayé et écarté : les capsules étirées
+  sur toute la largeur (une seule sur sa ligne devient énorme) et en vert (elles écrasent les plats).
+  L'horaire se coupe après la virgule, jamais au milieu des heures (`gabarits/service.ts`).
 - **Images, une par idée** : elles sont toujours du même côté sur une page, pour qu'on lise les
   textes d'une traite (NN/g : des images qui alternent de côté cassent la lecture).
 - **Fiches des plats phares** : trois de même hauteur dès 64em, une rangée à faire glisser en
